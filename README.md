@@ -83,6 +83,7 @@ tried, and what fits: [docs/technique-fit.md](docs/technique-fit.md).
 - [Architecture decision records](docs/adr/README.md)
 - [Data card](docs/data.md)
 - [Architecture](docs/architecture.md)
+- [Deployment](docs/deployment.md)
 - [Training notes](docs/training.md)
 - [Evaluation](docs/evaluation.md)
 - [Related work](docs/related-work.md)

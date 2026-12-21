@@ -30,7 +30,8 @@ Rubric asks for a real stretch and an understanding of where the field sits.
 ### Environment setup (15)
 - **Evidence:** a local FastAPI service that loads the model and adapter once (`src/api.py`, `GET /health`,
   `POST /predict`, interactive `/docs`), run live with the tuned adapter. CI runs lint and tests on every pull
-  request. See [architecture](architecture.md) and [ADR 0005](adr/0005-serve-with-fastapi.md).
+  request. See [deployment](deployment.md), [architecture](architecture.md) and
+  [ADR 0005](adr/0005-serve-with-fastapi.md). The deployment steps were run end to end on 2026-12-21.
 - **Real problem found and fixed:** MLX streams are per thread, so the first version crashed with a 500 once an
   adapter was loaded. The model now runs on one dedicated thread, with a regression test.
 - **Gaps:** local only (Apple silicon), no authentication, one request at a time, no cloud deployment.

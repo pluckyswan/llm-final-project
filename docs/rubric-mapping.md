@@ -22,9 +22,15 @@ Rubric asks for a real stretch and an understanding of where the field sits.
 - **Evidence:** the project moved to an open CC0 source after finding that Spotify's Developer Policy forbids
   training on its content ([ADR 0004](adr/0004-data-source-filter-and-split.md)); the data-quality finding that 1.2%
   of users made 82.3% of listens; slicing by repeat and new artists, which showed the model mostly copies; the
-  observation that validation loss was a poor guide to hit@1. See [related work](related-work.md) and [technique fit](technique-fit.md), which tests five ideas on our own data.
-- **Gaps:** next-listen prediction with a language model is not new, and the model did not beat the baseline. Only
-  two papers' abstracts were read. A second model size was not tried.
+  observation that validation loss was a poor guide to hit@1; and an offline experiment that targets the model's weak
+  spot, artist embeddings learned from co-listening, which beat co-occurrence counts on new artists (3.13% vs. 2.07%
+  hit@5 with one day of data, 3.94% vs. 2.76% with two), tuned on held-back listeners and scored once on the test set
+  ([embedding experiment](embedding-experiment.md)). See [related work](related-work.md) and
+  [technique fit](technique-fit.md), which tests six ideas on our own data.
+- **Gaps:** next-listen prediction with a language model is not new, and the model did not beat the baseline. The
+  embedding result is small in absolute terms, is not in the served model, and its intervals are optimistic because
+  examples from one listener are correlated. Only a handful of papers' abstracts were read, not the full texts. A
+  second model size was not tried.
 
 ## II. Production environment and programmability (30)
 ### Environment setup (15)

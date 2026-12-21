@@ -65,6 +65,11 @@ noise), and it gets 3 of the 1,597 new-artist examples right. It learned to copy
 ones is unsolved here. Details, intervals and caveats: [docs/evaluation.md](docs/evaluation.md). What else was
 tried, and what fits: [docs/technique-fit.md](docs/technique-fit.md).
 
+One offline experiment looks at the part the model cannot do. Artist vectors learned only from which artists the
+same listeners play name the next new artist within their top 5 for 3.1% of new-artist examples with one day of data
+and 3.9% with two, against 2.1% and 2.8% for co-occurrence counts. That is a small number in absolute terms, and it is
+not part of the served model: [docs/embedding-experiment.md](docs/embedding-experiment.md).
+
 ## Layout
 | Path | What |
 |---|---|
@@ -74,7 +79,9 @@ tried, and what fits: [docs/technique-fit.md](docs/technique-fit.md).
 | `src/prep_data.py` | Dump to training and test files |
 | `src/evaluate.py` | Evaluation runner |
 | `src/api.py` | FastAPI service |
+| `src/artist_embeddings.py` | Artist vectors from co-listening (offline experiment, not used by the API) |
 | `scripts/train.sh` | LoRA training command |
+| `scripts/embedding_baseline.py` | The embedding experiment ([write-up](docs/embedding-experiment.md)) |
 | `tests/` | pytest suite (no model needed) |
 | `docs/` | Design, ADRs, data card, architecture |
 
@@ -88,6 +95,7 @@ tried, and what fits: [docs/technique-fit.md](docs/technique-fit.md).
 - [Evaluation](docs/evaluation.md)
 - [Related work](docs/related-work.md)
 - [Technique fit](docs/technique-fit.md)
+- [Embedding experiment](docs/embedding-experiment.md)
 - [Rubric map](docs/rubric-mapping.md)
 - [Demo script](docs/demo.md)
 

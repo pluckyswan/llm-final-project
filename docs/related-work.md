@@ -22,8 +22,8 @@ recall and 79% in NDCG. It gives no absolute values, and does not say what the p
   subset, and a look at what the model actually answers. That separated "learned to copy" from "can recommend",
   which the overall hit@1 alone did not show ([evaluation](evaluation.md)).
 - **Hallucination and non-determinism.** Both appear here. Free-text sampling can name artists that may not exist
-  (not measured in this project), and sampled runs are not seeded, so reruns differ slightly; greedy runs are
-  deterministic.
+  (not measured in this project). Greedy runs are deterministic. Sampled runs can be seeded (`--seed`), but the
+  sampled rows in the main results table were run before that existed, so a rerun would differ slightly.
 - **Scale and inputs.** MusicRec works with 7B to 70B models and rich item content (audio, lyrics, engagement). This
   project uses a 1.5B model and only artist and track names. That the tuned model mostly copied recent artists is
   consistent with names alone giving a small model little to go on for discovery, but that is a hypothesis, not
@@ -39,5 +39,28 @@ recall and 79% in NDCG. It gives no absolute values, and does not say what the p
 - A data-quality finding that affects anyone using ListenBrainz dumps: 1.2% of users produced 82.3% of listens in
   one 24-hour dump ([data card](data.md)).
 
+## Methods behind the embedding experiment
+These three were checked through a web search that returned summaries of their abstracts. The papers themselves
+were not read, so only what the abstracts state is claimed. They support the method of the
+[embedding experiment](embedding-experiment.md); they are not music-recommendation results to compare against.
+
+**Levy, Goldberg. "Neural Word Embedding as Implicit Matrix Factorization"** (NeurIPS 2014,
+[abstract](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html)). Shows
+that skip-gram with negative sampling implicitly factorizes a word-context matrix of PMI values shifted by a
+constant, and proposes a sparse Shifted Positive PMI matrix. Factorizing it with SVD matched skip-gram on word
+similarity tasks, while skip-gram stayed better on analogies. This is why the experiment factorizes a PPMI matrix
+instead of training a skip-gram model, and why that choice is a simplification.
+
+**Levy, Goldberg, Dagan. "Improving Distributional Similarity with Lessons Learned from Word Embeddings"**
+(TACL 2015, [page](https://aclanthology.org/Q15-1016/)). Argues that much of the gain of word embeddings comes from
+design choices and hyperparameters, and adapts word2vec's smoothing of the sampling distribution to PPMI. The
+experiment uses its smoothing exponent of 0.75 without tuning it; a later replication reported a different best
+value, so 0.75 is a default and not a measured optimum.
+
+**Barkan, Koenigstein. "Item2Vec: Neural Item Embedding for Collaborative Filtering"**
+([arXiv 1603.04259](https://arxiv.org/abs/1603.04259), 2016). Casts item-based collaborative filtering in the word
+embedding framework, and reports performance comparable to an SVD-based item similarity method. That is the
+premise of treating each listener's artists as a "sentence".
+
 ## Not done
-A literature search beyond these two papers, and any reading of their full text.
+A literature search beyond these papers, and any reading of their full text.

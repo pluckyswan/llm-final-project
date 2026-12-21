@@ -1,0 +1,52 @@
+14,640 ordinary listeners kept; 427 heavy accounts skipped; 36,158 listens from held-out test listeners excluded
+
+TUNING on 3,000 new-artist examples from validation-split listeners
+  statistics from 13,117 listeners (validation listeners left out)
+  fitted 'basket': 40,000 artists, 4,857,686 nonzero pairs, 13 s
+  fitted 'window': 40,000 artists, 3,490,656 nonzero pairs, 13 s
+
+  setting                         hit@1    hit@5   (validation)
+  window  power=0.5 dim=256         1.10%   3.33%
+  window  power=0.5 dim=128         1.07%   3.07%
+  window  power=0.0 dim=128         0.73%   2.90%
+  basket  power=0.5 dim=256         0.77%   2.77%
+  window  power=0.0 dim=256         0.77%   2.73%
+  basket  power=0.5 dim=128         0.70%   2.67%
+  basket  power=0.5 dim=64          0.57%   2.57%
+  window  power=0.5 dim=64          0.73%   2.50%
+  basket  power=0.0 dim=128         0.60%   2.40%
+  window  power=0.0 dim=64          0.73%   2.33%
+  basket  power=0.0 dim=256         0.67%   2.33%
+  basket  power=0.0 dim=64          0.67%   2.10%
+  window  power=0.5 dim=32          0.50%   1.90%
+  basket  power=0.5 dim=32          0.67%   1.77%
+  window  power=0.0 dim=32          0.57%   1.70%
+  basket  power=0.0 dim=32          0.40%   1.43%
+
+  chosen: window, power 0.5, dim 256
+
+FINAL: statistics from 14,640 other listeners; scored once on the 1,597 new-artist test examples
+  fitted 'window': 40,000 artists, 3,793,406 nonzero pairs, 13 s
+
+  method         hit@1                        hit@5
+  most popular    0.31%  (0.13% to 0.73%)      0.81%  (0.48% to 1.39%)
+  co-occurrence   0.56%  (0.30% to 1.07%)      2.07%  (1.48% to 2.89%)
+  embedding       1.25%  (0.81% to 1.93%)      3.13%  (2.38% to 4.10%)
+
+  paired hit@5, embedding vs co-occurrence:
+    both right 17   only embedding 33   only co-occurrence 16
+    either right 66 (4.13%)
+    sign test p = 0.021 (small = a real difference)
+
+  coverage:
+    target artist is in the embedding vocabulary: 65.0%
+    prompt has at least one artist in the vocabulary: 98.6%
+    embedding vocabulary: 40,000 artists, 256 dimensions
+
+  nearest artists (embedding sanity check):
+    radiohead: nirvana, the smiths, jeff buckley, arctic monkeys, the strokes
+    nirvana: soundgarden, red hot chili peppers, pearl jam, foo fighters, green day
+    taylor swift: sabrina carpenter, olivia rodrigo, ariana grande, katy perry, miley cyrus
+    kendrick lamar: kanye west, a ap rocky, tyler the creator, j cole, drake
+    daft punk: dalû, corsairaz, daft punk feat giorgio moroder, charles webster, joe bartolozzi
+    metallica: megadeth, iron maiden, black sabbath, ozzy osbourne, judas priest

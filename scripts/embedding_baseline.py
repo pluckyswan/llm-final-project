@@ -21,6 +21,8 @@ or saved.
 
 Options: --dims 32 64 128 256 512 sets the dimensions tried (default 32 64 128 256, the original
 grid). --tune-only stops after the validation table and never scores the test set.
+--fixed-setting window 0.5 256 skips tuning and uses that setting (used for the staleness test,
+where the statistics come from an earlier day than the test examples).
 """
 
 import argparse
@@ -229,6 +231,12 @@ def main() -> None:
         action="store_true",
         help="stop after the validation table; the test set is never scored",
     )
+    parser.add_argument(
+        "--fixed-setting",
+        nargs=3,
+        metavar=("KIND", "POWER", "DIM"),
+        help="skip tuning and use this setting, for example: window 0.5 256",
+    )
     args = parser.parse_args()
     dims = tuple(sorted(set(args.dims)))
     listeners, held_out, heavy = co.read_listeners()
@@ -240,7 +248,13 @@ def main() -> None:
         user: [sc.normalize_artist(artist) for _, artist in sorted(rows)]
         for user, rows in listeners.items()
     }
-    best = tune(sequences_by_user, dims)
+    if args.fixed_setting:
+        kind, power, dim = args.fixed_setting
+        best = {"kind": kind, "power": float(power), "dim": int(dim)}
+        dims = (best["dim"],) if best["dim"] > max(dims) else dims
+        log(f"\nFixed setting, no tuning: {kind}, power {power}, dim {dim}")
+    else:
+        best = tune(sequences_by_user, dims)
     if args.tune_only:
         log("\nTune-only run: the test set was not scored.")
         return

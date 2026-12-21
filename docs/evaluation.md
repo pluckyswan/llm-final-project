@@ -104,6 +104,10 @@ these exact weights.
   listeners behind the 3,320 test examples.
 - **One day of data, one run.** There is no repeat across training seeds, so differences of a point or two should
   not be read as real.
+- **Every split comes from the same 24 hours.** Training, validation and test examples are split by listener, not by
+  time, so none of the results here measure how quickly the system goes stale. The language model was never tested on
+  a later day. For the co-listening statistics only, a one-day check found no sign of staleness
+  ([embedding experiment](embedding-experiment.md#staleness-check-does-yesterdays-data-work-for-todays-listens-exploratory)).
 - **The sampled rows in the main table were not seeded.** Greedy results are deterministic, but the T=0.7 and T=1.0
   rows were run before seeding existed and would shift slightly on a rerun. `src/evaluate.py` now takes `--seed`.
   One seeded rerun (T=0.7, seed 0, the same 500 examples) gave 33.0% hit@1 and 37.4% hit@5, against 33.2% and 38.0%

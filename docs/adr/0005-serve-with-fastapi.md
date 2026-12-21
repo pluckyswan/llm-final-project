@@ -21,7 +21,7 @@ listening history and sampling settings, and returns ranked artist guesses.
 |---|---|---|
 | **FastAPI + in-process `mlx-lm`** (chosen) | Full control over sampling and ranking; free interactive docs page at `/docs`; same stack as earlier work | We own the request and response handling |
 | `mlx_lm.server` (OpenAI-style) | Less code | Ranking by sampled frequency would live in the client; less control |
-| Ollama | Familiar from earlier work | The MLX-to-Ollama adapter route is untested; risky on a deadline |
+| Ollama | Familiar from earlier work | The MLX-to-Ollama adapter route is untested, so it is risky |
 
 ## Consequences
 

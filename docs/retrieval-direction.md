@@ -76,6 +76,6 @@ Roughly 5 to 7 hours, mostly in sequence.
   The case for retrieval here is the missing taste signal, not freshness.
 
 ## Decision
-Not built before the deadline. This page is the case for building it next. A sensible first step would be a smaller
+Not built. This page is the case for building it next. A sensible first step would be a smaller
 test than the full pipeline: prompt a few hundred validation examples with candidates and see whether the untuned or
 tuned model uses them, before retraining anything.

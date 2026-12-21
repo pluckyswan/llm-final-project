@@ -35,7 +35,7 @@ would be given a format it was never trained on.
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Reports the loaded model and adapter |
-| `POST /predict` | Body: `history` (1 to 100 `{artist, track}` items), `samples` (1 to 32, default 8), `temperature` (0 to 2, default 0.8). Returns up to 5 guesses with `votes` and `share`, plus `answers_used`, `model` and `adapter` |
+| `POST /predict` | Body: `history` (1 to 100 `{artist, track}` items), `samples` (1 to 32, default 8), `temperature` (0 to 2, default 0.7). Returns up to 5 guesses with `votes` and `share`, plus `answers_used`, `model` and `adapter` |
 
 Errors: `422` for an invalid body, `502` when the model produces no usable answer. The model loads once at
 startup, requests are served one at a time, and there is no authentication, because the service is local.

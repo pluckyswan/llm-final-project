@@ -42,7 +42,7 @@ class PredictRequest(BaseModel):
         default=8, ge=1, le=32, description="Answers to sample (ignored when temperature is 0)."
     )
     temperature: float = Field(
-        default=0.8,
+        default=0.7,
         ge=0.0,
         le=2.0,
         description="Sampling temperature. 0 is greedy decoding and returns a single answer.",

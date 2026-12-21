@@ -49,12 +49,14 @@ Training loss is reported every 25 steps (60 reports); the means above are avera
   drifting down slowly. The validation score uses only 100 examples, so differences of about 0.1 are
   probably noise. This was not tested.
 - The adapter used for evaluation and the API is the **final** checkpoint (step 1,500). The lowest validation
-  loss was at step 750 (1.504); it differs from the final 1.537 by less than the noise above. Both checkpoints
-  exist locally, but only the final adapter is committed, and no downstream comparison between them was run.
+  loss was at step 750 (1.504); it differs from the final 1.537 by less than the noise above. A later greedy
+  comparison on 500 test examples ([evaluation](evaluation.md#checkpoints)) found hit@1 of 30.4% at step 250,
+  32.4% at step 750 and 33.6% at step 1,500, so validation loss was a poor guide to downstream accuracy here.
+  Those gaps are within the test-set noise. Only the final adapter is committed.
 
 ## Known issues
 - 13 training batches triggered a warning that some sequences exceed 768 tokens (the longest was 1,199).
   Those examples are cut off, and the cut removes the answer at the end, so they teach nothing. The share
   is small (the 99th percentile of training prompts is 605 tokens), but it was not counted exactly.
-- Not tried: more epochs, a higher LoRA rank, a different learning rate. Given the flat validation curve,
-  more steps alone are unlikely to help; this is untested.
+- Not tried: more epochs, a higher LoRA rank, a different learning rate. Hit@1 rose slowly across checkpoints
+  (30.4%, 32.4%, 33.6%), so more steps might help a little; the gaps are within noise and this is untested.

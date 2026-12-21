@@ -48,7 +48,7 @@ Open <http://127.0.0.1:8000/docs>, or call it directly:
 ```bash
 curl -s -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{
   "history": [{"artist": "Pixies", "track": "Debaser"}, {"artist": "Deftones", "track": "Change"}],
-  "samples": 8, "temperature": 0.8 }'
+  "samples": 8, "temperature": 0.7 }'
 ```
 
 ## Layout

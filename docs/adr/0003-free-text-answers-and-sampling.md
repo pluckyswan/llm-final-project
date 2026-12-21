@@ -51,4 +51,8 @@ sampling method in the inference pipeline.
 
 ## Bella's reasoning
 
-_To be added by Bella._
+**At the time of the decision:** A fixed list would put limits on the model and confine it to that list, so I
+inferred that free-text answers were the better choice.
+
+**Looking back:** Much of my reasoning at the time was inference, and later results confirmed it, as with the
+free-text choice. Sampling also gave us a confidence signal.

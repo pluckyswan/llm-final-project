@@ -24,7 +24,7 @@ The model predicts the **artist name** of the next listen.
 |---|---|---|
 | **A. Next artist** (chosen) | Realistic target; artist repeats are common, so there is a baseline to beat and a new-artist slice to learn from | Less specific than a track |
 | B. Next track | Most useful to a listener | Track names are open-ended with many near-duplicates; exact repeats are rare (median 9.1% in the last 50) |
-| C. Both | Complete | Doubles prompt and evaluation work, with a one-day deadline |
+| C. Both | Complete | Doubles prompt and evaluation work |
 
 ## Consequences
 

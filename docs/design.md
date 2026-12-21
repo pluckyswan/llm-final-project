@@ -1,6 +1,6 @@
 # Next-artist prediction: design
 
-Status: approved by Bella on 2026-12-20 ("go"). Due: afternoon of 2026-12-21.
+Status: approved by Bella on 2026-12-20 ("go").
 Scope: model, local API endpoint, evaluation, documentation, demo.
 Decisions live in [`docs/adr/`](adr/README.md); this page is the overview.
 

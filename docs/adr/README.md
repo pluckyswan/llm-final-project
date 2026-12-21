@@ -12,17 +12,18 @@ considered, and why it matters, so a reader can follow the reasoning without the
 | [0005](0005-serve-with-fastapi.md) | Serve with FastAPI and an in-process model | Accepted |
 | [0006](0006-evaluation-design.md) | Evaluate hit@k against rule baselines, split by repeat vs. new | Accepted |
 
-## Provenance
+## How these records were written
 
-Every record has a **Provenance** line. On 2026-12-20 Bella reviewed the design draft (`docs/design.md`)
-and replied "go" to all proposed defaults. Where a default was Claude's proposal, the record says so.
-The **Bella's reasoning** field is left for Bella to fill in with her own words.
+The context, options and consequences in these records were drafted with Claude, from the design draft
+(`docs/design.md`). On 2026-12-20 Bella reviewed that draft and replied "go" to the proposed defaults. Choices that
+were specifically Claude's, such as the training settings and the data filter, are marked in the text. The
+**Bella's reasoning** sections are Bella's own words, labeled as "at the time" or "later" where that matters.
 
 ## Template
 
 ```
 # ADR NNNN: Title
-Status / Date / Provenance
+Status / Date
 ## Context
 ## Decision
 ## Options considered

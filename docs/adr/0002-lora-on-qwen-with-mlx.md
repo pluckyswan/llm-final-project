@@ -2,8 +2,6 @@
 
 - **Status:** Accepted. A comparison with a second model is open (see Consequences).
 - **Date:** 2026-12-20
-- **Provenance:** Default proposed by Claude (decision D4); accepted by Bella ("go"). Bella asked whether to
-  "experiment with another model too"; that question is still open.
 
 ## Context
 
@@ -36,7 +34,8 @@ measured token lengths (median 313, 99th percentile 605); 512 would have cut off
 
 - The evaluation includes the untuned base model, so the benefit of LoRA is measured, not assumed.
 - Adapters are saved under `adapters/`; only the final adapter files are committed.
-- Open: whether to also train the 0.5B model to compare sizes. The decision waits on measured generation speed.
+- Open: whether to also train the 0.5B model to compare sizes. Bella raised this ("experiment with another model
+  too"), and it is still undecided. The decision waits on measured generation speed.
 
 ## Bella's reasoning
 

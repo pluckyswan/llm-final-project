@@ -2,7 +2,6 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-20
-- **Provenance:** Defaults proposed by Claude (decisions D2 and D3); accepted by Bella ("go").
 
 ## Context
 

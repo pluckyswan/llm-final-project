@@ -2,7 +2,6 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-20
-- **Provenance:** Proposed by Claude as part of the design draft; accepted by Bella ("go").
 
 ## Context
 

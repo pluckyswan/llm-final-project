@@ -2,10 +2,11 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-20
-- **Provenance:** Split rule proposed by Claude (decision D5); accepted by Bella ("go"). The data source followed
-  from Bella choosing the music direction. The filter and sampling rules are Claude's.
 
 ## Context
+
+The data source follows from the project's direction, music listening, which Bella chose. The filter and
+sampling rules below were set in the design draft, not by Bella.
 
 ListenBrainz publishes listening data under CC0 as daily incremental dumps, so no API key is needed. Spotify's
 Developer Policy bans training models on Spotify content, and a personal Spotify export can take up to 30 days,
@@ -35,7 +36,7 @@ Resulting sizes: 2,310 / 306 / 332 users and 6,930 / 306 / 3,320 examples (train
 | **Filter heavy accounts, split by user** (chosen) | Removes automated accounts; test users are new to the model | Does not measure learning one person's taste over time |
 | Use all users | More data | 82.3% of listens come from 1.2% of users, which would dominate training |
 | Split by listen or by time | Matches a real "future listens" setting | Leaks a user's habits into the test set unless done carefully |
-| Several days of dumps | More variety | More download and processing time than we have |
+| Several days of dumps | More variety | More download and processing time |
 
 ## Consequences
 

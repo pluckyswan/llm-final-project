@@ -26,7 +26,7 @@ Rubric asks for a real stretch and an understanding of where the field sits.
   spot, artist embeddings learned from co-listening, which beat co-occurrence counts on new artists (3.13% vs. 2.07%
   hit@5 with one day of data, 3.94% vs. 2.76% with two), tuned on held-back listeners and scored once on the test set
   ([embedding experiment](embedding-experiment.md)). See [related work](related-work.md) and
-  [technique fit](technique-fit.md), which tests six ideas on our own data.
+  [technique fit](technique-fit.md), which tests seven ideas on our own data.
 - **Gaps:** next-listen prediction with a language model is not new, and the model did not beat the baseline. The
   embedding result is small in absolute terms, is not in the served model, and its intervals are optimistic because
   examples from one listener are correlated. Only a handful of papers' abstracts were read, not the full texts. A

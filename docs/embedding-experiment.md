@@ -104,6 +104,11 @@ and names that are not obviously related, so more data visibly helped. That is o
 - **It is still small.** At 3.1% and 3.9% it finds the next artist in its top 5 for about 1 new-artist example in 32
   (one day) and 1 in 25 (two days). We cannot know in advance whether the next listen is new, so this does not raise the headline hit@1. It would fit
   as a "you might also like" suggestion, which is not built.
+- **A rule on the listener's own earlier listens does as well or better.** About 10% of "new" targets had been played
+  earlier the same day, and ranking the listener's own earlier artists (outside the 20-listen window) reached 4.45% to
+  4.70% hit@5 on the same examples, against 3.13% for the embedding with one day of data
+  ([technique fit](technique-fit.md#is-new-really-new-to-the-listener)). The intervals overlap and no paired test was
+  run. The embedding adds a different source, other listeners' taste, and whether the two add up was not tested.
 - **This is a data-volume effect more than a model-class result.** The embedding used 14,640 to 23,793 listeners' statistics and
   the tuned model saw 2,310. It does not show that embeddings beat language models in general.
 - **More data helps**, as with the counts: two days beat one for both the counts and the embedding, at both cutoffs.

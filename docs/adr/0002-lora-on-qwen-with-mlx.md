@@ -1,9 +1,7 @@
 # ADR 0002: Fine-tune Qwen2.5-1.5B-Instruct with LoRA on MLX
 
-- **Status:** Accepted. A comparison with a second model is open (see Consequences).
+- **Status:** Accepted. A comparison with a second model was not run (see Consequences).
 - **Date:** 2026-12-20
-- **Provenance:** Default proposed by Claude (decision D4); accepted by Bella ("go"). Bella asked whether to
-  "experiment with another model too"; that question is still open.
 
 ## Context
 
@@ -20,14 +18,14 @@ Fine-tune **Qwen2.5-1.5B-Instruct** with LoRA through `mlx-lm`:
   (about 0.87 epochs of the 6,930 training examples), maximum sequence length 768;
 - the prompt is masked (`--mask-prompt`), so the loss covers only the answer.
 
-Learning rate, iteration count and sequence length are Claude's choices. The sequence length follows the
+Learning rate, iteration count and sequence length were set in the design draft, not by Bella. The sequence length follows the
 measured token lengths (median 313, 99th percentile 605); 512 would have cut off some answers.
 
 ## Options considered
 
 | Option | For | Against |
 |---|---|---|
-| **Qwen2.5-1.5B + LoRA** (chosen) | Cached, known to run on this machine, enough capacity to try | About 50 minutes per run (estimate) |
+| **Qwen2.5-1.5B + LoRA** (chosen) | Cached, known to run on this machine, enough capacity to try | About 50 minutes per run (estimate; the run took 59) |
 | Qwen2.5-0.5B + LoRA | Faster; same family, so a clean size comparison | Likely weaker |
 | Larger or other families (for example Llama 3.2 3B) | Possibly stronger | Not cached or tested here; changes two things at once if compared with Qwen |
 | No training (prompt only) | No training time | Misses the point of the project. It is still measured as a baseline. |
@@ -36,8 +34,11 @@ measured token lengths (median 313, 99th percentile 605); 512 would have cut off
 
 - The evaluation includes the untuned base model, so the benefit of LoRA is measured, not assumed.
 - Adapters are saved under `adapters/`; only the final adapter files are committed.
-- Open: whether to also train the 0.5B model to compare sizes. The decision waits on measured generation speed.
+- Not done: no second model was trained or scored, so the comparison Bella asked for ("experiment with another model
+  too") was not run. We inferred that a larger model would not solve the main problem (a one-line rule ties the tuned
+  model, and so does a learned ranker), but did not test it.
 
 ## Bella's reasoning
 
-_To be added by Bella._
+Using a familiar model made sense since it was already available. I also wanted to compare models to see which one
+performs better.

@@ -1,0 +1,12 @@
+listens read: 1,996,260; distinct track titles: 401,266
+titles used by 2+ different primary artists: 41,799 (10.4% of titles)
+listens whose title is shared by 2+ artists: 846,726 (42.4% of listens)
+titles with the most different artists (title: artists):
+  'intro': 340
+  'home': 177
+  'silent night': 158
+  'have yourself a merry little christmas': 139
+  'white christmas': 138
+  'untitled': 131
+  'winter wonderland': 122
+  'jingle bells': 118

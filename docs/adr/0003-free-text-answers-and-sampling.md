@@ -2,7 +2,6 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-20
-- **Provenance:** Defaults proposed by Claude (decisions D2 and D3); accepted by Bella ("go").
 
 ## Context
 
@@ -22,14 +21,14 @@ sampling method in the inference pipeline.
 | Option | For | Against |
 |---|---|---|
 | **Free text, sample N, rank by frequency** (chosen) | Needs no artist list; gives a ranked list for hit@k; sampling has a measurable effect | The model can invent artists or vary spelling |
-| Constrain the answer to a fixed candidate list | No invented artists | Needs a vocabulary of artists and extra tooling; more time than we have |
+| Constrain the answer to a fixed candidate list | No invented artists | Needs a vocabulary of artists and extra tooling |
 | Single greedy answer only | Simplest and fastest | No ranked list, so no hit@5; no sampling story |
 
 ## Consequences
 
 - Higher temperature adds variety but is expected to lower hit@1. The comparison shows the size of that trade-off.
 - Answers are normalized before matching (ADR 0006).
-- Cost grows with N, so N is chosen from measured generation speed.
+- Cost grows with N. N = 8 was used for every sampled run, and no other value was compared.
 
 ## Outcome (measured 2026-12-20, 500 test examples, [details](../evaluation.md))
 
@@ -45,7 +44,15 @@ sampling method in the inference pipeline.
 - The prediction that higher temperature lowers hit@1 held only weakly: 33.6%, 33.2%, 33.0% is inside the noise.
 - Higher temperature did push the model off the prompt's artists (top answer from the prompt: 80.2% at T=0,
   59.6% at T=1.0), but those new guesses were almost never right (1 of 248 new-artist examples).
+- Later check on a fixed candidate list: among the 1,597 new-artist test examples, the right artist appeared anywhere
+  in other listeners' data 73.7% of the time with one day of data and 78.1% with two, so a list built from that data
+  would miss 26.3% and 21.9% of them. Restricting answers to the prompt's artists gained at most about 4 points
+  ([technique fit](../technique-fit.md)).
 
 ## Bella's reasoning
 
-_To be added by Bella._
+**At the time of the decision:** A fixed list would put limits on the model and confine it to that list, so I
+inferred that free-text answers were the better choice.
+
+**Looking back:** Much of my reasoning at the time was inference, and later results confirmed it, as with the
+free-text choice. Sampling also gave us a confidence signal.

@@ -1,0 +1,13 @@
+23,793 ordinary listeners kept; 1,211 heavy accounts skipped; 67,466 listens from held-out test listeners excluded
+
+SESSION GAPS: how often the next listen is the same artist, by pause before it
+  under 6 min     84.9% of listens   same artist  38.7%
+  6 to 30 min      9.6% of listens   same artist  33.1%
+  30 min to 2 h    2.5% of listens   same artist  24.9%
+  over 2 h         3.0% of listens   same artist  20.0%
+
+COLLABORATIVE CANDIDATES on the 1597 new-artist test examples (statistics from 23,793 other listeners, 198,138 artists)
+  target artist appears anywhere in the other listeners' data:  78.1%
+  target co-occurs with at least one prompt artist (reachable):   59.7%
+  co-occurrence hit@1:  0.88%   hit@5:  2.76%
+  most-popular-artists baseline hit@5:                           0.94%

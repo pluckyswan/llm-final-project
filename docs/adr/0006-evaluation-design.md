@@ -37,9 +37,10 @@ the whole day, so they are context only and not directly comparable.
 
 ## Outcome (2026-12-20, [details](../evaluation.md))
 
-- The slices changed the conclusion. Overall, the LoRA model (33.6% hit@1) looks like a small gain over the
-  "previous artist" rule (32.6%); that gap is inside the noise. The new-artist slice shows the real picture:
-  0 of 248 right at greedy decoding, the same as the rules.
+- The slices changed the conclusion. On the 500-example subset the LoRA model (33.6% hit@1) looked like a small
+  gain over the "previous artist" rule (32.6%); that gap was inside the noise, and on the full 3,320-example test
+  set it reversed (34.8% vs. 35.4%). The new-artist slice shows the real picture: 0 of 248 right on the subset
+  and 3 of 1,597 on the full set at greedy decoding, against 0 for the rules by design.
 - The low-variety slice caught a defect that the overall number hid: the rule is always right on prompts with
   one repeated artist, while the model got 36 of 40 (all four misses were one rare name copied with a letter dropped).
 - The test subset was 500 of 3,320 examples (252 repeat, 248 new, 40 low-variety), fixed by a seed so every

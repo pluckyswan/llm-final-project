@@ -28,6 +28,16 @@ class ArtistPredictor:
             self._load, model_id, adapter_path
         ).result()
 
+    def seed(self, value: int) -> None:
+        """Seed MLX's random generator on the model thread, so sampled runs can be repeated."""
+
+        def apply() -> None:
+            import mlx.core as mx
+
+            mx.random.seed(value)
+
+        self._worker.submit(apply).result()
+
     @staticmethod
     def _load(model_id: str, adapter_path: str | None):
         # Imported here so the scoring and prompt code can be tested without MLX installed.

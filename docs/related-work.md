@@ -33,8 +33,9 @@ recall and 79% in NDCG. It gives no absolute values, and does not say what the p
 
 ## What this project adds
 - A fully open, laptop-scale pipeline: CC0 listening data, LoRA on a 1.5B model, a local API.
-- A plain negative result with evidence: fine-tuning raised hit@1 from 18.0% to 33.6% and matched, but did not beat,
-  a one-line rule, with essentially no success on new artists.
+- A plain negative result with evidence: fine-tuning raised hit@1 from 18.0% to 33.6% on a 500-example subset, but on
+  the full test set the tuned model (34.8%) did not beat a one-line rule (35.4%), with essentially no success on new
+  artists.
 - A data-quality finding that affects anyone using ListenBrainz dumps: 1.2% of users produced 82.3% of listens in
   one 24-hour dump ([data card](data.md)).
 

@@ -98,3 +98,57 @@ def aggregate(records: list[dict]) -> dict[str, dict]:
             summary[name]["hit@1"] = sum(r["hit@1"] for r in rows) / len(rows)
             summary[name]["hit@5"] = sum(r["hit@5"] for r in rows) / len(rows)
     return summary
+
+
+def calibration_table(
+    shares: list[float], hits: list[bool], edges: tuple[float, ...] = (0.5, 0.75, 1.0)
+) -> list[dict]:
+    """Hit rate grouped by the top answer's vote share (how many sampled answers agreed).
+
+    Buckets are [0, e1), [e1, e2), ... and finally "e_last or more".
+    """
+    lows = [0.0, *edges]
+    rows = []
+    for i, low in enumerate(lows):
+        high = lows[i + 1] if i + 1 < len(lows) else None
+        picked = [
+            hit
+            for share, hit in zip(shares, hits, strict=True)
+            if share >= low and (high is None or share < high)
+        ]
+        label = f"{low:.2f} to <{high:.2f}" if high is not None else f"{low:.2f} or more"
+        rows.append(
+            {
+                "bucket": label,
+                "n": len(picked),
+                "hit@1": sum(picked) / len(picked) if picked else None,
+            }
+        )
+    return rows
+
+
+def selective_accuracy(
+    shares: list[float], hits: list[bool], thresholds: tuple[float, ...]
+) -> list[dict]:
+    """Accuracy and coverage when answering only if the top answer's share meets a threshold."""
+    rows = []
+    for threshold in thresholds:
+        kept = [hit for share, hit in zip(shares, hits, strict=True) if share >= threshold]
+        rows.append(
+            {
+                "min_share": threshold,
+                "coverage": len(kept) / len(shares) if shares else 0.0,
+                "accuracy": sum(kept) / len(kept) if kept else None,
+            }
+        )
+    return rows
+
+
+def auc(scores: list[float], labels: list[bool]) -> float | None:
+    """Chance a random correct example outscores a random incorrect one (ties count half)."""
+    positives = [s for s, label in zip(scores, labels, strict=True) if label]
+    negatives = [s for s, label in zip(scores, labels, strict=True) if not label]
+    if not positives or not negatives:
+        return None
+    wins = sum((p > n) + 0.5 * (p == n) for p in positives for n in negatives)
+    return wins / (len(positives) * len(negatives))

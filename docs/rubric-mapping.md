@@ -13,15 +13,16 @@ evaluation with an evaluation dataset.
   See the [data card](data.md) and [ADR 0006](adr/0006-evaluation-design.md).
 - **Evaluation process:** two rule baselines, the untuned model, three sampling settings, three checkpoints, slices
   (repeat, new, low-variety), 95% intervals and an analysis of what the model answers. See [evaluation](evaluation.md).
-- **Gaps:** the tuned model only matches the "previous artist" rule and gets essentially no new-artist examples
-  right. Examples from one listener are correlated, so intervals are optimistic. One training run, one day of data.
+- **Gaps:** the tuned model does not beat the "previous artist" rule (34.8% vs. 35.4% on the full test set) and
+  gets 3 of 1,597 new-artist examples right. Examples from one listener are correlated, so intervals are optimistic.
+  One training run, one day of data.
 
 ### Innovation and creativity (20)
 Rubric asks for a real stretch and an understanding of where the field sits.
 - **Evidence:** the project moved to an open CC0 source after finding that Spotify's Developer Policy forbids
   training on its content ([ADR 0004](adr/0004-data-source-filter-and-split.md)); the data-quality finding that 1.2%
   of users made 82.3% of listens; slicing by repeat and new artists, which showed the model mostly copies; the
-  observation that validation loss was a poor guide to hit@1. See [related work](related-work.md).
+  observation that validation loss was a poor guide to hit@1. See [related work](related-work.md) and [technique fit](technique-fit.md), which tests five ideas on our own data.
 - **Gaps:** next-listen prediction with a language model is not new, and the model did not beat the baseline. Only
   two papers' abstracts were read. A second model size was not tried.
 

@@ -62,3 +62,27 @@ def test_aggregate_reports_each_slice_and_handles_empty_slices():
     assert summary["repeat"] == {"n": 2, "hit@1": 0.5, "hit@5": 1.0}
     assert summary["new"] == {"n": 1, "hit@1": 0.0, "hit@5": 0.0}
     assert summary["low_variety"] == {"n": 0}
+
+
+def test_calibration_table_groups_by_vote_share():
+    shares = [0.25, 0.5, 0.75, 1.0, 1.0]
+    hits = [False, False, True, True, True]
+    table = sc.calibration_table(shares, hits)
+    assert [row["n"] for row in table] == [1, 1, 1, 2]
+    assert table[0]["hit@1"] == 0.0
+    assert table[3]["hit@1"] == 1.0
+    assert sc.calibration_table([], [])[0]["hit@1"] is None
+
+
+def test_selective_accuracy_trades_coverage_for_accuracy():
+    shares = [0.25, 0.5, 1.0, 1.0]
+    hits = [False, False, True, True]
+    rows = sc.selective_accuracy(shares, hits, thresholds=(0.0, 1.0))
+    assert rows[0] == {"min_share": 0.0, "coverage": 1.0, "accuracy": 0.5}
+    assert rows[1] == {"min_share": 1.0, "coverage": 0.5, "accuracy": 1.0}
+
+
+def test_auc_perfect_random_and_undefined():
+    assert sc.auc([0.9, 0.8, 0.2, 0.1], [True, True, False, False]) == 1.0
+    assert sc.auc([0.5, 0.5], [True, False]) == 0.5
+    assert sc.auc([0.1, 0.2], [True, True]) is None

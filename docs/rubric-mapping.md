@@ -41,7 +41,8 @@ Rubric asks for a real stretch and an understanding of where the field sits.
   hit@5; T=1.0 33.0% and 36.6% ([ADR 0003](adr/0003-free-text-answers-and-sampling.md)). Measured speed on an M3 Pro:
   about 0.3 s per greedy request, about 1.4 to 1.9 s with 8 samples. The model is loaded once, and the samples come
   from one batched call.
-- **Gaps:** no prompt-prefix caching, and sampled runs are not seeded.
+- **Gaps:** no prompt-prefix caching. Sampled runs can be seeded (`--seed`), but the sampled rows in the main
+  results table were run before that existed.
 
 ## III. Documentation and presentation (30)
 ### Technical documentation (15)

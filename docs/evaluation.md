@@ -91,13 +91,23 @@ Validation loss on 100 examples was a poor guide to the score that matters here.
 are inside the test-set noise, so they suggest a trend and do not prove one. The new-artist slice stays at 0.0%
 at every checkpoint.
 
+**Reproducing the checkpoint rows.** Only the final adapter is committed. The intermediate checkpoint files
+(`adapters/qwen2.5-1.5b/0000250_adapters.safetensors` and so on) are gitignored, so they exist only on the machine
+that trained them, and a fresh clone cannot re-run these two rows. They were scored from a scratch folder holding a
+copy of one checkpoint renamed `adapters.safetensors` next to `adapter_config.json`, which is why
+`results/lora_step250.json` and `results/lora_step750.json` record a temporary path under `adapter` in their config.
+Retraining with `scripts/train.sh` saves the same checkpoints, but it was not tested whether a rerun reproduces
+these exact weights.
+
 ## Reading these numbers carefully
 - **Examples from one listener are correlated**, so the intervals above are optimistic. There are only 332 test
   listeners behind the 3,320 test examples.
 - **One day of data, one run.** There is no repeat across training seeds, so differences of a point or two should
   not be read as real.
-- **Sampled runs are not seeded.** Greedy results are deterministic; the T=0.7 and T=1.0 rows would shift slightly
-  on a rerun.
+- **The sampled rows in the main table were not seeded.** Greedy results are deterministic, but the T=0.7 and T=1.0
+  rows were run before seeding existed and would shift slightly on a rerun. `src/evaluate.py` now takes `--seed`.
+  One seeded rerun (T=0.7, seed 0, the same 500 examples) gave 33.0% hit@1 and 37.4% hit@5, against 33.2% and 38.0%
+  unseeded (`results/lora_seeded_t0.7.json`, [technique fit](technique-fit.md)). That is one rerun, not a spread.
 - **Names are matched as text.** A correct answer spelled differently, or a collaboration credit written in a
   different order, counts as a miss. Scores are a lower bound.
 - **New artists are hard by nature.** Naming one specific unseen artist out of tens of thousands from 20 listens is

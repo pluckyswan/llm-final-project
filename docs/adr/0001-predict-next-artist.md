@@ -16,7 +16,8 @@ listeners (30 to 500 listens that day, 103,736 predictions, history of the last 
 
 A separate check on track titles (`scripts/same_title_check.py`, `results/same_title_check.txt`) read a 2-million-listen
 slice of the same dump. 10.4% of its distinct titles were used by two or more different artists, and those titles
-covered 42.4% of listens (for example "Intro" under 340 artists). So a title alone does not identify a track. The
+covered 42.4% of listens (for example "Intro" under 340 artists; the same figure as the last bullet above by
+coincidence, and a different measure). So a title alone does not identify a track. The
 slice is not a random sample, December covers such as "Silent Night" inflate the figure, and the artist grouping is
 approximate.
 

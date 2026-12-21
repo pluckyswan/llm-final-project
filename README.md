@@ -99,6 +99,7 @@ not part of the served model: [docs/embedding-experiment.md](docs/embedding-expe
 - [Retrieval direction](docs/retrieval-direction.md) (what we would build next, and its measured ceiling)
 - [Rubric map](docs/rubric-mapping.md)
 - [Demo script](docs/demo.md)
+- [Demo slides](docs/slides.html) (open in a browser; arrow keys to move, N for speaker notes)
 
 ## Development
 Work happens on short-lived branches and reaches `main` through pull requests. Run `uv run ruff check .`

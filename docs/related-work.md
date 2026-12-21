@@ -62,5 +62,29 @@ value, so 0.75 is a default and not a measured optimum.
 embedding framework, and reports performance comparable to an SVD-based item similarity method. That is the
 premise of treating each listener's artists as a "sentence".
 
+## How production systems split the work
+Spotify is the best-known case. Everything here comes from press coverage, Spotify announcements and secondary
+write-ups, as returned by a web search on 2026-12-21. The pages were not read in full, Spotify has not published
+the internals of these features, and several sources are years old, so treat it as orientation and not as fact about
+the systems today.
+
+| Feature | What the sources say | Where the heavy lifting is |
+|---|---|---|
+| DJ | [Spotify's launch post](https://newsroom.spotify.com/2023-02-22/spotify-debuts-a-new-ai-dj-right-in-your-pocket/) (2023) names three parts: its existing personalization technology picks the music, OpenAI's generative AI helps write the commentary, and an acquired company's voice model speaks it | The recommender picks songs; the language model narrates |
+| AI Playlist, Prompted Playlist | Press coverage of the announcements ([2024](https://techcrunch.com/2024/04/07/spotify-launches-personalized-ai-playlists-you-can-build-using-prompts), [2026](https://techcrunch.com/2026/01/22/spotify-brings-ai-powered-prompted-playlists-to-the-u-s-and-canada/)) says language models interpret the request and a personalization layer uses the listener's history | The language model is the interface; history still shapes the result |
+| Discover Weekly | Explainers from about 2017 to 2019 ([one](https://hackernoon.com/spotifys-discover-weekly-how-machine-learning-finds-your-new-music-19a41ab76efe), [two](https://medium.com/the-sound-of-ai/spotifys-discover-weekly-explained-breaking-from-your-music-bubble-or-maybe-not-b506da144123)) describe collaborative filtering on listening behavior as the core, plus models of text about artists and of the audio itself | Behavior-trained models |
+| Pipeline shape | A [2021 Spotify engineering post](https://engineering.atspotify.com/2021/11/the-rise-and-lessons-learned-of-ml-models-to-personalize-content-on-home-part-i) describes choosing candidates and then ranking them. A [2025 talk](https://ai.engineer/talks/5YSJEP0HWzM-personalization-in-era-llms) and a [third-party write-up of it](https://www.zenml.io/llmops-database/personalized-music-recommendation-at-scale-using-llms-and-user-embeddings.md) say a few hundred candidates are ranked, models have moved toward transformer sequence models, and the direction is a steerable model with a language-model backbone (weakest evidence here: only search-result summaries of those two) | Candidate generation, then ranking |
+
+**Not found:** how the queue and autoplay work, how Spotify avoids a model that just repeats the last item, and any
+internals of the models.
+
+**How this relates to the project.**
+- The split matches what we measured: a language model learned to copy recent artists, while behavior data
+  (co-listening counts and embeddings) held the only discovery signal we found.
+- The embedding experiment is a small version of behavior-based candidate generation, and "candidates, then ranking"
+  is the retrieve-then-rank idea in [embedding experiment](embedding-experiment.md#not-tried), which is not built.
+- A product is probably judged on whether listeners like the result, not on an exact next-artist match. That is my
+  inference; the sources do not say how these features are evaluated.
+
 ## Not done
-A literature search beyond these papers, and any reading of their full text.
+A literature search beyond these sources, and any reading of their full text.

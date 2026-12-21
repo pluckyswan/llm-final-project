@@ -61,7 +61,7 @@ def test_predict_uses_documented_defaults():
     client, fake = make_client([("Pixies", 1)])
     with client:
         client.post("/predict", json=BODY)
-    assert fake.calls[0][1:] == (8, 0.8)
+    assert fake.calls[0][1:] == (8, 0.7)
 
 
 @pytest.mark.parametrize(

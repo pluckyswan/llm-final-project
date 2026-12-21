@@ -31,6 +31,21 @@ sampling method in the inference pipeline.
 - Answers are normalized before matching (ADR 0006).
 - Cost grows with N, so N is chosen from measured generation speed.
 
+## Outcome (measured 2026-12-20, 500 test examples, [details](../evaluation.md))
+
+| Setting | hit@1 | hit@5 | Time for 500 prompts |
+|---|---|---|---|
+| Greedy (T=0) | 33.6% | 33.6% (one answer only) | 191 s |
+| T=0.7, 8 samples | 33.2% | 38.0% | 886 s |
+| T=1.0, 8 samples | 33.0% | 36.6% | 946 s |
+
+- Sampling did not change hit@1 beyond noise, and it bought a few points of hit@5 at roughly 4.6 times the time.
+- T=0.7 had the best hit@5 with hit@1 tied to greedy, so **0.7 is the served default** (changed from the 0.8
+  in the first draft of the API, which was never measured).
+- The prediction that higher temperature lowers hit@1 held only weakly: 33.6%, 33.2%, 33.0% is inside the noise.
+- Higher temperature did push the model off the prompt's artists (top answer from the prompt: 80.2% at T=0,
+  59.6% at T=1.0), but those new guesses were almost never right (1 of 248 new-artist examples).
+
 ## Bella's reasoning
 
 _To be added by Bella._

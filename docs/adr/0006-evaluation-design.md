@@ -35,6 +35,18 @@ the whole day, so they are context only and not directly comparable.
 - Normalized string matching misses spelling variants and reordered collaboration credits, so scores are a lower bound.
 - A model that copies the previous artist can score well overall; the new-artist slice guards against over-crediting it.
 
+## Outcome (2026-12-20, [details](../evaluation.md))
+
+- The slices changed the conclusion. Overall, the LoRA model (33.6% hit@1) looks like a small gain over the
+  "previous artist" rule (32.6%); that gap is inside the noise. The new-artist slice shows the real picture:
+  0 of 248 right at greedy decoding, the same as the rules.
+- The low-variety slice caught a defect that the overall number hid: the rule is always right on prompts with
+  one repeated artist, while the model got 36 of 40 (all four misses were one rare name copied with a letter dropped).
+- The test subset was 500 of 3,320 examples (252 repeat, 248 new, 40 low-variety), fixed by a seed so every
+  system saw the same prompts.
+- Examples from one listener are correlated, so the confidence intervals in the evaluation write-up are
+  optimistic.
+
 ## Bella's reasoning
 
 _To be added by Bella._

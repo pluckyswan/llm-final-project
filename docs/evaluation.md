@@ -1,0 +1,76 @@
+# Evaluation
+
+How well the LoRA-tuned model predicts the next artist, compared with simple rules and the untuned base model.
+The design is in [ADR 0006](adr/0006-evaluation-design.md); this page has the measured results. Everything here
+can be regenerated: `src/evaluate.py` writes `results/*.json` and `scripts/analyze_predictions.py` prints the
+extra analysis.
+
+## Setup
+- **Test set:** 500 examples drawn with a fixed seed from the 3,320 held-out examples (332 listeners the model
+  never saw in training). Every system saw the same 500 prompts.
+- **Slices:** 252 *repeat* examples (the true artist is among the 20 listens in the prompt), 248 *new* examples
+  (it is not), and 40 *low-variety* examples (the prompt contains one artist only).
+- **Metrics:** hit@1 and hit@5 on normalized artist names (lowercase, punctuation removed).
+- **Systems:** two rules, the untuned Qwen2.5-1.5B-Instruct, and the same model with the LoRA adapter
+  (`adapters/qwen2.5-1.5b`, final checkpoint). Model rows use greedy decoding (T=0, one answer) or 8 sampled
+  answers ranked by frequency (T=0.7 and T=1.0).
+
+## Results
+| System | hit@1 all | hit@5 all | hit@1 repeat | hit@1 new | hit@5 new | hit@1 low-variety |
+|---|---|---|---|---|---|---|
+| rule: most recent artists | 32.6% | 42.0% | 64.7% | 0.0% | 0.0% | 100.0% |
+| rule: most frequent in prompt | 24.0% | 41.8% | 47.6% | 0.0% | 0.0% | 100.0% |
+| base model, T=0.0 | 18.0% | 18.0% | 35.7% | 0.0% | 0.0% | 90.0% |
+| base model, T=0.7 | 17.0% | 22.6% | 33.7% | 0.0% | 0.0% | 90.0% |
+| base model, T=1.0 | 18.0% | 23.4% | 35.7% | 0.0% | 0.0% | 90.0% |
+| **LoRA model, T=0.0** | **33.6%** | 33.6% | 66.7% | 0.0% | 0.0% | 90.0% |
+| LoRA model, T=0.7 | 33.2% | 38.0% | 65.9% | 0.0% | 0.4% | 90.0% |
+| LoRA model, T=1.0 | 33.0% | 36.6% | 65.1% | 0.4% | 0.8% | 92.5% |
+
+At T=0 there is a single answer, so hit@5 equals hit@1 by construction. The "most recent artists" rule lists the
+five most recently played distinct artists, which is why its hit@5 is high.
+
+## What the results say
+1. **The LoRA run worked.** Greedy hit@1 went from 18.0% (95% interval 14.9% to 21.6%) to 33.6% (29.6% to
+   37.9%). The intervals do not overlap.
+2. **It did not beat the simplest rule.** Guessing the previous artist scores 32.6% (28.6% to 36.8%). On the 500
+   prompts both were right on 147, only the model on 21, and only the rule on 16. That difference is not
+   meaningful.
+3. **The model mostly learned to copy.** Its top answer equals the previous artist 50.2% of the time, against
+   19.8% for the base model. The base model usually names some artist from the prompt (89.6%) but rarely the most
+   recent one. Fine-tuning taught the model the habit the rule already encodes.
+4. **It cannot predict new artists.** On the 248 new-artist examples the tuned model was right 0 times with greedy
+   decoding and 1 time at T=1.0 (hit@5: 0.0%, 0.4%, 0.8%). A tuned model that is right on none of these is no better
+   than the rules, which cannot name a new artist by design. With 248 examples we also cannot tell a true rate of
+   0% from one around 1%.
+5. **Sampling barely moves hit@1.** 33.6%, 33.2%, 33.0% across the three settings is inside the noise. Sampling
+   gave a few points of hit@5 (38.0% at T=0.7), still below the rule's 42.0%, and cost about 4.6 times the time
+   (191 s greedy vs. 886 s at T=0.7 for 500 prompts, on an M3 Pro). Higher temperature moved the top answer off
+   the prompt's artists (80.2% at T=0, 59.6% at T=1.0), but those guesses were almost never right.
+6. **A defect the average hid.** On prompts with a single repeated artist the rule is always right, and the model
+   was right on 36 of 40. All four misses were one unusual name (`eebrozgi`) copied back with a letter dropped
+   (`ebrozgi`), probably from one listener. Exact copying of rare spellings is a weakness of a small model.
+
+## Checkpoints
+Greedy decoding on the same 500 prompts, for three saved checkpoints of the same training run:
+
+| Checkpoint | hit@1 all | hit@1 repeat | hit@1 new | hit@1 low-variety |
+|---|---|---|---|---|
+| Step 250 | 30.4% | 60.3% | 0.0% | 97.5% |
+| Step 750 | 32.4% | 64.3% | 0.0% | 90.0% |
+| Step 1,500 (final) | 33.6% | 66.7% | 0.0% | 90.0% |
+
+Hit@1 rose slowly with training, while validation loss was flat after step 250 (see [training notes](training.md)).
+Validation loss on 100 examples was a poor guide to the score that matters here. The gaps (about 1 to 3 points)
+are inside the test-set noise, so they suggest a trend and do not prove one. The new-artist slice stays at 0.0%
+at every checkpoint.
+
+## Reading these numbers carefully
+- **Examples from one listener are correlated**, so the intervals above are optimistic. There are only 332 test
+  listeners behind the 3,320 test examples.
+- **One day of data, one run.** There is no repeat across training seeds, so differences of a point or two should
+  not be read as real.
+- **Names are matched as text.** A correct answer spelled differently, or a collaboration credit written in a
+  different order, counts as a miss. Scores are a lower bound.
+- **New artists are hard by nature.** Naming one specific unseen artist out of tens of thousands from 20 listens is
+  a very low-probability event. We did not look up a published figure for this task to compare against.

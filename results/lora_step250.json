@@ -1,0 +1,3109 @@
+{
+  "created": "2026-12-21T04:06:48+00:00",
+  "config": {
+    "n_examples": 500,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter": "/private/tmp/claude-501/-Users-bquintero-Desktop-Repos-llm-class-2026-fall-cohort/d5be619b-1e79-4c0d-a90e-bea30e433dda/scratchpad/ckpt_0000250",
+    "temperatures": [
+      0.0
+    ],
+    "samples": 8
+  },
+  "rules": {
+    "rule: most recent artists": {
+      "all": {
+        "n": 500,
+        "hit@1": 0.326,
+        "hit@5": 0.42
+      },
+      "repeat": {
+        "n": 252,
+        "hit@1": 0.6468253968253969,
+        "hit@5": 0.8333333333333334
+      },
+      "new": {
+        "n": 248,
+        "hit@1": 0.0,
+        "hit@5": 0.0
+      },
+      "low_variety": {
+        "n": 40,
+        "hit@1": 1.0,
+        "hit@5": 1.0
+      }
+    },
+    "rule: most frequent in prompt": {
+      "all": {
+        "n": 500,
+        "hit@1": 0.24,
+        "hit@5": 0.418
+      },
+      "repeat": {
+        "n": 252,
+        "hit@1": 0.47619047619047616,
+        "hit@5": 0.8293650793650794
+      },
+      "new": {
+        "n": 248,
+        "hit@1": 0.0,
+        "hit@5": 0.0
+      },
+      "low_variety": {
+        "n": 40,
+        "hit@1": 1.0,
+        "hit@5": 1.0
+      }
+    },
+    "LoRA model, T=0.0": {
+      "all": {
+        "n": 500,
+        "hit@1": 0.304,
+        "hit@5": 0.304
+      },
+      "repeat": {
+        "n": 252,
+        "hit@1": 0.6031746031746031,
+        "hit@5": 0.6031746031746031
+      },
+      "new": {
+        "n": 248,
+        "hit@1": 0.0,
+        "hit@5": 0.0
+      },
+      "low_variety": {
+        "n": 40,
+        "hit@1": 0.975,
+        "hit@5": 0.975
+      }
+    }
+  },
+  "model_runs": {
+    "0.0": {
+      "metrics": {
+        "all": {
+          "n": 500,
+          "hit@1": 0.304,
+          "hit@5": 0.304
+        },
+        "repeat": {
+          "n": 252,
+          "hit@1": 0.6031746031746031,
+          "hit@5": 0.6031746031746031
+        },
+        "new": {
+          "n": 248,
+          "hit@1": 0.0,
+          "hit@5": 0.0
+        },
+        "low_variety": {
+          "n": 40,
+          "hit@1": 0.975,
+          "hit@5": 0.975
+        }
+      },
+      "seconds": 187.9,
+      "predictions": [
+        {
+          "target": "Bear McCreary feat. Morgan Sorne",
+          "ranked": [
+            "Sonic Mayhem"
+          ]
+        },
+        {
+          "target": "Mariah Carey",
+          "ranked": [
+            "Brenda Lee"
+          ]
+        },
+        {
+          "target": "Oliver Tree",
+          "ranked": [
+            "Oliver Tree"
+          ]
+        },
+        {
+          "target": "Nedaj",
+          "ranked": [
+            "Nedaj"
+          ]
+        },
+        {
+          "target": "William Clark Green",
+          "ranked": [
+            "William Clark Green"
+          ]
+        },
+        {
+          "target": "Journey",
+          "ranked": [
+            "Hellyeah"
+          ]
+        },
+        {
+          "target": "Michael Jackson",
+          "ranked": [
+            "Michael Jackson"
+          ]
+        },
+        {
+          "target": "CODE KUNST, Jung Kook",
+          "ranked": [
+            "BTS"
+          ]
+        },
+        {
+          "target": "Cigarettes After Sex",
+          "ranked": [
+            "M83"
+          ]
+        },
+        {
+          "target": "aespa",
+          "ranked": [
+            "aespa"
+          ]
+        },
+        {
+          "target": "Disarstar",
+          "ranked": [
+            "Hira"
+          ]
+        },
+        {
+          "target": "FEX",
+          "ranked": [
+            "Poets Of The Fall"
+          ]
+        },
+        {
+          "target": "DRYM",
+          "ranked": [
+            "Majid Khan"
+          ]
+        },
+        {
+          "target": "Polaris",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "Sohail Sen & Altamash Faridi",
+          "ranked": [
+            "Rohail Hyatt"
+          ]
+        },
+        {
+          "target": "Barry Ryan",
+          "ranked": [
+            "Fat Larry's Band"
+          ]
+        },
+        {
+          "target": "Kikuo, Hatsune Miku",
+          "ranked": [
+            "Moe Shop"
+          ]
+        },
+        {
+          "target": "Jeff Buckley",
+          "ranked": [
+            "Black Country, New Road"
+          ]
+        },
+        {
+          "target": "V",
+          "ranked": [
+            "Jin"
+          ]
+        },
+        {
+          "target": "Olivia Rodrigo",
+          "ranked": [
+            "Majewski"
+          ]
+        },
+        {
+          "target": "R.E.M.",
+          "ranked": [
+            "Sufjan Stevens"
+          ]
+        },
+        {
+          "target": "CairoKee",
+          "ranked": [
+            "CairoKee"
+          ]
+        },
+        {
+          "target": "bangtantv",
+          "ranked": [
+            "bangtantv"
+          ]
+        },
+        {
+          "target": "Hylen",
+          "ranked": [
+            "Asahi Crew, Zeroth, Hylen"
+          ]
+        },
+        {
+          "target": "HBz, Vion Konger",
+          "ranked": [
+            "Mistle Tunes"
+          ]
+        },
+        {
+          "target": "Carlos Baute",
+          "ranked": [
+            "Fernando Guti\u00e9rrez"
+          ]
+        },
+        {
+          "target": "Natural Snow Buildings",
+          "ranked": [
+            "Natural Snow Buildings"
+          ]
+        },
+        {
+          "target": "aespa",
+          "ranked": [
+            "aespa"
+          ]
+        },
+        {
+          "target": "Paramore",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "CORTIS",
+          "ranked": [
+            "CORTIS"
+          ]
+        },
+        {
+          "target": "Deftones",
+          "ranked": [
+            "Mimic"
+          ]
+        },
+        {
+          "target": "Lil Tecca",
+          "ranked": [
+            "Lil Tecca"
+          ]
+        },
+        {
+          "target": "Nika Lenz \u2022 kaza",
+          "ranked": [
+            "Enoa (Hikaru Tono)"
+          ]
+        },
+        {
+          "target": "jolle",
+          "ranked": [
+            "Nina Chuba"
+          ]
+        },
+        {
+          "target": "Wally, HLWA",
+          "ranked": [
+            "The Classic Crime"
+          ]
+        },
+        {
+          "target": "MILGRAM \u30df\u30b3\u30c8 (CV: \u82b1\u6c5f\u590f\u6a39)",
+          "ranked": [
+            "MILGRAM"
+          ]
+        },
+        {
+          "target": "Locust, Olive Kimoto",
+          "ranked": [
+            "Locust"
+          ]
+        },
+        {
+          "target": "Glokk40Spaz",
+          "ranked": [
+            "Malie Donn"
+          ]
+        },
+        {
+          "target": "Vangelis",
+          "ranked": [
+            "Vangelis"
+          ]
+        },
+        {
+          "target": "How to Destroy Angels",
+          "ranked": [
+            "How to Destroy Angels"
+          ]
+        },
+        {
+          "target": "Womack & Womack",
+          "ranked": [
+            "Brenda Valente"
+          ]
+        },
+        {
+          "target": "Jalen Ngonda",
+          "ranked": [
+            "Lambchop"
+          ]
+        },
+        {
+          "target": "LNGSHOT",
+          "ranked": [
+            "Mollie Elizabeth"
+          ]
+        },
+        {
+          "target": "Donald Lawrence",
+          "ranked": [
+            "Donnie McClurkin"
+          ]
+        },
+        {
+          "target": "Sonic Observations",
+          "ranked": [
+            "Mentatranque"
+          ]
+        },
+        {
+          "target": "Metallica",
+          "ranked": [
+            "Metallica"
+          ]
+        },
+        {
+          "target": "Malcolm Todd",
+          "ranked": [
+            "Torturedskin"
+          ]
+        },
+        {
+          "target": "Die Frechheit",
+          "ranked": [
+            "Suzi Sabotage"
+          ]
+        },
+        {
+          "target": "Miguel",
+          "ranked": [
+            "Kaleidoscope"
+          ]
+        },
+        {
+          "target": "XavlegbmaofffassssitimiwoamndutroabcwapwaeiippohfffX",
+          "ranked": [
+            "Sorcerer"
+          ]
+        },
+        {
+          "target": "\u3042\u304d\u3084\u307e\u3046\u306b",
+          "ranked": [
+            "ZUN"
+          ]
+        },
+        {
+          "target": "And One",
+          "ranked": [
+            "And One"
+          ]
+        },
+        {
+          "target": "Clara Nunes",
+          "ranked": [
+            "Nerdy Girl"
+          ]
+        },
+        {
+          "target": "ver2gris, samoss",
+          "ranked": [
+            "wasting shit"
+          ]
+        },
+        {
+          "target": "kors k",
+          "ranked": [
+            "HASEKO"
+          ]
+        },
+        {
+          "target": "Coldplay",
+          "ranked": [
+            "Blur"
+          ]
+        },
+        {
+          "target": "Seven Lions & Echos",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "Simon & Garfunkel",
+          "ranked": [
+            "Die drei ???"
+          ]
+        },
+        {
+          "target": "Childish Gambino",
+          "ranked": [
+            "Childish Gambino"
+          ]
+        },
+        {
+          "target": "Grant",
+          "ranked": [
+            "Moss"
+          ]
+        },
+        {
+          "target": "Black Sabbath",
+          "ranked": [
+            "Megadeth"
+          ]
+        },
+        {
+          "target": "Daniel Pemberton",
+          "ranked": [
+            "Daniel Pemberton"
+          ]
+        },
+        {
+          "target": "CODE KUNST",
+          "ranked": [
+            "Jung Kook"
+          ]
+        },
+        {
+          "target": "Die drei ???",
+          "ranked": [
+            "Die drei ???"
+          ]
+        },
+        {
+          "target": "Chl\u00f6e",
+          "ranked": [
+            "AUGUST 08"
+          ]
+        },
+        {
+          "target": "Nobuyoshi Sano",
+          "ranked": [
+            "The Beatles"
+          ]
+        },
+        {
+          "target": "Dance Gavin Dance",
+          "ranked": [
+            "Taku Iwasaki"
+          ]
+        },
+        {
+          "target": "FUERZA NUEVA",
+          "ranked": [
+            "John Grant"
+          ]
+        },
+        {
+          "target": "Kevin Abstract",
+          "ranked": [
+            "Malcolm Todd"
+          ]
+        },
+        {
+          "target": "Metallica",
+          "ranked": [
+            "Cage the Elephant"
+          ]
+        },
+        {
+          "target": "Pierce the Veil",
+          "ranked": [
+            "Sleeping With Sirens"
+          ]
+        },
+        {
+          "target": "Franz Ferdinand",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "Goo Goo Dolls",
+          "ranked": [
+            "The Killers"
+          ]
+        },
+        {
+          "target": "Flo Rida",
+          "ranked": [
+            "Mambo"
+          ]
+        },
+        {
+          "target": "Sufjan Stevens",
+          "ranked": [
+            "Sufjan Stevens"
+          ]
+        },
+        {
+          "target": "bumboi",
+          "ranked": [
+            "LEARNING TO NOT GIVE A FUCK (PROD. LIL CUBENSIS"
+          ]
+        },
+        {
+          "target": "Salmo",
+          "ranked": [
+            "Miley Cyrus"
+          ]
+        },
+        {
+          "target": "Luedji Luna, Milton Nascimento, Kato Change, Lucas Cirillo",
+          "ranked": [
+            "Luedji Luna, Seu Jorge, Arthur Verocai, Fejuca"
+          ]
+        },
+        {
+          "target": "Freddie Aguilar",
+          "ranked": [
+            "Amaria"
+          ]
+        },
+        {
+          "target": "eebrozgi",
+          "ranked": [
+            "eebrozgi"
+          ]
+        },
+        {
+          "target": "Make a Move",
+          "ranked": [
+            "OTIS JUNIOR"
+          ]
+        },
+        {
+          "target": "The Smashing Pumpkins",
+          "ranked": [
+            "Hellyeah"
+          ]
+        },
+        {
+          "target": "Harris & Ford",
+          "ranked": [
+            "Slander"
+          ]
+        },
+        {
+          "target": "wasting shit",
+          "ranked": [
+            "wasting shit"
+          ]
+        },
+        {
+          "target": "Metal Scar Radio; Ceru_; Christian Wright",
+          "ranked": [
+            "Metal Scar Radio"
+          ]
+        },
+        {
+          "target": "TJ_beastboy, dyzzy.earth",
+          "ranked": [
+            "MELON, Crude Intentions, Hardstyle Fruits Music"
+          ]
+        },
+        {
+          "target": "Poison",
+          "ranked": [
+            "Majors"
+          ]
+        },
+        {
+          "target": "Poison Ru\u00efn",
+          "ranked": [
+            "Cruel Force"
+          ]
+        },
+        {
+          "target": "Jeff van Dyck",
+          "ranked": [
+            "James Vincent"
+          ]
+        },
+        {
+          "target": "Bibi Blocksberg",
+          "ranked": [
+            "Bibi Blocksberg"
+          ]
+        },
+        {
+          "target": "Fischer-Z",
+          "ranked": [
+            "Kaiser Chiefs"
+          ]
+        },
+        {
+          "target": "Exotype",
+          "ranked": [
+            "Cattle Decapitation"
+          ]
+        },
+        {
+          "target": "Cloaks",
+          "ranked": [
+            "1nonly"
+          ]
+        },
+        {
+          "target": "Katy Perry",
+          "ranked": [
+            "Magdalena Bay"
+          ]
+        },
+        {
+          "target": "MGMT",
+          "ranked": [
+            "Favored Nations"
+          ]
+        },
+        {
+          "target": "Manic Street Preachers",
+          "ranked": [
+            "Manic Street Preachers"
+          ]
+        },
+        {
+          "target": "AnythingBecomeMoe",
+          "ranked": [
+            "Satsuki, Hatsune Miku"
+          ]
+        },
+        {
+          "target": "The Cardigans",
+          "ranked": [
+            "Sara Saffo"
+          ]
+        },
+        {
+          "target": "Nedaj",
+          "ranked": [
+            "Sewerslvt"
+          ]
+        },
+        {
+          "target": "SikTh",
+          "ranked": [
+            "Opeth"
+          ]
+        },
+        {
+          "target": "Bo En",
+          "ranked": [
+            "Sobs"
+          ]
+        },
+        {
+          "target": "Ryan Cayabyab",
+          "ranked": [
+            "Amaria"
+          ]
+        },
+        {
+          "target": "Bonobo",
+          "ranked": [
+            "Teebs & Jackhigh"
+          ]
+        },
+        {
+          "target": "Bruce Springsteen",
+          "ranked": [
+            "Brenda Valente"
+          ]
+        },
+        {
+          "target": "Lady Gaga",
+          "ranked": [
+            "Lady Gaga"
+          ]
+        },
+        {
+          "target": "Fulminacci",
+          "ranked": [
+            "Majewski"
+          ]
+        },
+        {
+          "target": "jolle",
+          "ranked": [
+            "Tame Impala"
+          ]
+        },
+        {
+          "target": "Boards of Canada",
+          "ranked": [
+            "Bonobo"
+          ]
+        },
+        {
+          "target": "Pantera",
+          "ranked": [
+            "Megadeth"
+          ]
+        },
+        {
+          "target": "Linkin Park",
+          "ranked": [
+            "Linkin Park"
+          ]
+        },
+        {
+          "target": "Michael Jackson",
+          "ranked": [
+            "Tatsuro Yamashita"
+          ]
+        },
+        {
+          "target": "The Strokes",
+          "ranked": [
+            "The Beatles"
+          ]
+        },
+        {
+          "target": "aespa",
+          "ranked": [
+            "RESCENE"
+          ]
+        },
+        {
+          "target": "Nurse With Wound",
+          "ranked": [
+            "Nurse With Wound"
+          ]
+        },
+        {
+          "target": "Katie Garfield",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "Bibi Blocksberg",
+          "ranked": [
+            "Bibi Blocksberg"
+          ]
+        },
+        {
+          "target": "Ankit Tiwari",
+          "ranked": [
+            "A.R. Rahman"
+          ]
+        },
+        {
+          "target": "Shindy",
+          "ranked": [
+            "Mimiks"
+          ]
+        },
+        {
+          "target": "Che",
+          "ranked": [
+            "Che"
+          ]
+        },
+        {
+          "target": "Crash",
+          "ranked": [
+            "Crash"
+          ]
+        },
+        {
+          "target": "Last Child",
+          "ranked": [
+            "Alan Walker"
+          ]
+        },
+        {
+          "target": "Slipknot",
+          "ranked": [
+            "Slipknot"
+          ]
+        },
+        {
+          "target": "SEULGI",
+          "ranked": [
+            "MISO"
+          ]
+        },
+        {
+          "target": "milkypossum",
+          "ranked": [
+            "milkypossum"
+          ]
+        },
+        {
+          "target": "Rihanna",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "Working For A Nuclear Free City",
+          "ranked": [
+            "Plaid"
+          ]
+        },
+        {
+          "target": "tamanaramen",
+          "ranked": [
+            "Lia Kuri"
+          ]
+        },
+        {
+          "target": "Noisuf-X",
+          "ranked": [
+            "Fleet Foxes"
+          ]
+        },
+        {
+          "target": "sombr",
+          "ranked": [
+            "M83"
+          ]
+        },
+        {
+          "target": "Jessie Ware",
+          "ranked": [
+            "Aubrey Morgan"
+          ]
+        },
+        {
+          "target": "L'oceano Sopra",
+          "ranked": [
+            "L'oceano Sopra"
+          ]
+        },
+        {
+          "target": "DEATH SPELLS",
+          "ranked": [
+            "Death Spells"
+          ]
+        },
+        {
+          "target": "FloyyMenor",
+          "ranked": [
+            "FloyyMenor"
+          ]
+        },
+        {
+          "target": "kon",
+          "ranked": [
+            "kon"
+          ]
+        },
+        {
+          "target": "cleopatrick",
+          "ranked": [
+            "cleopatrick"
+          ]
+        },
+        {
+          "target": "Laura Pausini",
+          "ranked": [
+            "Mambo"
+          ]
+        },
+        {
+          "target": "SOCIEDAD PARANOICA",
+          "ranked": [
+            "Sapphira Vee"
+          ]
+        },
+        {
+          "target": "Fontaines D.C.",
+          "ranked": [
+            "Deftones"
+          ]
+        },
+        {
+          "target": "Hella",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "Kim Petras",
+          "ranked": [
+            "Max Richter"
+          ]
+        },
+        {
+          "target": "Julien Bam; AndrePlusPlus; Vincent Lee",
+          "ranked": [
+            "Sara Saffo"
+          ]
+        },
+        {
+          "target": "OurR",
+          "ranked": [
+            "BIBI"
+          ]
+        },
+        {
+          "target": "Chase McDaniel",
+          "ranked": [
+            "HUNTR"
+          ]
+        },
+        {
+          "target": "Childish Gambino",
+          "ranked": [
+            "Childish Gambino"
+          ]
+        },
+        {
+          "target": "\u732b\u53c8\u304a\u304b\u3086",
+          "ranked": [
+            "I'm sorry, I'm not sure what you mean by \"I'm sorry, I'm not sure what you mean by\""
+          ]
+        },
+        {
+          "target": "wasting shit",
+          "ranked": [
+            "wasting shit"
+          ]
+        },
+        {
+          "target": "Makoto Matsushita",
+          "ranked": [
+            "Pink Floyd"
+          ]
+        },
+        {
+          "target": "Ninajirachi",
+          "ranked": [
+            "H JeuneCrack"
+          ]
+        },
+        {
+          "target": "EVABOY",
+          "ranked": [
+            "EVABOY"
+          ]
+        },
+        {
+          "target": "Knockwell/Lata Mangeshkar/Nitin Mukesh",
+          "ranked": [
+            "Sachin-Jigar"
+          ]
+        },
+        {
+          "target": "Tiamat",
+          "ranked": [
+            "Tiamat"
+          ]
+        },
+        {
+          "target": "Citycreed",
+          "ranked": [
+            "Bad Wolves"
+          ]
+        },
+        {
+          "target": "Yuki Kajiura",
+          "ranked": [
+            "Kalafina"
+          ]
+        },
+        {
+          "target": "HotWax",
+          "ranked": [
+            "Screaming In The Rain"
+          ]
+        },
+        {
+          "target": "N*E*R*D",
+          "ranked": [
+            "Tyler, The Creator"
+          ]
+        },
+        {
+          "target": "HYBE Labels",
+          "ranked": [
+            "CODE KUNST"
+          ]
+        },
+        {
+          "target": "Led Zeppelin",
+          "ranked": [
+            "Miguel Bos\u00e9"
+          ]
+        },
+        {
+          "target": "Iron Maiden",
+          "ranked": [
+            "Megadeth"
+          ]
+        },
+        {
+          "target": "Chase McDaniel",
+          "ranked": [
+            "HUNTR"
+          ]
+        },
+        {
+          "target": "Madness",
+          "ranked": [
+            "T'Pau"
+          ]
+        },
+        {
+          "target": "MILGRAM \u30df\u30b3\u30c8 (CV: \u82b1\u6c5f\u590f\u6a39)",
+          "ranked": [
+            "MILGRAM"
+          ]
+        },
+        {
+          "target": "Cura",
+          "ranked": [
+            "Mabisyo"
+          ]
+        },
+        {
+          "target": "C\u00e9line Dion",
+          "ranked": [
+            "Doris Day"
+          ]
+        },
+        {
+          "target": "Daniel Pemberton",
+          "ranked": [
+            "Daniel Pemberton"
+          ]
+        },
+        {
+          "target": "2 Unlimited",
+          "ranked": [
+            "Bizarre Inc"
+          ]
+        },
+        {
+          "target": "A.R. Rahman",
+          "ranked": [
+            "Nihar Shembekar"
+          ]
+        },
+        {
+          "target": "Linkin Park",
+          "ranked": [
+            "Linkin Park"
+          ]
+        },
+        {
+          "target": "Super8 & Tab",
+          "ranked": [
+            "Super8 & Tab"
+          ]
+        },
+        {
+          "target": "Okvlta",
+          "ranked": [
+            "Suzi Sabotage"
+          ]
+        },
+        {
+          "target": "Natural Snow Buildings",
+          "ranked": [
+            "Natural Snow Buildings"
+          ]
+        },
+        {
+          "target": "Pedro Ricardo & Dami\u00e1n Botigu\u00e9",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "Thekidszn",
+          "ranked": [
+            "Thekidszn"
+          ]
+        },
+        {
+          "target": "Radiohead",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "I Marc 4",
+          "ranked": [
+            "I Marc 4"
+          ]
+        },
+        {
+          "target": "Salem",
+          "ranked": [
+            "Salem"
+          ]
+        },
+        {
+          "target": "Lil Uzi Vert",
+          "ranked": [
+            "Die drei ???"
+          ]
+        },
+        {
+          "target": "Panchiko",
+          "ranked": [
+            "The Police"
+          ]
+        },
+        {
+          "target": "\u5f90\u826f \u2022 \u5c0f\u51cc",
+          "ranked": [
+            "Majin"
+          ]
+        },
+        {
+          "target": "Jeff van Dyck",
+          "ranked": [
+            "Jeff van Dyck"
+          ]
+        },
+        {
+          "target": "Aventura",
+          "ranked": [
+            "R. Kelly"
+          ]
+        },
+        {
+          "target": "Johann Sebastian Bach",
+          "ranked": [
+            "The Smiths"
+          ]
+        },
+        {
+          "target": "Macross 82-99",
+          "ranked": [
+            "Moe Shop"
+          ]
+        },
+        {
+          "target": "OMORI",
+          "ranked": [
+            "<unknown>"
+          ]
+        },
+        {
+          "target": "PEE",
+          "ranked": [
+            "Alex G"
+          ]
+        },
+        {
+          "target": "The Weeknd",
+          "ranked": [
+            "The Weeknd"
+          ]
+        },
+        {
+          "target": "Polly Jean Harvey & Eric Drew Feldman",
+          "ranked": [
+            "John Grant"
+          ]
+        },
+        {
+          "target": "Crash",
+          "ranked": [
+            "Crash"
+          ]
+        },
+        {
+          "target": "Charles Ans",
+          "ranked": [
+            "Peso Pluma"
+          ]
+        },
+        {
+          "target": "M\u0424T\u0424GRATER",
+          "ranked": [
+            "M\u0424T\u0424GRATER"
+          ]
+        },
+        {
+          "target": "Yuji Takenouchi",
+          "ranked": [
+            "Yuji Takenouchi"
+          ]
+        },
+        {
+          "target": "Rudimental",
+          "ranked": [
+            "2wink"
+          ]
+        },
+        {
+          "target": "sekkkond",
+          "ranked": [
+            "Amon Tobin"
+          ]
+        },
+        {
+          "target": "JC Brooks & The Uptown Sound",
+          "ranked": [
+            "JC Brooks & The Uptown Sound"
+          ]
+        },
+        {
+          "target": "Herencia de Grandes",
+          "ranked": [
+            "Herencia de Grandes"
+          ]
+        },
+        {
+          "target": "Grouper",
+          "ranked": [
+            "Grouper"
+          ]
+        },
+        {
+          "target": "Snoop Dogg, Tori Kelly, Satoshi Fujihara, Ado",
+          "ranked": [
+            "Mili"
+          ]
+        },
+        {
+          "target": "St. Lucia",
+          "ranked": [
+            "Ride"
+          ]
+        },
+        {
+          "target": "Teleman",
+          "ranked": [
+            "Daryl Hall & John Oates"
+          ]
+        },
+        {
+          "target": "Madison Beer",
+          "ranked": [
+            "Sabrina Carpenter"
+          ]
+        },
+        {
+          "target": "Have a Nice Life",
+          "ranked": [
+            "Have a Nice Life"
+          ]
+        },
+        {
+          "target": "Rumberos",
+          "ranked": [
+            "Fernando Guti\u00e9rrez"
+          ]
+        },
+        {
+          "target": "eebrozgi",
+          "ranked": [
+            "eebrozgi"
+          ]
+        },
+        {
+          "target": "Die drei ???",
+          "ranked": [
+            "Lancey Foux"
+          ]
+        },
+        {
+          "target": "Sia/Amir/Banx & Ranx",
+          "ranked": [
+            "Sia"
+          ]
+        },
+        {
+          "target": "Bobby Helms",
+          "ranked": [
+            "Mogwai"
+          ]
+        },
+        {
+          "target": "Stormy, MC PH",
+          "ranked": [
+            "Stormy"
+          ]
+        },
+        {
+          "target": "Ninajirachi & Ravenna Golden",
+          "ranked": [
+            "MGNA Crrrta"
+          ]
+        },
+        {
+          "target": "Thekidszn",
+          "ranked": [
+            "Thekidszn"
+          ]
+        },
+        {
+          "target": "Heuss L'enfoir\u00e9",
+          "ranked": [
+            "Maes"
+          ]
+        },
+        {
+          "target": "Major Conspiracy, The Dark Horror",
+          "ranked": [
+            "The Jewish Starlight Orchestra"
+          ]
+        },
+        {
+          "target": "A Touch Of Jazz",
+          "ranked": [
+            "Old Gods of Asgard"
+          ]
+        },
+        {
+          "target": "tobi lou, FARADA, Chief Keef",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "Bibi Blocksberg",
+          "ranked": [
+            "Bibi Blocksberg"
+          ]
+        },
+        {
+          "target": "Jean Michel Jarre",
+          "ranked": [
+            "Jean Michel Jarre"
+          ]
+        },
+        {
+          "target": "YTD",
+          "ranked": [
+            "YTD"
+          ]
+        },
+        {
+          "target": "\u30b8\u30e3\u30c3\u30ad\u30fc\u30fb\u30ea\u30f3\uff06\u30d1\u30e9\u30d3\u30aa\u30f3",
+          "ranked": [
+            "\u5c71\u6839\u9ebb\u8863"
+          ]
+        },
+        {
+          "target": "Kiselly",
+          "ranked": [
+            "Lagwagon"
+          ]
+        },
+        {
+          "target": "Sufjan Stevens",
+          "ranked": [
+            "Couch"
+          ]
+        },
+        {
+          "target": "Sotiria",
+          "ranked": [
+            "Mimosa"
+          ]
+        },
+        {
+          "target": "Provinz",
+          "ranked": [
+            "Hava"
+          ]
+        },
+        {
+          "target": "DJ Earl",
+          "ranked": [
+            "Slayr"
+          ]
+        },
+        {
+          "target": "A$AP Rocky",
+          "ranked": [
+            "Lil Uzi Vert"
+          ]
+        },
+        {
+          "target": "Ritchie Valens",
+          "ranked": [
+            "Sufjan Stevens"
+          ]
+        },
+        {
+          "target": "Cheat Codes, Julia Church",
+          "ranked": [
+            "Majid Khan"
+          ]
+        },
+        {
+          "target": "G-Eazy",
+          "ranked": [
+            "Hozier"
+          ]
+        },
+        {
+          "target": "Casey Edwards",
+          "ranked": [
+            "The Midnight"
+          ]
+        },
+        {
+          "target": "Amine Farsi, Stormy",
+          "ranked": [
+            "Stormy"
+          ]
+        },
+        {
+          "target": "Kanye West, Rick Ross",
+          "ranked": [
+            "The Killers"
+          ]
+        },
+        {
+          "target": "Ecco2K",
+          "ranked": [
+            "Jane Remover"
+          ]
+        },
+        {
+          "target": "La Femme",
+          "ranked": [
+            "La Femme"
+          ]
+        },
+        {
+          "target": "Golden Boy",
+          "ranked": [
+            "EVABOY"
+          ]
+        },
+        {
+          "target": "LSD/Sia/Diplo/Labrinth",
+          "ranked": [
+            "Jean Schultheis"
+          ]
+        },
+        {
+          "target": "Jim Morrison",
+          "ranked": [
+            "The Dandy Warhols"
+          ]
+        },
+        {
+          "target": "FAST BOY",
+          "ranked": [
+            "MashBit"
+          ]
+        },
+        {
+          "target": "Kati & Azuro",
+          "ranked": [
+            "Die drei ???"
+          ]
+        },
+        {
+          "target": "\u661f\u5bae\u3068\u3068 & SOZEN OTSUBO",
+          "ranked": [
+            "\u661f\u5bae\u3068\u3068 & SOZEN OTSUBO"
+          ]
+        },
+        {
+          "target": "Fall Out Boy",
+          "ranked": [
+            "Fall Out Boy"
+          ]
+        },
+        {
+          "target": "Sleeping With Sirens",
+          "ranked": [
+            "Sleeping With Sirens"
+          ]
+        },
+        {
+          "target": "Morbidity",
+          "ranked": [
+            "Morbidity"
+          ]
+        },
+        {
+          "target": "Natalia Lafourcade",
+          "ranked": [
+            "R. Kelly"
+          ]
+        },
+        {
+          "target": "Linkin Park",
+          "ranked": [
+            "Linkin Park"
+          ]
+        },
+        {
+          "target": "Daniel Pemberton",
+          "ranked": [
+            "Daniel Pemberton"
+          ]
+        },
+        {
+          "target": "The Home Team",
+          "ranked": [
+            "Arrows in Action"
+          ]
+        },
+        {
+          "target": "Bad Bunny",
+          "ranked": [
+            "Bad Bunny"
+          ]
+        },
+        {
+          "target": "Zenker Brothers",
+          "ranked": [
+            "Sven K\u00f6ssler & Si Matthews"
+          ]
+        },
+        {
+          "target": "AC/DC",
+          "ranked": [
+            "Slipknot"
+          ]
+        },
+        {
+          "target": "OPENSTATE_",
+          "ranked": [
+            "OPENSTATE_"
+          ]
+        },
+        {
+          "target": "E-40",
+          "ranked": [
+            "Lou Bega"
+          ]
+        },
+        {
+          "target": "Elvis Presley",
+          "ranked": [
+            "The Bangles"
+          ]
+        },
+        {
+          "target": "Snoop Dogg, Tori Kelly, Satoshi Fujihara & ADO",
+          "ranked": [
+            "Snoop Dogg, Tori Kelly, Satoshi Fujihara & ADO"
+          ]
+        },
+        {
+          "target": "boris",
+          "ranked": [
+            "boris"
+          ]
+        },
+        {
+          "target": "Kevin Abstract",
+          "ranked": [
+            "Malcolm Todd"
+          ]
+        },
+        {
+          "target": "Ramones",
+          "ranked": [
+            "Mambo Man"
+          ]
+        },
+        {
+          "target": "Natalia Lafourcade",
+          "ranked": [
+            "R. Kelly"
+          ]
+        },
+        {
+          "target": "Lil Uzi Vert",
+          "ranked": [
+            "Lil Uzi Vert"
+          ]
+        },
+        {
+          "target": "Crash",
+          "ranked": [
+            "Crash"
+          ]
+        },
+        {
+          "target": "The Score",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "The Flamingos",
+          "ranked": [
+            "The Ronettes"
+          ]
+        },
+        {
+          "target": "Metha Zulia",
+          "ranked": [
+            "Alan Walker"
+          ]
+        },
+        {
+          "target": "Cavetown",
+          "ranked": [
+            "Cavetown"
+          ]
+        },
+        {
+          "target": "eebrozgi",
+          "ranked": [
+            "eebrozgi"
+          ]
+        },
+        {
+          "target": "Pacific Avenue",
+          "ranked": [
+            "Quantum Lovers"
+          ]
+        },
+        {
+          "target": "Westend, Darla Jade",
+          "ranked": [
+            "it's murph"
+          ]
+        },
+        {
+          "target": "Andy Williams",
+          "ranked": [
+            "Daryl Hall & John Oates"
+          ]
+        },
+        {
+          "target": "Pierre Fournier, Berliner Philharmoniker, George Szell",
+          "ranked": [
+            "Pierre Fournier, Berliner Philharmoniker, George Szell"
+          ]
+        },
+        {
+          "target": "Sturgill Simpson",
+          "ranked": [
+            "CairoKee"
+          ]
+        },
+        {
+          "target": "OPENSTATE_",
+          "ranked": [
+            "OPENSTATE_"
+          ]
+        },
+        {
+          "target": "OPENSTATE_",
+          "ranked": [
+            "OPENSTATE_"
+          ]
+        },
+        {
+          "target": "less.people",
+          "ranked": [
+            "Alicia Dessendre \u2022 Lorien Testard"
+          ]
+        },
+        {
+          "target": "millsage",
+          "ranked": [
+            "millsage"
+          ]
+        },
+        {
+          "target": "Madness",
+          "ranked": [
+            "Madness"
+          ]
+        },
+        {
+          "target": "Madagascar 5",
+          "ranked": [
+            "Luis Fonsi"
+          ]
+        },
+        {
+          "target": "Wage War",
+          "ranked": [
+            "The Devil Wears Prada"
+          ]
+        },
+        {
+          "target": "death souljah",
+          "ranked": [
+            "KOGAIHU"
+          ]
+        },
+        {
+          "target": "Chalk",
+          "ranked": [
+            "Milo j"
+          ]
+        },
+        {
+          "target": "Poison the Well",
+          "ranked": [
+            "Incendiary"
+          ]
+        },
+        {
+          "target": "Wiener Philharmoniker, Leonard Bernstein",
+          "ranked": [
+            "Pierre Fournier, Berliner Philharmoniker, Alfred Wallenstein"
+          ]
+        },
+        {
+          "target": "JOTA",
+          "ranked": [
+            "Jota"
+          ]
+        },
+        {
+          "target": "Bad Bunny",
+          "ranked": [
+            "Majin"
+          ]
+        },
+        {
+          "target": "JonKaGor",
+          "ranked": [
+            "Majin"
+          ]
+        },
+        {
+          "target": "Cnoc An Tursa",
+          "ranked": [
+            "Cnoc An Tursa"
+          ]
+        },
+        {
+          "target": "TKKG",
+          "ranked": [
+            "Die drei ???"
+          ]
+        },
+        {
+          "target": "Taylor Swift",
+          "ranked": [
+            "Sarcator"
+          ]
+        },
+        {
+          "target": "A$AP Rocky",
+          "ranked": [
+            "Hozier"
+          ]
+        },
+        {
+          "target": "Men at Work",
+          "ranked": [
+            "M\u00e5neskin"
+          ]
+        },
+        {
+          "target": "Mehnersmoos",
+          "ranked": [
+            "Mehnersmoos"
+          ]
+        },
+        {
+          "target": "April Girl",
+          "ranked": [
+            "Sunny & Aiko"
+          ]
+        },
+        {
+          "target": "CairoKee",
+          "ranked": [
+            "Metal Scar Radio"
+          ]
+        },
+        {
+          "target": "Mahalo & DLMT",
+          "ranked": [
+            "Mambo"
+          ]
+        },
+        {
+          "target": "DJ TOPO",
+          "ranked": [
+            "BTS"
+          ]
+        },
+        {
+          "target": "Boards of Canada",
+          "ranked": [
+            "Bonobo"
+          ]
+        },
+        {
+          "target": "Bad Bunny",
+          "ranked": [
+            "Bad Bunny"
+          ]
+        },
+        {
+          "target": "ROTTEN SINCE A JIT",
+          "ranked": [
+            "Nikko"
+          ]
+        },
+        {
+          "target": "Tyla",
+          "ranked": [
+            "f5ve"
+          ]
+        },
+        {
+          "target": "Kazumi Totaka",
+          "ranked": [
+            "Kazumi Totaka"
+          ]
+        },
+        {
+          "target": "Tiamat",
+          "ranked": [
+            "Tiamat"
+          ]
+        },
+        {
+          "target": "Tyla",
+          "ranked": [
+            "Tinashe"
+          ]
+        },
+        {
+          "target": "Emily Bateman",
+          "ranked": [
+            "RIIKI REID"
+          ]
+        },
+        {
+          "target": "Pantera",
+          "ranked": [
+            "Megadeth"
+          ]
+        },
+        {
+          "target": "Iron Chic",
+          "ranked": [
+            "Iron Chic"
+          ]
+        },
+        {
+          "target": "El Gran Combo De Puerto Rico",
+          "ranked": [
+            "El Gran Combo De Puerto Rico"
+          ]
+        },
+        {
+          "target": "helloween",
+          "ranked": [
+            "hank williams iii"
+          ]
+        },
+        {
+          "target": "The Avalanches, Portraits Of Tracy",
+          "ranked": [
+            "Malaise"
+          ]
+        },
+        {
+          "target": "FKA twigs",
+          "ranked": [
+            "Mona"
+          ]
+        },
+        {
+          "target": "Hylen",
+          "ranked": [
+            "Hylen"
+          ]
+        },
+        {
+          "target": "Taylor Acorn",
+          "ranked": [
+            "Sail North"
+          ]
+        },
+        {
+          "target": "All Time Low",
+          "ranked": [
+            "NCT DREAM"
+          ]
+        },
+        {
+          "target": "umru",
+          "ranked": [
+            "FEM&M"
+          ]
+        },
+        {
+          "target": "Gorillaz",
+          "ranked": [
+            "Pierce the Veil"
+          ]
+        },
+        {
+          "target": "John Mayer",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "Rammstein",
+          "ranked": [
+            "Linkin Park"
+          ]
+        },
+        {
+          "target": "Exodus",
+          "ranked": [
+            "Megadeth"
+          ]
+        },
+        {
+          "target": "9DEN, EMMA, xx.buio & JUCK",
+          "ranked": [
+            "9DEN, x.buio, JUCK & EMMA"
+          ]
+        },
+        {
+          "target": "Perfume",
+          "ranked": [
+            "Nika Lenz"
+          ]
+        },
+        {
+          "target": "Cursi No Muere",
+          "ranked": [
+            "M\u00e1ntide"
+          ]
+        },
+        {
+          "target": "santilavadenz",
+          "ranked": [
+            "santilavadenz"
+          ]
+        },
+        {
+          "target": "Sam Ryder, Brian May",
+          "ranked": [
+            "The Alan Parsons Project"
+          ]
+        },
+        {
+          "target": "MAKO & SAYUKI",
+          "ranked": [
+            "Macy J"
+          ]
+        },
+        {
+          "target": "James Ivy",
+          "ranked": [
+            "Ol\u0113ka"
+          ]
+        },
+        {
+          "target": "Nitro Fun",
+          "ranked": [
+            "Koven"
+          ]
+        },
+        {
+          "target": "Valentino Khan",
+          "ranked": [
+            "Amon Tobin"
+          ]
+        },
+        {
+          "target": "The Ventures",
+          "ranked": [
+            "Duke Pearson"
+          ]
+        },
+        {
+          "target": "Billy Joel",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "MC Mari, DJ RIC, DJ Mxce & Dj Tavares",
+          "ranked": [
+            "Mc Th, Mc Agab\u00ea, DJ HL de Niter\u00f3i & DJ MK De Niter\u00f3i"
+          ]
+        },
+        {
+          "target": "Eve",
+          "ranked": [
+            "Zou Peipei"
+          ]
+        },
+        {
+          "target": "Casino Versus Japan",
+          "ranked": [
+            "Bonobo"
+          ]
+        },
+        {
+          "target": "Alexisonfire",
+          "ranked": [
+            "Alexisonfire"
+          ]
+        },
+        {
+          "target": "Built to Spill",
+          "ranked": [
+            "Built To Spill"
+          ]
+        },
+        {
+          "target": "Grouper",
+          "ranked": [
+            "Grouper"
+          ]
+        },
+        {
+          "target": "Digitonal",
+          "ranked": [
+            "Digitonal"
+          ]
+        },
+        {
+          "target": "Courtney Barnett",
+          "ranked": [
+            "Courtney Barnett"
+          ]
+        },
+        {
+          "target": "BTS",
+          "ranked": [
+            "BTS"
+          ]
+        },
+        {
+          "target": "Amy Sky, Mark Masri, Jim Brickman",
+          "ranked": [
+            "Amaria"
+          ]
+        },
+        {
+          "target": "Joji",
+          "ranked": [
+            "aespa"
+          ]
+        },
+        {
+          "target": "DVRST",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "Eyes Set to Kill",
+          "ranked": [
+            "Sleeping With Sirens"
+          ]
+        },
+        {
+          "target": "Ed Marquis, Emie",
+          "ranked": [
+            "Slushii"
+          ]
+        },
+        {
+          "target": "The Melodians",
+          "ranked": [
+            "The Melodians"
+          ]
+        },
+        {
+          "target": "The Devil Wears Prada",
+          "ranked": [
+            "L\u00f8"
+          ]
+        },
+        {
+          "target": "CODE KUNST",
+          "ranked": [
+            "Jung Kook"
+          ]
+        },
+        {
+          "target": "Pierre Fournier, Berliner Philharmoniker, Alfred Wallenstein",
+          "ranked": [
+            "Pierre Fournier, Berliner Philharmoniker, George Szell"
+          ]
+        },
+        {
+          "target": "Lil Shine",
+          "ranked": [
+            "Lil Uzi Vert"
+          ]
+        },
+        {
+          "target": "Hoshimachi Suisei",
+          "ranked": [
+            "Mollie Elizabeth"
+          ]
+        },
+        {
+          "target": "skankfunk",
+          "ranked": [
+            "skankfunk"
+          ]
+        },
+        {
+          "target": "3D (A Fish In Sea)",
+          "ranked": [
+            "Foul Play"
+          ]
+        },
+        {
+          "target": "DJ DYLANFK/WXCHSXN",
+          "ranked": [
+            "DJ DYLANFK/WXCHSXN"
+          ]
+        },
+        {
+          "target": "Sadness",
+          "ranked": [
+            "Sadness"
+          ]
+        },
+        {
+          "target": "wasting shit",
+          "ranked": [
+            "wasting shit"
+          ]
+        },
+        {
+          "target": "ZUTOMAYO",
+          "ranked": [
+            "ZUTOMAYO"
+          ]
+        },
+        {
+          "target": "\u3042\u304d\u3084\u307e\u3046\u306b",
+          "ranked": [
+            "\u3042\u304d\u3084\u307e\u3046\u306b"
+          ]
+        },
+        {
+          "target": "Disney",
+          "ranked": [
+            "Disney"
+          ]
+        },
+        {
+          "target": "My Chemical Romance",
+          "ranked": [
+            "Hoshimachi Suisei"
+          ]
+        },
+        {
+          "target": "Thekidszn",
+          "ranked": [
+            "Thekidszn"
+          ]
+        },
+        {
+          "target": "Amore Audio",
+          "ranked": [
+            "Amore Audio"
+          ]
+        },
+        {
+          "target": "Sammy Simorangkir",
+          "ranked": [
+            "Mellow Dear Us"
+          ]
+        },
+        {
+          "target": "mididuck",
+          "ranked": [
+            "Senna"
+          ]
+        },
+        {
+          "target": "Iron Chic",
+          "ranked": [
+            "Iron Chic"
+          ]
+        },
+        {
+          "target": "BLACKPINK",
+          "ranked": [
+            "Jennie"
+          ]
+        },
+        {
+          "target": "Marillion",
+          "ranked": [
+            "Anderson Bruford Wakeman Howe"
+          ]
+        },
+        {
+          "target": "TWICE",
+          "ranked": [
+            "TWICE"
+          ]
+        },
+        {
+          "target": "Novulent",
+          "ranked": [
+            "Tiger Jaw"
+          ]
+        },
+        {
+          "target": "Enon",
+          "ranked": [
+            "hoshie star"
+          ]
+        },
+        {
+          "target": "\u6c6a\u5ddd",
+          "ranked": [
+            "Kin Leonn"
+          ]
+        },
+        {
+          "target": "jinsang",
+          "ranked": [
+            "jinsang"
+          ]
+        },
+        {
+          "target": "Sibewest",
+          "ranked": [
+            "Infected Rain"
+          ]
+        },
+        {
+          "target": "Navaan Sandhu",
+          "ranked": [
+            "Cheema Y"
+          ]
+        },
+        {
+          "target": "Bb trickz",
+          "ranked": [
+            "Bladee"
+          ]
+        },
+        {
+          "target": "Waterparks",
+          "ranked": [
+            "Waterparks"
+          ]
+        },
+        {
+          "target": "Cryptic Shift",
+          "ranked": [
+            "Cruel Force"
+          ]
+        },
+        {
+          "target": "Iridium",
+          "ranked": [
+            "L\u00f8 Spirit"
+          ]
+        },
+        {
+          "target": "Johann Sebastian Bach",
+          "ranked": [
+            "Johann Sebastian Bach"
+          ]
+        },
+        {
+          "target": "HalfNoise",
+          "ranked": [
+            "Daft Punk"
+          ]
+        },
+        {
+          "target": "Ti\u00ebsto, Olivia Sebastianelli",
+          "ranked": [
+            "MashBit"
+          ]
+        },
+        {
+          "target": "\u8352\u5185\u4f51",
+          "ranked": [
+            "Bud Powell"
+          ]
+        },
+        {
+          "target": "Whirlpool Productions",
+          "ranked": [
+            "Belly"
+          ]
+        },
+        {
+          "target": "Los Sobriles",
+          "ranked": [
+            "Carmen"
+          ]
+        },
+        {
+          "target": "Ginger Root",
+          "ranked": [
+            "Majid Khan"
+          ]
+        },
+        {
+          "target": "The Abstract Eye",
+          "ranked": [
+            "Mambo"
+          ]
+        },
+        {
+          "target": "Josh Pyke",
+          "ranked": [
+            "Mugison"
+          ]
+        },
+        {
+          "target": "Oliver Tree",
+          "ranked": [
+            "Oliver Tree"
+          ]
+        },
+        {
+          "target": "Algor Mortis",
+          "ranked": [
+            "Algor Mortis"
+          ]
+        },
+        {
+          "target": "\u3061\u3083\u3093\u307f\u306a",
+          "ranked": [
+            "jinsang"
+          ]
+        },
+        {
+          "target": "Steve Reich",
+          "ranked": [
+            "Steve Reich"
+          ]
+        },
+        {
+          "target": "Denzel Curry & Kenny Beats feat. Westside Gunn",
+          "ranked": [
+            "Denzel Curry & Kenny Beats"
+          ]
+        },
+        {
+          "target": "Thompson Twins",
+          "ranked": [
+            "Fefe Dobson"
+          ]
+        },
+        {
+          "target": "Thundercat",
+          "ranked": [
+            "Bing Crosby"
+          ]
+        },
+        {
+          "target": "The Dream Academy",
+          "ranked": [
+            "Cigarettes After Sex"
+          ]
+        },
+        {
+          "target": "Three Days Grace",
+          "ranked": [
+            "Nirvana"
+          ]
+        },
+        {
+          "target": "HYBE LABELS",
+          "ranked": [
+            "CODE KUNST"
+          ]
+        },
+        {
+          "target": "LEARNING TO NOT GIVE A FUCK (PROD. LIL CUBENSIS",
+          "ranked": [
+            "bumboi"
+          ]
+        },
+        {
+          "target": "Navaan Sandhu",
+          "ranked": [
+            "Cheema Y"
+          ]
+        },
+        {
+          "target": "Sad Affleck",
+          "ranked": [
+            "Un viejo Arcoiris"
+          ]
+        },
+        {
+          "target": "Klone",
+          "ranked": [
+            "Klone"
+          ]
+        },
+        {
+          "target": "kim larsen",
+          "ranked": [
+            "lana del rey"
+          ]
+        },
+        {
+          "target": "Lil Uzi Vert",
+          "ranked": [
+            "Lil Uzi Vert"
+          ]
+        },
+        {
+          "target": "James Brown",
+          "ranked": [
+            "James Brown"
+          ]
+        },
+        {
+          "target": "Martin Czerny",
+          "ranked": [
+            "Martin Czerny"
+          ]
+        },
+        {
+          "target": "Phil France",
+          "ranked": [
+            "Phil France"
+          ]
+        },
+        {
+          "target": "Heavenly Snow",
+          "ranked": [
+            "Mabisyo"
+          ]
+        },
+        {
+          "target": "Micah Dailey-White, Headband Henny",
+          "ranked": [
+            "The Doobie Brothers"
+          ]
+        },
+        {
+          "target": "Pfeffermouse",
+          "ranked": [
+            "Pfeffermouse"
+          ]
+        },
+        {
+          "target": "Oli XL",
+          "ranked": [
+            "Clark"
+          ]
+        },
+        {
+          "target": "skankfunk",
+          "ranked": [
+            "skankfunk"
+          ]
+        },
+        {
+          "target": "bbno$",
+          "ranked": [
+            "Macy J, Mace"
+          ]
+        },
+        {
+          "target": "Nickelback",
+          "ranked": [
+            "The Killers"
+          ]
+        },
+        {
+          "target": "The Beatles",
+          "ranked": [
+            "The Beatles"
+          ]
+        },
+        {
+          "target": "Britney Spears",
+          "ranked": [
+            "The Pogues"
+          ]
+        },
+        {
+          "target": "Salem",
+          "ranked": [
+            "Salem"
+          ]
+        },
+        {
+          "target": "Mac Miller",
+          "ranked": [
+            "Mac Miller"
+          ]
+        },
+        {
+          "target": "Hylen",
+          "ranked": [
+            "Moe Shop"
+          ]
+        },
+        {
+          "target": "Da\u00f0i Freyr",
+          "ranked": [
+            "Cage the Elephant"
+          ]
+        },
+        {
+          "target": "Thekidszn",
+          "ranked": [
+            "Thekidszn"
+          ]
+        },
+        {
+          "target": "Morcheeba",
+          "ranked": [
+            "Morcheeba"
+          ]
+        },
+        {
+          "target": "Daft Punk",
+          "ranked": [
+            "Daft Punk"
+          ]
+        },
+        {
+          "target": "GAZZELLE",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "The Gathering",
+          "ranked": [
+            "The Gathering"
+          ]
+        },
+        {
+          "target": "jhfly",
+          "ranked": [
+            "jinsang"
+          ]
+        },
+        {
+          "target": "Digby Jones",
+          "ranked": [
+            "Folamour"
+          ]
+        },
+        {
+          "target": "Purple Disco Machine",
+          "ranked": [
+            "Majestic"
+          ]
+        },
+        {
+          "target": "CREAMY G",
+          "ranked": [
+            "F\u00f3sil"
+          ]
+        },
+        {
+          "target": "Linkin Park",
+          "ranked": [
+            "NKOHA"
+          ]
+        },
+        {
+          "target": "Ian Brown",
+          "ranked": [
+            "Ian Brown"
+          ]
+        },
+        {
+          "target": "Alexander Thoma",
+          "ranked": [
+            "Brenda Lee"
+          ]
+        },
+        {
+          "target": "Childish Gambino",
+          "ranked": [
+            "Childish Gambino"
+          ]
+        },
+        {
+          "target": "Kanye West",
+          "ranked": [
+            "Fat Larry's Band"
+          ]
+        },
+        {
+          "target": "Earthshaker",
+          "ranked": [
+            "GLAY"
+          ]
+        },
+        {
+          "target": "Tracy, HASEKO",
+          "ranked": [
+            "taqumi"
+          ]
+        },
+        {
+          "target": "My Chemical Romance",
+          "ranked": [
+            "My Chemical Romance"
+          ]
+        },
+        {
+          "target": "Witchery",
+          "ranked": [
+            "The Tallest Man on Earth"
+          ]
+        },
+        {
+          "target": "Lia Kuri",
+          "ranked": [
+            "Lia Kuri"
+          ]
+        },
+        {
+          "target": "skankfunk",
+          "ranked": [
+            "skankfunk"
+          ]
+        },
+        {
+          "target": "Kosheen, Tinlicker",
+          "ranked": [
+            "Gustavo Santaolalla"
+          ]
+        },
+        {
+          "target": "Pitbull",
+          "ranked": [
+            "Alan Walker"
+          ]
+        },
+        {
+          "target": "Madvillain",
+          "ranked": [
+            "Madvillain"
+          ]
+        },
+        {
+          "target": "Lieless",
+          "ranked": [
+            "Edgars Bukovskis"
+          ]
+        },
+        {
+          "target": "Radiohead",
+          "ranked": [
+            "R.E.M."
+          ]
+        },
+        {
+          "target": "La Mano 1.9",
+          "ranked": [
+            "F\u00f3sil"
+          ]
+        },
+        {
+          "target": "Carbon Based Lifeforms",
+          "ranked": [
+            "Carbon Based Lifeforms"
+          ]
+        },
+        {
+          "target": "Olivia Rodrigo",
+          "ranked": [
+            "Phoebe Bridgers"
+          ]
+        },
+        {
+          "target": "sapientdream",
+          "ranked": [
+            "Mambo"
+          ]
+        },
+        {
+          "target": "TWICE",
+          "ranked": [
+            "NCT DREAM"
+          ]
+        },
+        {
+          "target": "SHEAN",
+          "ranked": [
+            "Djo"
+          ]
+        },
+        {
+          "target": "Wiki",
+          "ranked": [
+            "Wiki"
+          ]
+        },
+        {
+          "target": "Avetrana",
+          "ranked": [
+            "Sorin"
+          ]
+        },
+        {
+          "target": "Don Toliver",
+          "ranked": [
+            "Don Toliver"
+          ]
+        },
+        {
+          "target": "Guns N' Roses",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "youra",
+          "ranked": [
+            "BTS"
+          ]
+        },
+        {
+          "target": "Rihanna",
+          "ranked": [
+            "LE SSERAFIM"
+          ]
+        },
+        {
+          "target": "Hladno Pivo",
+          "ranked": [
+            "Hladno Pivo"
+          ]
+        },
+        {
+          "target": "Candelabro",
+          "ranked": [
+            "Death"
+          ]
+        },
+        {
+          "target": "Lorde, Flume",
+          "ranked": [
+            "BUNT"
+          ]
+        },
+        {
+          "target": "Alligatoah",
+          "ranked": [
+            "Mehnersmoos"
+          ]
+        },
+        {
+          "target": "Oliverse",
+          "ranked": [
+            "Koven"
+          ]
+        },
+        {
+          "target": "I Prevail",
+          "ranked": [
+            "Mehnersmoos"
+          ]
+        },
+        {
+          "target": "Thomas Bergersen",
+          "ranked": [
+            "The Cure"
+          ]
+        },
+        {
+          "target": "Phil France",
+          "ranked": [
+            "Phil France"
+          ]
+        },
+        {
+          "target": "LE SSERAFIM",
+          "ranked": [
+            "Jennie"
+          ]
+        },
+        {
+          "target": "Arctic Monkeys",
+          "ranked": [
+            "Red Hot Chili Peppers"
+          ]
+        },
+        {
+          "target": "Rkomi",
+          "ranked": [
+            "Rancore"
+          ]
+        },
+        {
+          "target": "Carbon Based Lifeforms",
+          "ranked": [
+            "araya x"
+          ]
+        },
+        {
+          "target": "Kristin Hersh",
+          "ranked": [
+            "Mimi Barks"
+          ]
+        },
+        {
+          "target": "Claude Debussy, Alain Plan\u00e8s",
+          "ranked": [
+            "Mammoth"
+          ]
+        },
+        {
+          "target": "Andreas Waldetoft",
+          "ranked": [
+            "Kyle Dixon & Michael Stein"
+          ]
+        },
+        {
+          "target": "OPENSTATE_",
+          "ranked": [
+            "OPENSTATE_"
+          ]
+        },
+        {
+          "target": "Locust, Olive Kimoto",
+          "ranked": [
+            "Locust"
+          ]
+        },
+        {
+          "target": "Death",
+          "ranked": [
+            "Death"
+          ]
+        },
+        {
+          "target": "Lady Gaga",
+          "ranked": [
+            "Lady Gaga"
+          ]
+        },
+        {
+          "target": "Evanescence",
+          "ranked": [
+            "Waterparks"
+          ]
+        },
+        {
+          "target": "twenty one pilots",
+          "ranked": [
+            "Phoebe Bridgers"
+          ]
+        },
+        {
+          "target": "Portugal. The Man",
+          "ranked": [
+            "Manuel Gambero"
+          ]
+        },
+        {
+          "target": "Cheap Trick",
+          "ranked": [
+            "Mambo Man"
+          ]
+        },
+        {
+          "target": "Jiji",
+          "ranked": [
+            "Senna"
+          ]
+        },
+        {
+          "target": "Salem",
+          "ranked": [
+            "Salem"
+          ]
+        },
+        {
+          "target": "Klone",
+          "ranked": [
+            "Klone"
+          ]
+        },
+        {
+          "target": "Anna Marx",
+          "ranked": [
+            "Nina Chuba"
+          ]
+        },
+        {
+          "target": "Jxggi",
+          "ranked": [
+            "Cheema Y"
+          ]
+        },
+        {
+          "target": "Flipperachi",
+          "ranked": [
+            "Sachin-Jigar"
+          ]
+        },
+        {
+          "target": "Poets Of The Fall",
+          "ranked": [
+            "The Future Sound Of London"
+          ]
+        },
+        {
+          "target": "eebrozgi",
+          "ranked": [
+            "eebrozgi"
+          ]
+        },
+        {
+          "target": "Lost Stories & JAI DHIR",
+          "ranked": [
+            "Aashir Wajahat, NAYEL & Nehaal Naseem"
+          ]
+        },
+        {
+          "target": "Beyonc\u00e9",
+          "ranked": [
+            "Mamii"
+          ]
+        },
+        {
+          "target": "50 Cent, Tony Yayo",
+          "ranked": [
+            "The Beatles"
+          ]
+        },
+        {
+          "target": "Romeo Santos",
+          "ranked": [
+            "R. Kelly"
+          ]
+        },
+        {
+          "target": "The Outfield",
+          "ranked": [
+            "Mumford & Sons"
+          ]
+        },
+        {
+          "target": "Title Fight",
+          "ranked": [
+            "Title Fight"
+          ]
+        },
+        {
+          "target": "Justice feat. Tame Impala, SZA, King Gizzard & the Lizard Wi",
+          "ranked": [
+            "M83"
+          ]
+        },
+        {
+          "target": "Jet",
+          "ranked": [
+            "Fleshwater"
+          ]
+        },
+        {
+          "target": "The Weather Girls",
+          "ranked": [
+            "The Minus 5"
+          ]
+        },
+        {
+          "target": "Upkar Thakur",
+          "ranked": [
+            "Upkar Thakur"
+          ]
+        },
+        {
+          "target": "kobasolo, Emii(Theme Park Girl)",
+          "ranked": [
+            "Menghapus Jejakmu"
+          ]
+        },
+        {
+          "target": "Cigarettes After Sex",
+          "ranked": [
+            "Harry Styles"
+          ]
+        },
+        {
+          "target": "VitalEDM",
+          "ranked": [
+            "Edgars Bukovskis"
+          ]
+        },
+        {
+          "target": "pupsies",
+          "ranked": [
+            "Lizo4ka"
+          ]
+        },
+        {
+          "target": "JC Brooks & The Uptown Sound",
+          "ranked": [
+            "JC Brooks & The Uptown Sound"
+          ]
+        },
+        {
+          "target": "Lil Darkie",
+          "ranked": [
+            "Lil Darkie"
+          ]
+        },
+        {
+          "target": "Iron Maiden",
+          "ranked": [
+            "Iron Maiden"
+          ]
+        },
+        {
+          "target": "Erykah Badu",
+          "ranked": [
+            "Lana Del Rey"
+          ]
+        },
+        {
+          "target": "Brenda Lee",
+          "ranked": [
+            "Bella Tharp"
+          ]
+        },
+        {
+          "target": "Fakofbolan",
+          "ranked": [
+            "Fakofbolan"
+          ]
+        },
+        {
+          "target": "Martin O'Donnell, Michael Salvatori, Stan LePard",
+          "ranked": [
+            "Tatsuro Yamashita"
+          ]
+        }
+      ]
+    }
+  }
+}

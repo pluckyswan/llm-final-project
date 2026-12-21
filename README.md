@@ -51,6 +51,19 @@ curl -s -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json
   "samples": 8, "temperature": 0.7 }'
 ```
 
+## Results
+On 500 held-out test examples (listeners never seen in training), first-guess accuracy (hit@1):
+
+| System | All | Artist was in the prompt | Artist was new |
+|---|---|---|---|
+| Rule: guess the previous artist | 32.6% | 64.7% | 0.0% |
+| Untuned Qwen2.5-1.5B | 18.0% | 35.7% | 0.0% |
+| **LoRA-tuned Qwen2.5-1.5B** | **33.6%** | 66.7% | 0.0% |
+
+Fine-tuning clearly worked (18.0% to 33.6%), but the tuned model only matches the one-line rule, and it gets none of
+the 248 new-artist examples right at greedy decoding. It learned to copy recent artists; discovering new ones is
+unsolved here. Details, intervals and caveats: [docs/evaluation.md](docs/evaluation.md).
+
 ## Layout
 | Path | What |
 |---|---|
@@ -69,6 +82,11 @@ curl -s -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json
 - [Architecture decision records](docs/adr/README.md)
 - [Data card](docs/data.md)
 - [Architecture](docs/architecture.md)
+- [Training notes](docs/training.md)
+- [Evaluation](docs/evaluation.md)
+- [Related work](docs/related-work.md)
+- [Rubric map](docs/rubric-mapping.md)
+- [Demo script](docs/demo.md)
 
 ## Development
 Work happens on short-lived branches and reaches `main` through pull requests. Run `uv run ruff check .`

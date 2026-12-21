@@ -51,6 +51,11 @@ five most recently played distinct artists, which is why its hit@5 is high.
    was right on 36 of 40. All four misses were one unusual name (`eebrozgi`) copied back with a letter dropped
    (`ebrozgi`), probably from one listener. Exact copying of rare spellings is a weakness of a small model.
 
+7. **The ceiling for copy-only systems.** In this subset 252 of 500 examples (50.4%) have the true artist in the
+   prompt (1,723 of 3,320, or 51.9%, in the full test set). A system that can only name artists from the prompt
+   cannot score above that. Within the 252 repeat examples, the tuned model gets 66.7% right on the first guess and
+   the "previous artist" rule gets 64.7%.
+
 ## Checkpoints
 Greedy decoding on the same 500 prompts, for three saved checkpoints of the same training run:
 
@@ -70,6 +75,8 @@ at every checkpoint.
   listeners behind the 3,320 test examples.
 - **One day of data, one run.** There is no repeat across training seeds, so differences of a point or two should
   not be read as real.
+- **Sampled runs are not seeded.** Greedy results are deterministic; the T=0.7 and T=1.0 rows would shift slightly
+  on a rerun.
 - **Names are matched as text.** A correct answer spelled differently, or a collaboration credit written in a
   different order, counts as a miss. Scores are a lower bound.
 - **New artists are hard by nature.** Naming one specific unseen artist out of tens of thousands from 20 listens is

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next-Artist Prediction Slides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one 16:9 slide at a time on a quiet gray plane; Inter throughout; blue is the tuned model,
+   orange is the simple rule, aqua is the listening-data methods. Phones get slides stacked in a column. */
+:root {
+  --plane: #f9f9f7; --surface: #fcfcfb; --tint: #f0efec; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11, 11, 11, 0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neutral: #b9b7b0;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plane: #0d0d0d; --surface: #1a1a19; --tint: #242422; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255, 255, 255, 0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neutral: #5a5955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --plane: #0d0d0d; --surface: #1a1a19; --tint: #242422; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255, 255, 255, 0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --neutral: #5a5955; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--plane); color: var(--ink); font: 400 16px/1.5 var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px;
+}
+button { font: 500 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+button:hover { background: var(--tint); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* ---- stage and slides ---- */
+.stage { container-type: inline-size; display: flex; flex-direction: column; gap: 16px; max-width: 1500px; margin-inline: auto; }
+.slide {
+  --fs-body: clamp(15px, 1.5cqw, 27px); --fs-small: clamp(12.5px, 1.1cqw, 20px); --fs-title: clamp(25px, 3.3cqw, 58px);
+  --fs-num: clamp(30px, 3.6cqw, 64px); --fs-hero: clamp(52px, 6.4cqw, 108px);
+  --pad: clamp(20px, 3.8cqw, 64px); --gap: clamp(14px, 2cqw, 34px);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--gap); padding: var(--pad);
+  background: var(--surface); border: 1px solid var(--ring); border-radius: 8px;
+}
+.slide p, .slide li { font-size: var(--fs-body); margin: 0; }
+.slide ul { margin: 0; padding-left: 1.1em; display: grid; gap: 0.5em; }
+.eyebrow { font-size: var(--fs-small); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin: 0 0 0.5em; }
+h1, h2 { margin: 0; font-weight: 650; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6.2cqw, 108px); }
+h2 { font-size: var(--fs-title); max-width: 24ch; }
+.lede { color: var(--ink-2); max-width: 34ch; margin-top: 0.6em; font-size: calc(var(--fs-body) * 1.25); }
+.foot { font-size: var(--fs-small); color: var(--ink-2); }
+.body { display: grid; align-content: center; gap: var(--gap); min-width: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: center; min-width: 0; }
+.cols > * { min-width: 0; }
+.stack { display: grid; gap: calc(var(--gap) * 0.7); }
+.muted { color: var(--ink-2); }
+.small { font-size: var(--fs-small) !important; color: var(--ink-2); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--gap); }
+.stat { border-top: 1px solid var(--axis); padding-top: 0.6em; min-width: 0; }
+.stat .num { font-size: var(--fs-num); font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; }
+.stat .lab { font-size: var(--fs-small); color: var(--ink-2); margin-top: 0.3em; }
+.hero { font-size: var(--fs-hero); font-weight: 650; line-height: 1; letter-spacing: -0.03em; }
+
+/* strip of listens */
+.strip { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.strip .t { width: clamp(22px, 2.7cqw, 46px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 4px;
+  background: var(--tint); font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
+.strip .arrow { padding: 0 0.5em; font-size: var(--fs-body); color: var(--ink-2); }
+.strip .q { background: var(--surface); color: var(--ink); border: 2px solid var(--ink); }
+
+/* flow steps */
+.flow { display: grid; gap: 8px; }
+.flow .step { background: var(--tint); border-radius: 6px; padding: 0.55em 0.8em; font-size: var(--fs-body); }
+.flow .step small { display: block; font-size: var(--fs-small); color: var(--ink-2); }
+.flow .down { color: var(--muted); padding-left: 0.8em; line-height: 1; font-size: var(--fs-body); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 0.15em 0.7em; border: 1px solid var(--ring); background: var(--tint); border-radius: 999px; font-size: var(--fs-small); }
+
+/* segmented bar */
+.seg { display: flex; gap: 2px; height: 28px; }
+.seg .frozen { flex: 99.66 1 0; background: var(--neutral); border-radius: 4px; }
+.seg .trained { flex: 0.34 1 0; min-width: 4px; background: var(--s1); border-radius: 4px; }
+.seglabel { display: flex; justify-content: flex-end; margin-top: 6px; }
+
+/* figures and charts */
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+figcaption { font-size: var(--fs-small); color: var(--ink-2); }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .gridline { stroke: var(--grid); stroke-width: 1; }
+.chart .axisline { stroke: var(--axis); stroke-width: 1; }
+.chart .tick { fill: var(--muted); font: 12px var(--font); }
+.chart .xl { fill: var(--ink-2); font: 13px var(--font); }
+.chart .xl.sub { fill: var(--muted); font-size: 12px; }
+.chart .yl { fill: var(--ink-2); font: 13.5px var(--font); }
+.chart .val { fill: var(--ink); font: 600 14.5px var(--font); }
+.chart .val.sm { font-size: 13px; }
+.chart .note { fill: var(--ink); font: 600 13px var(--font); }
+.chart .s1 { fill: var(--s1); } .chart .s2 { fill: var(--s2); } .chart .s3 { fill: var(--s3); } .chart .sn { fill: var(--neutral); }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .l1 { stroke: var(--s1); } .chart .l2 { stroke: var(--s2); } .chart .l3 { stroke: var(--s3); }
+.chart .dot { stroke: var(--surface); stroke-width: 2; }
+.chart .hit { fill: transparent; pointer-events: all; }
+.chart .mark { outline: none; cursor: default; }
+.chart .mark:hover path, .chart .mark:focus path { opacity: 0.8; }
+.chart .mark:focus-visible .hit { stroke: var(--s1); stroke-width: 2; }
+.chart .cross { stroke: var(--axis); stroke-width: 1; opacity: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-small); color: var(--ink-2); }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.sw.line { height: 2px; width: 18px; border-radius: 0; }
+.sw.s1, .key.s1 { background: var(--s1); } .sw.s2, .key.s2 { background: var(--s2); }
+.sw.s3, .key.s3 { background: var(--s3); } .sw.sn, .key.sn { background: var(--neutral); }
+.data { font-size: var(--fs-small); color: var(--ink-2); }
+.data summary { cursor: pointer; width: fit-content; }
+.data table { border-collapse: collapse; margin-top: 6px; }
+.data th, .data td { text-align: left; padding: 3px 14px 3px 0; border-bottom: 1px solid var(--grid); }
+.data td.n { font-variant-numeric: tabular-nums; }
+.tip { position: fixed; z-index: 60; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+  border-radius: 6px; padding: 7px 10px; font: 13px/1.45 var(--font); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14); opacity: 0; }
+.tip.on { opacity: 1; }
+.tip strong { font-size: 15px; font-weight: 650; }
+.tip .tn { color: var(--ink-2); }
+.tip .key { display: inline-block; width: 12px; height: 3px; margin-right: 7px; vertical-align: middle; }
+
+/* reference tables */
+.ref { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.ref th, .ref td { text-align: left; padding: 0.4em 1em 0.4em 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.ref th { color: var(--ink-2); font-weight: 600; }
+.ref td:first-child { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qa { display: grid; gap: 0.7em; }
+.qa b { font-weight: 650; }
+
+/* notes under each slide (phones) and in the notes panel (desktop) */
+.say { border-top: 1px solid var(--grid); padding-top: 10px; color: var(--ink-2); font-size: var(--fs-small); display: grid; gap: 6px; }
+.say p { font-size: var(--fs-small); }
+.say b { color: var(--ink); }
+.controls, .notes { display: none; }
+
+/* ---- deck mode: one slide at a time ---- */
+@media (min-width: 900px) and (min-height: 560px) {
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .stage { --chrome: 100px; display: block; position: relative; flex: none; margin: 0;
+    width: min(100%, calc((100svh - var(--chrome)) * 16 / 9)); aspect-ratio: 16 / 9;
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; overflow: hidden; }
+  body.show-notes .stage { --chrome: calc(100px + 25svh); }
+  .slide { position: absolute; inset: 0; display: none; border: 0; border-radius: 0; overflow: auto; }
+  .slide.is-current { display: grid; }
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .cols.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .say { display: none; }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 14px; color: var(--ink-2); }
+  .controls .pos { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .controls .hint { color: var(--muted); }
+  .notes:not([hidden]) { display: grid; gap: 6px; width: min(100%, 980px); max-height: 22svh; overflow: auto; padding: 10px 14px;
+    border: 1px solid var(--ring); border-radius: 8px; background: var(--surface); color: var(--ink-2); font-size: 14px; }
+  .notes p { font-size: 14px; margin: 0; }
+  .notes b { color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide" data-section="Title">
+  <div class="head"><p class="eyebrow">Class final project</p></div>
+  <div class="body">
+    <h1>Next-artist prediction</h1>
+    <p class="lede">A small language model, fine-tuned on a laptop and tested honestly.</p>
+  </div>
+  <div class="foot">Bella · December 2026</div>
+  <aside class="say"><p><b>Say:</b> Given someone's last 20 listens, who do they play next? I built it with a small language model on a laptop and, more than that, tried to find out honestly how well it works.</p></aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-section="Before the demo">
+  <div class="head"><p class="eyebrow">Before the demo · The question</p><h2>Given a listener's last 20 listens, who do they play next?</h2></div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="strip" id="strip" role="img" aria-label="A listener's last 20 listens as small tiles, then a question mark for the next artist"></div>
+      <p class="small">Tiles show the artist initial: P Pixies, D Deftones, R Radiohead. This is the repeat-heavy listener from the demo.</p>
+    </div>
+    <ul>
+      <li><b>Goes in:</b> the last 20 listens, artist and track</li>
+      <li><b>Comes out:</b> up to five ranked guesses, with votes as a confidence signal</li>
+      <li><b>Runs:</b> locally, behind a small API</li>
+    </ul>
+  </div>
+  <aside class="say"><p><b>Say:</b> In is the last 20 listens, with artist and track. Out is a ranked list of guesses and how many votes each got. It runs on this laptop behind a small API.</p></aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-section="Before the demo">
+  <div class="head"><p class="eyebrow">Before the demo · The data</p><h2>Public listening data, filtered to real listeners</h2></div>
+  <div class="body">
+    <div class="cols even">
+      <ul>
+        <li><b>ListenBrainz:</b> open listening history, free to use (CC0)</li>
+        <li>One day: 8.8 million listens from 35,167 users</li>
+        <li>Spotify's developer policy forbids training on its data, so we did not use it</li>
+        <li>Split by listener, so the people we test on were never seen in training</li>
+      </ul>
+      <figure id="fig-heavy"></figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">35,167</div><div class="lab">users in the dump</div></div>
+      <div class="stat"><div class="num">2,948</div><div class="lab">listeners kept after sampling and filtering</div></div>
+      <div class="stat"><div class="num">332</div><div class="lab">test listeners the model never saw</div></div>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> I used ListenBrainz, public data, one day. About 1% of accounts made over 80% of the listens, which is not human behavior, so I filtered them out. I split by listener so test listeners were never seen in training. I did not use Spotify data because its policy forbids training on it.</p><p><b>If asked why split by listener:</b> otherwise the model could memorize a person's habits and look good on their test examples.</p></aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-section="Before the demo">
+  <div class="head"><p class="eyebrow">Before the demo · The model</p><h2>A small model, lightly fine-tuned</h2></div>
+  <div class="body">
+    <div class="stack">
+      <div class="seg" role="img" aria-label="Of 1.54 billion numbers in the model, 5.3 million (0.34 percent) were trained"><span class="frozen"></span><span class="trained"></span></div>
+      <div class="seglabel small">0.34% trained: a small add-on on top of the original model</div>
+      <div class="legend"><span class="item"><span class="sw sn"></span>Original Qwen2.5-1.5B-Instruct, frozen (1.54 billion numbers)</span><span class="item"><span class="sw s1"></span>LoRA add-on, trained (5.3 million numbers)</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">59 min</div><div class="lab">training time on a laptop</div></div>
+      <div class="stat"><div class="num">21 MB</div><div class="lab">size of the saved add-on</div></div>
+      <div class="stat"><div class="num">1,500</div><div class="lab">training steps</div></div>
+    </div>
+    <p class="muted">LoRA is like sticky notes on a textbook: the book stays as it is, and a small layer on top is trained for the task.</p>
+  </div>
+  <aside class="say"><p><b>Say:</b> The model is Qwen2.5-1.5B, fine-tuned with LoRA. Instead of retraining all 1.5 billion numbers, LoRA trains a small add-on, 0.34% of the model, saved as a 21 megabyte file. It took about an hour on this laptop.</p><p><b>Careful:</b> we never tried full fine-tuning, so "cheaper" is a general fact, not something we measured.</p></aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-section="Before the demo">
+  <div class="head"><p class="eyebrow">Before the demo · How it answers</p><h2>Eight answers, one vote each</h2></div>
+  <div class="body cols">
+    <div class="flow">
+      <div class="step">Last 20 listens go into the model<small>one fixed prompt, the same in training and serving</small></div>
+      <div class="down">↓</div>
+      <div class="step">The model answers 8 times<small>with a little randomness (temperature 0.7)</small></div>
+      <div class="down">↓</div>
+      <div class="step">The API counts the votes<small>spelling variants are grouped together</small></div>
+      <div class="down">↓</div>
+      <div class="step">Ranked guesses, with each one's share of the votes</div>
+    </div>
+    <figure id="fig-votes"></figure>
+  </div>
+  <aside class="say"><p><b>Say:</b> It draws 8 answers and ranks them by how often each appears. When all 8 agree, it is confident. When the votes split, it is telling me it is not sure.</p><p><b>Careful:</b> these are vote counts, not an average. The varied example changes between runs, so say what you see on screen.</p></aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-section="Before the demo">
+  <div class="head"><p class="eyebrow">Before the demo · Confidence</p><h2>When the eight answers agree, it is usually right</h2></div>
+  <div class="body cols">
+    <figure id="fig-calib"></figure>
+    <ul>
+      <li>All 8 agree on 28% of prompts, and then the top answer is right about 84% of the time</li>
+      <li>When the top answer gets under half the votes, it is right about 3% of the time</li>
+      <li>Agreement costs nothing extra: it comes from the same 8 answers</li>
+    </ul>
+  </div>
+  <aside class="say"><p><b>Say:</b> Agreement among the 8 answers is a useful confidence signal: when all 8 agree, it is right about 84% of the time, on 28% of prompts. When the votes are split, it is right about 3% of the time.</p><p><b>Scope:</b> measured on the 500-example test subset at temperature 0.7.</p></aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-section="Live demo">
+  <div class="head"><p class="eyebrow">Live demo</p><h2>Let's run it</h2></div>
+  <div class="body">
+    <ul>
+      <li>The API page at <b>/docs</b>: history, samples, temperature</li>
+      <li>A listener who keeps replaying one band</li>
+      <li>A listener with varied taste</li>
+    </ul>
+    <p class="small">Sampled answers change between runs, so describe what the screen shows.</p>
+  </div>
+  <aside class="say"><p><b>Do:</b> open /docs, run repeat_heavy (Pixies should get 8 of 8, about 1.5 seconds), run it again with temperature 0 (about 0.3 seconds), then run varied. Pixies is steady; the varied votes will split.</p></aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-section="After the demo">
+  <div class="head"><p class="eyebrow">After the demo · The result</p><h2>Fine-tuning took the model from 18% to 34%</h2></div>
+  <div class="body cols">
+    <figure id="fig-tune"></figure>
+    <div class="stack">
+      <p>First-guess accuracy on a 500-example test subset.</p>
+      <p class="muted">The model learned the answer format and a strong habit. A one-line rule, guess the artist they just played, is already close behind.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> Fine-tuning worked: on a 500-example subset the untuned model gets 18% right on the first guess and the tuned one 34%.</p><p><b>Scope:</b> the untuned model was only scored on this 500-example subset, not the full test set.</p></aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-section="After the demo">
+  <div class="head"><p class="eyebrow">After the demo · The honest result</p><h2>On the full test set it does not beat a simple rule</h2></div>
+  <div class="body cols">
+    <figure id="fig-honest"></figure>
+    <div class="stack">
+      <div><div class="hero">3 of 1,597</div><p class="muted">new artists named correctly, out of every example where the next artist was not in the last 20 listens</p></div>
+      <p class="small">All 3,320 test examples, from 332 listeners never seen in training. The model learned to copy.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> A one-line rule, guess the artist they just played, gets 35.4% on the full 3,320 test examples. My model gets 34.8%. It does not beat the rule. And on artists the listener had not played in the last 20 listens, it got 3 right out of 1,597. It learned to copy.</p><p><b>If asked "so it failed?":</b> No, and the evaluation is what showed me why. Claim first, then the numbers, then what I did next.</p></aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-section="After the demo">
+  <div class="head"><p class="eyebrow">After the demo · Why</p><h2>Listening is sticky, so copying pays</h2></div>
+  <div class="body cols">
+    <figure id="fig-pause"></figure>
+    <div class="stack">
+      <p>People play albums. When the next listen comes within six minutes, it is the same artist about 39% of the time.</p>
+      <p class="muted">Copying the recent artist is the cheapest pattern that pays, and it is what the model found. About 88% of listens come within six minutes of the last one.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> People play albums, so the next listen is the same artist about 39% of the time when it comes within six minutes. Copying is the cheapest pattern that pays, and that is what the model learned.</p></aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-section="After the demo">
+  <div class="head"><p class="eyebrow">After the demo · What I tried</p><h2>New artists: a small signal in listening itself</h2></div>
+  <div class="body cols">
+    <figure id="fig-new"></figure>
+    <div class="stack">
+      <p><b>Embeddings:</b> a vector for each artist, learned only from who listens to what. Artists that the same listeners play end up close together.</p>
+      <div class="chips"><span class="chip">Taylor Swift → Sabrina Carpenter, Olivia Rodrigo, Ariana Grande</span><span class="chip">Metallica → Iron Maiden, Megadeth, Black Sabbath</span></div>
+      <p class="small">Offline experiments, not part of the live model. About 10% of "new" artists had already been played earlier that day.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> I built artist embeddings from who listens to what. On their own they name the next new artist in their top 5 about 3% to 4% of the time, better than counts or popularity, but still small. They are a separate experiment, not part of the live model.</p><p><b>Careful:</b> do not say the embeddings "improve the model". That was never tested.</p></aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-section="After the demo">
+  <div class="head"><p class="eyebrow">After the demo · What is next</p><h2>Retrieve a shortlist, then let the model choose</h2></div>
+  <div class="body cols">
+    <div class="stack">
+      <div class="flow">
+        <div class="step">Embedding and the listener's own earlier listens propose about 30 candidates</div>
+        <div class="down">↓</div>
+        <div class="step">The model picks one, instead of recalling a name from memory</div>
+      </div>
+      <p class="muted">The shortlist contains the right new artist <b>15% to 17%</b> of the time. That is a ceiling on how well the model could do, not its accuracy.</p>
+    </div>
+    <figure id="fig-recall"></figure>
+  </div>
+  <aside class="say"><p><b>Say:</b> The evidence points to two stages: retrieve a shortlist, then let the model choose. A 30-name list contains the right new artist 15 to 17% of the time. That caps how well the model could do, so it is an experiment worth running, not a guarantee.</p><p><b>Analogy:</b> a recruiter makes a shortlist and a manager picks. If the right person is not on the list, the manager cannot hire them.</p></aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-section="After the demo">
+  <div class="head"><p class="eyebrow">After the demo · What I learned</p><h2>The data was the biggest limit we found</h2></div>
+  <div class="body">
+    <div class="stats">
+      <div class="stat"><div class="num">34 of 300,000</div><div class="lab">listens had tags, so a tag idea needed an overhaul</div></div>
+      <div class="stat"><div class="num">3.13% → 3.94%</div><div class="lab">new-artist top-5 rate for the embedding with one day, then two days of data</div></div>
+      <div class="stat"><div class="num">2,310 vs 14,640</div><div class="lab">listeners the model trained on, vs listeners the embedding used</div></div>
+    </div>
+    <ul>
+      <li>Limits: 332 test listeners, so the intervals are optimistic; one day of data; one model size</li>
+      <li>"Biggest limit we found" because we never tested model size</li>
+    </ul>
+  </div>
+  <aside class="say"><p><b>Say:</b> The main thing I learned is that the data was the biggest limit. It set what we could improve and which techniques we could use without an overhaul. Tags were out of reach, more days of data helped every time, and the model trained on about a fifth of the listeners the embedding used.</p></aside>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-section="Reference">
+  <div class="head"><p class="eyebrow">Reference</p><h2>Numbers to remember</h2></div>
+  <div class="body">
+    <table class="ref">
+      <thead><tr><th>Number</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>8.8M · 1.2% · 82.3%</td><td>Listens in the dump; accounts over 500 listens made 82.3% of listens</td></tr>
+        <tr><td>59 min · 0.34% · 21 MB</td><td>Training time, share of weights trained, size of the add-on</td></tr>
+        <tr><td>18.0% → 33.6%</td><td>Untuned to tuned, first guess, 500-example subset</td></tr>
+        <tr><td>34.8% vs 35.4%</td><td>Tuned model vs previous-artist rule, full 3,320 examples</td></tr>
+        <tr><td>3 of 1,597</td><td>New-artist examples the model got right</td></tr>
+        <tr><td>83.7% on 28.2%</td><td>Right when all 8 samples agree; share of prompts (500-example subset)</td></tr>
+        <tr><td>3.13% / 3.94%</td><td>Embedding, new-artist top-5, one and two days (counts: 2.07% / 2.76%)</td></tr>
+        <tr><td>9.96%</td><td>New targets the listener had already played earlier that day</td></tr>
+        <tr><td>15.4% to 17.2%</td><td>A 30-name shortlist contains the next new artist</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-section="Reference">
+  <div class="head"><p class="eyebrow">Reference</p><h2>Questions you may get</h2></div>
+  <div class="body qa">
+    <p><b>Why doesn't it beat the rule?</b> About a third of next listens repeat the previous artist, and a learned ranker on the same listens only matched the rule.</p>
+    <p><b>Why split by listener?</b> So no test listener appeared in training.</p>
+    <p><b>Did you use RAG?</b> No. Retrieving candidates for the model to choose from was measured, not built.</p>
+    <p><b>Would a bigger model help?</b> Not tested. The limit looks like information, not size, but that is a hypothesis.</p>
+    <p><b>Is it production-ready?</b> It is local, with no authentication, and handles one request at a time.</p>
+    <p><b>How sure are the numbers?</b> Test listeners were held out and baselines compared, but there are only 332 of them, so the intervals are optimistic.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="controls" aria-label="Slide controls">
+  <button id="prev" type="button" aria-label="Previous slide">←</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button id="next" type="button" aria-label="Next slide">→</button>
+  <span id="sect"></span>
+  <button id="notesBtn" type="button" aria-pressed="false">Notes</button>
+  <button id="fs" type="button">Full screen</button>
+  <span class="hint">← → to move · N for notes</span>
+</nav>
+<aside class="notes" id="notes" hidden aria-label="Speaker notes"></aside>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function S(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function H(tag, props, parent) { var n = document.createElement(tag); if (props) for (var k in props) { if (k === 'text') n.textContent = props[k]; else n.setAttribute(k, props[k]); } if (parent) parent.appendChild(n); return n; }
+  var pct1 = function (v) { return v.toFixed(1) + '%'; };
+  var pct2 = function (v) { return v.toFixed(2) + '%'; };
+
+  /* ---- tooltip: enhances the direct labels and the data tables, never replaces them ---- */
+  var tip = H('div', { 'class': 'tip', role: 'status' }, document.body);
+  function showTip(rows, x, y) {
+    tip.textContent = '';
+    rows.forEach(function (r) {
+      var d = H('div', {}, tip);
+      if (r.cls) H('span', { 'class': 'key ' + r.cls }, d);
+      H('strong', { text: r.value }, d);
+      H('span', { 'class': 'tn', text: ' ' + r.name }, d);
+    });
+    tip.classList.add('on');
+    var w = tip.offsetWidth, h = tip.offsetHeight, left = x + 14, top = y - h - 12;
+    if (left + w > window.innerWidth - 8) left = x - w - 14;
+    if (top < 8) top = y + 16;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.classList.remove('on'); }
+  function bindTip(node, rowsFn, onMove, onLeave) {
+    node.addEventListener('pointermove', function (e) { showTip(rowsFn(), e.clientX, e.clientY); if (onMove) onMove(); });
+    node.addEventListener('pointerleave', function () { hideTip(); if (onLeave) onLeave(); });
+    node.addEventListener('focus', function () { var b = node.getBoundingClientRect(); showTip(rowsFn(), b.left + b.width / 2, b.top); if (onMove) onMove(); });
+    node.addEventListener('blur', function () { hideTip(); if (onLeave) onLeave(); });
+  }
+
+  /* ---- shared pieces ---- */
+  function legend(host, items, line) {
+    var d = H('div', { 'class': 'legend' }, host);
+    items.forEach(function (it) { var s = H('span', { 'class': 'item' }, d); H('span', { 'class': 'sw ' + (line ? 'line ' : '') + it.cls }, s); H('span', { text: it.name }, s); });
+  }
+  function dataTable(host, cols, rows) {
+    var d = H('details', { 'class': 'data' }, host);
+    H('summary', { text: 'View data' }, d);
+    var t = H('table', {}, d);
+    var tr = H('tr', {}, H('thead', {}, t));
+    cols.forEach(function (c) { H('th', { text: c }, tr); });
+    var tb = H('tbody', {}, t);
+    rows.forEach(function (r) { var row = H('tr', {}, tb); r.forEach(function (c, i) { H('td', { text: c, 'class': i ? 'n' : '' }, row); }); });
+  }
+  function caption(host, text) { H('figcaption', { text: text }, host); }
+  function colPath(x, y0, w, h, r) { r = Math.min(r, w / 2, h); return 'M' + x + ',' + y0 + 'V' + (y0 - h + r) + 'Q' + x + ',' + (y0 - h) + ' ' + (x + r) + ',' + (y0 - h) + 'H' + (x + w - r) + 'Q' + (x + w) + ',' + (y0 - h) + ' ' + (x + w) + ',' + (y0 - h + r) + 'V' + y0 + 'Z'; }
+  function barPath(x0, y, len, t, r) { r = Math.min(r, t / 2, len); return 'M' + x0 + ',' + y + 'H' + (x0 + len - r) + 'Q' + (x0 + len) + ',' + y + ' ' + (x0 + len) + ',' + (y + r) + 'V' + (y + t - r) + 'Q' + (x0 + len) + ',' + (y + t) + ' ' + (x0 + len - r) + ',' + (y + t) + 'H' + x0 + 'Z'; }
+
+  /* ---- charts: one scale per chart, thin marks, 4px rounded data end, direct labels, hover and focus tooltips ---- */
+  function columns(host, o) {
+    var W = 640, lines = Math.max.apply(null, o.rows.map(function (r) { return r.label.length; }));
+    var m = { l: 44, r: 12, t: 34, b: 14 + 17 * lines }, Ht = o.h || 340;
+    var iw = W - m.l - m.r, ih = Ht - m.t - m.b, n = o.rows.length, slot = iw / n, bw = Math.min(o.barW || 40, slot * 0.55);
+    var y = function (v) { return m.t + ih - v / o.max * ih; };
+    var s = S('svg', { viewBox: '0 0 ' + W + ' ' + Ht, 'class': 'chart', role: 'img', 'aria-label': o.aria }, host);
+    o.ticks.forEach(function (t) {
+      S('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), 'class': t === 0 ? 'axisline' : 'gridline' }, s);
+      S('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', 'class': 'tick' }, s).textContent = t + '%';
+    });
+    o.rows.forEach(function (r, i) {
+      var cx = m.l + slot * i + slot / 2, h = Math.max(y(0) - y(r.value), r.value > 0 ? 1.5 : 0);
+      var g = S('g', { 'class': 'mark', tabindex: '0', 'aria-label': r.label.join(' ') + ': ' + o.fmt(r.value) }, s);
+      if (h > 0) S('path', { d: colPath(cx - bw / 2, y(0), bw, h, 4), 'class': r.cls }, g);
+      S('rect', { x: cx - slot / 2, y: m.t - 10, width: slot, height: ih + 10, 'class': 'hit' }, g);
+      S('text', { x: cx, y: y(0) - h - 8, 'text-anchor': 'middle', 'class': 'val' }, g).textContent = o.fmt(r.value);
+      r.label.forEach(function (ln, k) { S('text', { x: cx, y: y(0) + 20 + k * 16, 'text-anchor': 'middle', 'class': k === 0 ? 'xl' : 'xl sub' }, g).textContent = ln; });
+      bindTip(g, function () { return [{ cls: r.cls, value: o.fmt(r.value), name: r.name || r.label[0] }]; });
+    });
+  }
+  function grouped(host, o) {
+    var W = 640, Ht = o.h || 350, m = { l: 44, r: 12, t: 34, b: 62 };
+    var iw = W - m.l - m.r, ih = Ht - m.t - m.b, n = o.groups.length, slot = iw / n, bw = 44, gap = 4;
+    var y = function (v) { return m.t + ih - v / o.max * ih; };
+    var s = S('svg', { viewBox: '0 0 ' + W + ' ' + Ht, 'class': 'chart', role: 'img', 'aria-label': o.aria }, host);
+    o.ticks.forEach(function (t) {
+      S('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), 'class': t === 0 ? 'axisline' : 'gridline' }, s);
+      S('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', 'class': 'tick' }, s).textContent = t + '%';
+    });
+    o.groups.forEach(function (gr, gi) {
+      var cx = m.l + slot * gi + slot / 2, k = gr.bars.length, total = k * bw + (k - 1) * gap;
+      gr.label.forEach(function (ln, li) { S('text', { x: cx, y: y(0) + 20 + li * 16, 'text-anchor': 'middle', 'class': li === 0 ? 'xl' : 'xl sub' }, s).textContent = ln; });
+      gr.bars.forEach(function (b, bi) {
+        var x = cx - total / 2 + bi * (bw + gap), h = Math.max(y(0) - y(b.value), b.value > 0 ? 1.5 : 0);
+        var g = S('g', { 'class': 'mark', tabindex: '0', 'aria-label': gr.label[0] + ', ' + b.name + ': ' + o.fmt(b.value) }, s);
+        if (h > 0) S('path', { d: colPath(x, y(0), bw, h, 4), 'class': b.cls }, g);
+        S('rect', { x: x - gap, y: m.t - 10, width: bw + gap * 2, height: ih + 10, 'class': 'hit' }, g);
+        S('text', { x: x + bw / 2, y: y(0) - h - 8, 'text-anchor': 'middle', 'class': 'val sm' }, g).textContent = o.fmt(b.value);
+        bindTip(g, function () { return [{ cls: b.cls, value: o.fmt(b.value), name: b.name + ', ' + gr.label[0] }]; });
+      });
+    });
+  }
+  function hbars(host, o) {
+    var W = 640, rowH = o.rowH || 50, t = 8, n = o.rows.length, lw = o.labelW || 200, mr = 64;
+    var Ht = t + rowH * n + 30, iw = W - lw - mr, th = 24;
+    var x = function (v) { return lw + v / o.max * iw; };
+    var s = S('svg', { viewBox: '0 0 ' + W + ' ' + Ht, 'class': 'chart', role: 'img', 'aria-label': o.aria }, host);
+    o.ticks.forEach(function (tk) {
+      S('line', { x1: x(tk), x2: x(tk), y1: t, y2: t + rowH * n, 'class': tk === 0 ? 'axisline' : 'gridline' }, s);
+      S('text', { x: x(tk), y: t + rowH * n + 18, 'text-anchor': 'middle', 'class': 'tick' }, s).textContent = (o.tickFmt || function (v) { return v + '%'; })(tk);
+    });
+    o.rows.forEach(function (r, i) {
+      var y0 = t + rowH * i + (rowH - th) / 2, len = Math.max(x(r.value) - x(0), r.value > 0 ? 1.5 : 0);
+      var g = S('g', { 'class': 'mark', tabindex: '0', 'aria-label': r.label + ': ' + o.fmt(r.value) }, s);
+      S('text', { x: lw - 12, y: y0 + th / 2 + 5, 'text-anchor': 'end', 'class': 'yl' }, g).textContent = r.label;
+      if (len > 0) S('path', { d: barPath(x(0), y0, len, th, 4), 'class': r.cls }, g);
+      S('rect', { x: 0, y: t + rowH * i, width: W, height: rowH, 'class': 'hit' }, g);
+      S('text', { x: x(r.value) + 8, y: y0 + th / 2 + 5, 'class': 'val' }, g).textContent = o.fmt(r.value);
+      bindTip(g, function () { return [{ cls: r.cls, value: o.fmt(r.value), name: r.label }]; });
+    });
+  }
+  function lineChart(host, o) {
+    var W = 640, Ht = o.h || 360, m = { l: 44, r: 64, t: 22, b: 56 };
+    var iw = W - m.l - m.r, ih = Ht - m.t - m.b, n = o.xs.length;
+    var X = function (i) { return m.l + i * iw / (n - 1); }, Y = function (v) { return m.t + ih - v / o.max * ih; };
+    var s = S('svg', { viewBox: '0 0 ' + W + ' ' + Ht, 'class': 'chart', role: 'img', 'aria-label': o.aria }, host);
+    o.ticks.forEach(function (t) {
+      S('line', { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), 'class': t === 0 ? 'axisline' : 'gridline' }, s);
+      S('text', { x: m.l - 8, y: Y(t) + 4, 'text-anchor': 'end', 'class': 'tick' }, s).textContent = t + '%';
+    });
+    o.xs.forEach(function (lab, i) { S('text', { x: X(i), y: Y(0) + 20, 'text-anchor': 'middle', 'class': 'xl' }, s).textContent = lab; });
+    S('text', { x: m.l + iw / 2, y: Y(0) + 42, 'text-anchor': 'middle', 'class': 'xl sub' }, s).textContent = o.xTitle;
+    var cross = S('line', { x1: 0, x2: 0, y1: m.t, y2: Y(0), 'class': 'cross' }, s);
+    o.series.forEach(function (se) {
+      var d = se.values.map(function (v, i) { return (i ? 'L' : 'M') + X(i) + ',' + Y(v); }).join('');
+      S('path', { d: d, 'class': 'line ' + se.line }, s);
+      se.values.forEach(function (v, i) { if (i === n - 1) S('circle', { cx: X(i), cy: Y(v), r: 4.5, 'class': 'dot ' + se.cls }, s); });
+      var last = se.values[n - 1];
+      S('text', { x: X(n - 1) + 11, y: Y(last) + 4.5, 'class': 'val' }, s).textContent = pct1(last);
+    });
+    if (o.note) {
+      var se = o.series[o.note.si], v = se.values[o.note.i];
+      S('circle', { cx: X(o.note.i), cy: Y(v), r: 4.5, 'class': 'dot ' + se.cls }, s);
+      S('text', { x: X(o.note.i), y: Y(v) - 13, 'text-anchor': 'middle', 'class': 'note' }, s).textContent = o.note.text;
+    }
+    o.xs.forEach(function (lab, i) {
+      var w = iw / (n - 1), g = S('g', { 'class': 'mark', tabindex: '0', 'aria-label': 'Shortlist of ' + lab + ' names' }, s);
+      S('rect', { x: X(i) - w / 2, y: m.t - 10, width: w, height: ih + 10, 'class': 'hit' }, g);
+      bindTip(g, function () {
+        return o.series.map(function (se) { return { cls: se.cls.replace('s', 's'), value: pct1(se.values[i]), name: se.name + ' (' + lab + ' names)' }; });
+      }, function () { cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.style.opacity = 1; }, function () { cross.style.opacity = 0; });
+    });
+  }
+
+  /* ---- build the figures ---- */
+  (function strip() {
+    var host = $('#strip'); if (!host) return;
+    var artists = ['Pixies', 'Pixies', 'Deftones', 'Radiohead', 'Pixies', 'Pixies', 'Pixies', 'Deftones', 'Radiohead', 'Pixies', 'Pixies', 'Pixies', 'Deftones', 'Radiohead', 'Pixies', 'Pixies', 'Pixies', 'Deftones', 'Radiohead', 'Pixies'];
+    artists.forEach(function (a) { H('span', { 'class': 't', title: a, text: a.charAt(0) }, host); });
+    H('span', { 'class': 'arrow', text: '→' }, host);
+    H('span', { 'class': 't q', title: 'The next artist', text: '?' }, host);
+  })();
+
+  (function heavy() {
+    var f = $('#fig-heavy'); if (!f) return;
+    hbars(f, { rows: [{ label: 'Share of accounts', value: 1.2, cls: 's3' }, { label: 'Share of listens', value: 82.3, cls: 's3' }], max: 100, ticks: [0, 50, 100], fmt: pct1, labelW: 150, rowH: 56, aria: 'Accounts with over 500 listens a day were 1.2 percent of accounts but made 82.3 percent of listens' });
+    caption(f, 'Accounts with over 500 listens in the day. They are excluded; we keep 30 to 500.');
+    dataTable(f, ['Measure', 'Share'], [['Accounts over 500 listens', '1.2%'], ['Listens they made', '82.3%']]);
+  })();
+
+  (function votes() {
+    var f = $('#fig-votes'); if (!f) return;
+    var rows = [['Radiohead', 3], ['Taylor Swift', 2], ['Deftones', 2], ['The Police', 1]];
+    hbars(f, { rows: rows.map(function (r) { return { label: r[0], value: r[1], cls: 's1' }; }), max: 8, ticks: [0, 2, 4, 6, 8], tickFmt: function (v) { return String(v); }, fmt: function (v) { return v + ' of 8'; }, labelW: 130, rowH: 48, aria: 'Example votes for a listener with varied taste: Radiohead 3, Taylor Swift 2, Deftones 2, The Police 1' });
+    caption(f, 'An example run for a listener with varied taste. The replay-one-band listener gets Pixies 8 of 8. Votes change from run to run.');
+    dataTable(f, ['Artist', 'Votes of 8'], rows.map(function (r) { return [r[0], String(r[1])]; }));
+  })();
+
+  (function calibration() {
+    var f = $('#fig-calib'); if (!f) return;
+    var rows = [
+      { label: ['Under half', 'n = 218'], value: 3.2, cls: 's1', name: 'Top answer under half the votes' },
+      { label: ['Half to', '3/4 · n = 72'], value: 16.7, cls: 's1', name: 'Half to under three quarters' },
+      { label: ['3/4 to all', 'n = 69'], value: 40.6, cls: 's1', name: 'Three quarters to under all' },
+      { label: ['All 8 agree', 'n = 141'], value: 83.7, cls: 's1', name: 'All 8 agree' }];
+    columns(f, { rows: rows, max: 100, ticks: [0, 25, 50, 75, 100], fmt: pct1, aria: 'How often the top answer is right, by how many of the 8 votes it got: 3.2 percent under half, 16.7 percent half to three quarters, 40.6 percent three quarters to all, 83.7 percent when all 8 agree' });
+    caption(f, 'Share of first guesses that were right, by how much the 8 answers agreed. 500-example test subset, temperature 0.7.');
+    dataTable(f, ['Agreement', 'Prompts', 'Right'], [['Under half', '218', '3.2%'], ['Half to under 3/4', '72', '16.7%'], ['3/4 to under all', '69', '40.6%'], ['All 8 agree', '141', '83.7%']]);
+  })();
+
+  (function tune() {
+    var f = $('#fig-tune'); if (!f) return;
+    var rows = [
+      { label: ['Untuned', 'model'], value: 18.0, cls: 'sn', name: 'Untuned model' },
+      { label: ['Tuned', 'model'], value: 33.6, cls: 's1', name: 'Tuned model' },
+      { label: ['Previous-artist', 'rule'], value: 32.6, cls: 's2', name: 'Rule: guess the previous artist' }];
+    legend(f, [{ cls: 'sn', name: 'Untuned model' }, { cls: 's1', name: 'Tuned model' }, { cls: 's2', name: 'Rule: guess the previous artist' }]);
+    columns(f, { rows: rows, max: 40, ticks: [0, 10, 20, 30, 40], fmt: pct1, aria: 'First-guess accuracy on a 500-example subset: untuned model 18.0 percent, tuned model 33.6 percent, previous-artist rule 32.6 percent' });
+    dataTable(f, ['System', 'First-guess accuracy'], [['Untuned model', '18.0%'], ['Tuned model', '33.6%'], ['Rule: guess the previous artist', '32.6%']]);
+  })();
+
+  (function honest() {
+    var f = $('#fig-honest'); if (!f) return;
+    legend(f, [{ cls: 's1', name: 'Tuned model' }, { cls: 's2', name: 'Rule: guess the previous artist' }]);
+    grouped(f, {
+      groups: [
+        { label: ['All examples', '3,320'], bars: [{ value: 34.8, cls: 's1', name: 'Tuned model' }, { value: 35.4, cls: 's2', name: 'Previous-artist rule' }] },
+        { label: ['Artist was in', 'the prompt · 1,723'], bars: [{ value: 66.9, cls: 's1', name: 'Tuned model' }, { value: 68.1, cls: 's2', name: 'Previous-artist rule' }] },
+        { label: ['Artist was new', '1,597'], bars: [{ value: 0.2, cls: 's1', name: 'Tuned model' }, { value: 0.0, cls: 's2', name: 'Previous-artist rule' }] }],
+      max: 80, ticks: [0, 20, 40, 60, 80], fmt: pct1, aria: 'First-guess accuracy on the full test set. All examples: model 34.8, rule 35.4. Artist in prompt: model 66.9, rule 68.1. New artist: model 0.2, rule 0.0'
+    });
+    dataTable(f, ['Slice', 'Examples', 'Tuned model', 'Previous-artist rule'], [['All', '3,320', '34.8%', '35.4%'], ['Artist was in the prompt', '1,723', '66.9%', '68.1%'], ['Artist was new', '1,597', '0.2%', '0.0%']]);
+  })();
+
+  (function pause() {
+    var f = $('#fig-pause'); if (!f) return;
+    var rows = [
+      { label: ['Under 6 min', '88% of listens'], value: 38.6, cls: 's2', name: 'Under 6 minutes' },
+      { label: ['6 to 30 min', '8% of listens'], value: 32.5, cls: 's2', name: '6 to 30 minutes' },
+      { label: ['30 min to 2 h', '2% of listens'], value: 24.2, cls: 's2', name: '30 minutes to 2 hours' },
+      { label: ['Over 2 h', '2% of listens'], value: 20.1, cls: 's2', name: 'Over 2 hours' }];
+    columns(f, { rows: rows, max: 50, ticks: [0, 10, 20, 30, 40, 50], fmt: pct1, aria: 'How often the next listen is the same artist as the previous one, by the pause since the previous listen: 38.6 percent under 6 minutes, 32.5 percent for 6 to 30 minutes, 24.2 percent for 30 minutes to 2 hours, 20.1 percent over 2 hours' });
+    caption(f, 'How often the next listen is the same artist as the previous one, by the pause before it.');
+    dataTable(f, ['Pause before the listen', 'Share of listens', 'Same artist'], [['Under 6 min', '87.9%', '38.6%'], ['6 to 30 min', '8.4%', '32.5%'], ['30 min to 2 h', '1.9%', '24.2%'], ['Over 2 h', '1.8%', '20.1%']]);
+  })();
+
+  (function newArtists() {
+    var f = $('#fig-new'); if (!f) return;
+    var rows = [['Most popular artists', 0.81], ['Other listeners’ counts', 2.07], ['Artist embeddings', 3.13], ['Listener’s own earlier listens', 4.70]];
+    hbars(f, { rows: rows.map(function (r) { return { label: r[0], value: r[1], cls: 's3' }; }), max: 6, ticks: [0, 2, 4, 6], fmt: pct2, labelW: 230, rowH: 54, aria: 'Chance the right new artist is in the top 5, one day of data: most popular 0.81 percent, other listeners counts 2.07, artist embeddings 3.13, the listener own earlier listens 4.70' });
+    caption(f, 'Chance that the next new artist is in the top 5, one day of data, 1,597 test examples. Intervals overlap.');
+    dataTable(f, ['Method', 'Top-5 hit'], rows.map(function (r) { return [r[0], pct2(r[1])]; }));
+  })();
+
+  (function recall() {
+    var f = $('#fig-recall'); if (!f) return;
+    legend(f, [{ cls: 's1', name: 'Embedding + own listens' }, { cls: 's2', name: 'Own earlier listens' }, { cls: 's3', name: 'Embedding' }], true);
+    var series = [
+      { name: 'Embedding + own listens', cls: 's1', line: 'l1', values: [5.4, 8.9, 12.5, 15.4, 19.8, 25.0] },
+      { name: 'Own earlier listens', cls: 's2', line: 'l2', values: [5.2, 6.9, 8.7, 9.4, 10.0, 10.2] },
+      { name: 'Embedding', cls: 's3', line: 'l3', values: [3.3, 5.3, 8.1, 10.5, 14.3, 19.2] }];
+    lineChart(f, { xs: ['5', '10', '20', '30', '50', '100'], xTitle: 'Shortlist size (number of names)', series: series, max: 30, ticks: [0, 10, 20, 30], note: { si: 0, i: 3, text: '15.4% at 30' }, aria: 'How often the right new artist is on a shortlist, by shortlist size. The embedding plus own listens reaches 15.4 percent at 30 names and 25.0 percent at 100' });
+    caption(f, 'Share of new targets on the shortlist, validation listeners, one day of data. Two days: 17.2% at 30 names.');
+    dataTable(f, ['Names', 'Embedding + own', 'Own listens', 'Embedding'], [['5', '5.4%', '5.2%', '3.3%'], ['10', '8.9%', '6.9%', '5.3%'], ['20', '12.5%', '8.7%', '8.1%'], ['30', '15.4%', '9.4%', '10.5%'], ['50', '19.8%', '10.0%', '14.3%'], ['100', '25.0%', '10.2%', '19.2%']]);
+  })();
+
+  /* ---- deck navigation ---- */
+  var slides = $$('.slide'), cur = 0;
+  var deckQuery = window.matchMedia('(min-width: 900px) and (min-height: 560px)');
+  var notesPanel = $('#notes'), notesBtn = $('#notesBtn');
+  function pad(n) { return n < 10 ? n : n; }
+  function go(i, scroll) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('is-current', k === cur); });
+    $('#pos').textContent = (cur + 1) + ' / ' + slides.length;
+    $('#sect').textContent = slides[cur].getAttribute('data-section');
+    var say = $('.say', slides[cur]);
+    notesPanel.textContent = '';
+    if (say) say.childNodes.forEach(function (n) { notesPanel.appendChild(n.cloneNode(true)); });
+    else H('p', { text: 'No notes for this slide.' }, notesPanel);
+    try { history.replaceState(null, '', '#s' + (cur + 1)); } catch (e) { /* ignore */ }
+    if (scroll && !deckQuery.matches) slides[cur].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    hideTip();
+  }
+  function fromHash() { var m = /^#s(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) - 1 : 0; }
+  slides.forEach(function (s, k) { s.setAttribute('aria-label', 'Slide ' + (k + 1) + ' of ' + slides.length); });
+  $('#prev').addEventListener('click', function () { go(cur - 1, true); });
+  $('#next').addEventListener('click', function () { go(cur + 1, true); });
+  notesBtn.addEventListener('click', toggleNotes);
+  $('#fs').addEventListener('click', function () {
+    var el = document.documentElement;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    var p = el.requestFullscreen && el.requestFullscreen();
+    if (p && p.catch) p.catch(function () { /* some viewers refuse fullscreen */ });
+  });
+  function toggleNotes() {
+    var on = notesPanel.hidden; notesPanel.hidden = !on;
+    notesBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.body.classList.toggle('show-notes', on);
+  }
+  document.addEventListener('keydown', function (e) {
+    var t = e.target && e.target.tagName; if (t === 'SUMMARY' || t === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && t !== 'BUTTON')) { e.preventDefault(); go(cur + 1, true); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1, true); }
+    else if (k === 'Home') { e.preventDefault(); go(0, true); }
+    else if (k === 'End') { e.preventDefault(); go(slides.length - 1, true); }
+    else if (k === 'n' || k === 'N') { toggleNotes(); }
+  });
+  window.addEventListener('hashchange', function () { go(fromHash(), false); });
+  go(fromHash(), false);
+})();
+</script>
+
+</body>
+</html>

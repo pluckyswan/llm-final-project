@@ -6,6 +6,12 @@ checked against the repository and a live run on 2026-12-21. The recording itsel
 The shape: show that it works, then tell the truth about how well, then say what was learned and what comes next.
 The honest part is the strongest part, because the evidence for it is strong.
 
+## Slides
+[`docs/slides.html`](slides.html) is a 15-slide deck for this talk. Open it in a browser. Arrow keys move between
+slides, N shows speaker notes, and each chart has a "View data" table. Slides 2 to 6 come before the demo, slide 7 is
+the demo, slides 8 to 13 come after it, and slides 14 and 15 are reference (numbers to remember, likely questions).
+It works offline apart from the font, which falls back to the system font.
+
 ## Before recording
 - Plug the laptop in, and keep it awake with `caffeinate -dims` in a spare terminal.
 - Close apps that use a lot of memory. The running service holds about 3.1 GB.

@@ -28,11 +28,11 @@ RULES = {
 }
 
 
-def load_examples(n_examples: int, seed: int = 0) -> list[dict]:
-    """Test examples (prompt messages, history, target). n_examples=0 means all of them."""
-    with open(DATA / "test.jsonl") as f:
+def load_examples(n_examples: int, seed: int = 0, split: str = "test") -> list[dict]:
+    """Examples (prompt messages, history, target) from a split. n_examples=0 means all of them."""
+    with open(DATA / f"{split}.jsonl") as f:
         messages = [json.loads(line)["messages"] for line in f]
-    with open(DATA / "test_meta.jsonl") as f:
+    with open(DATA / f"{split}_meta.jsonl") as f:
         metas = [json.loads(line) for line in f]
     examples = [
         {"messages": m[:2], "history": meta["history_artists"], "target": meta["target"]}
@@ -53,14 +53,26 @@ def run_rules(examples: list[dict]) -> dict:
     return results
 
 
-def run_model(predictor, examples: list[dict], temperature: float, samples: int) -> dict:
+def run_model(
+    predictor, examples: list[dict], temperature: float, samples: int, seed: int | None = None
+) -> dict:
+    if seed is not None:
+        predictor.seed(seed)  # the same seed gives the same sampled answers on a rerun
     records, predictions = [], []
     start = time.time()
     for i, example in enumerate(examples, 1):
         answers = predictor.sample_answers(example["messages"], samples, temperature)
-        ranked = [name for name, _ in sc.rank_by_frequency(answers)]
+        ranked_votes = sc.rank_by_frequency(answers)
+        ranked = [name for name, _ in ranked_votes]
         records.append(sc.score_example(ranked, example["history"], example["target"]))
-        predictions.append({"target": example["target"], "ranked": ranked[:5]})
+        predictions.append(
+            {
+                "target": example["target"],
+                "ranked": ranked[:5],
+                "votes": [votes for _, votes in ranked_votes[:5]],
+                "answers_used": sum(votes for _, votes in ranked_votes),
+            }
+        )
         if i % 25 == 0:
             elapsed = time.time() - start
             eta = elapsed / i * (len(examples) - i)
@@ -115,17 +127,28 @@ def main() -> None:
         "--samples", type=int, default=8, help="answers sampled per prompt when T>0"
     )
     parser.add_argument("--label", default="run", help="name of the results file")
+    parser.add_argument(
+        "--split",
+        choices=["train", "valid", "test"],
+        default="test",
+        help="which split to score (train measures the generalization gap)",
+    )
+    parser.add_argument(
+        "--seed", type=int, default=None, help="seed for sampled runs (greedy is deterministic)"
+    )
     args = parser.parse_args()
 
     n_examples = args.n_examples
     if n_examples is None:
         n_examples = 0 if args.baselines_only else 300
-    examples = load_examples(n_examples)
-    print(f"Scoring {len(examples)} test examples")
+    examples = load_examples(n_examples, split=args.split)
+    print(f"Scoring {len(examples)} {args.split} examples")
     systems = run_rules(examples)
     output = {
         "created": datetime.now(UTC).isoformat(timespec="seconds"),
         "config": {
+            "split": args.split,
+            "seed": args.seed,
             "n_examples": len(examples),
             "model": None if args.baselines_only else args.model,
             "adapter": args.adapter,
@@ -142,7 +165,7 @@ def main() -> None:
         label = "LoRA" if args.adapter else "base"
         output["model_runs"] = {}
         for temperature in args.temperatures:
-            run = run_model(predictor, examples, temperature, args.samples)
+            run = run_model(predictor, examples, temperature, args.samples, args.seed)
             output["model_runs"][str(temperature)] = run
             systems[f"{label} model, T={temperature}"] = run["metrics"]
 

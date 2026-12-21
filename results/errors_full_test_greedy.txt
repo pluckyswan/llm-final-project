@@ -1,0 +1,10 @@
+lora_full_test_greedy, T=0.0, 3320 examples
+   34.8%  (1156)  correct
+   32.6%  (1082)  new example: named an artist from the prompt (cannot be right)
+   15.4%  (512)  new example: named some other artist (wrong)
+   13.7%  (455)  repeat example: picked the wrong artist from the prompt
+    3.2%  (105)  repeat example: named an artist that is not in the prompt
+    0.3%  ( 10)  repeat example: near-miss spelling of the right artist
+
+Fixing every near-miss spelling would add 0.3% to hit@1.
+Choosing perfectly among the prompt's artists would add up to 13.7% more.

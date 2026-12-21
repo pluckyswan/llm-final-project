@@ -35,7 +35,7 @@ five most recently played distinct artists, which is why its hit@5 is high.
    37.9%). The intervals do not overlap.
 2. **It did not beat the simplest rule.** Guessing the previous artist scores 32.6% (28.6% to 36.8%). On the 500
    prompts both were right on 147, only the model on 21, and only the rule on 16. That difference is not
-   meaningful.
+   meaningful, and on the full test set (below) the sign flips: the model is 0.6 points behind.
 3. **The model mostly learned to copy.** Its top answer equals the previous artist 50.2% of the time, against
    19.8% for the base model. The base model usually names some artist from the prompt (89.6%) but rarely the most
    recent one. Fine-tuning taught the model the habit the rule already encodes.
@@ -55,6 +55,27 @@ five most recently played distinct artists, which is why its hit@5 is high.
    prompt (1,723 of 3,320, or 51.9%, in the full test set). A system that can only name artists from the prompt
    cannot score above that. Within the 252 repeat examples, the tuned model gets 66.7% right on the first guess and
    the "previous artist" rule gets 64.7%.
+
+## Full test set
+Greedy decoding on all 3,320 test examples (`results/lora_full_test_greedy.json`), which tightens the 500-example
+picture (1,723 repeat, 1,597 new, 212 low-variety):
+
+| System | hit@1 all | hit@1 repeat | hit@1 new | hit@1 low-variety |
+|---|---|---|---|---|
+| rule: most recent artists | 35.4% (33.8% to 37.0%) | 68.1% | 0.0% | 96.2% |
+| LoRA model, T=0.0 | 34.8% (33.2% to 36.5%) | 66.9% | 0.2% (3 of 1,597) | 92.5% |
+
+- **The model is slightly behind the rule, not ahead.** Both right on 1,051 examples, only the model on 105, only the
+  rule on 123. That difference is not meaningful, but it removes the small edge the 500-example subset suggested.
+- **The behavior is the same.** The top answer equals the previous artist 50.3% of the time and comes from the prompt
+  81.0% of the time; on new-artist examples, 67.8% of top answers come from the prompt and so cannot be right.
+- **Kinds of mistake (3,320 examples):** correct 34.8%; new-artist example where it named a prompt artist 32.6%; new-artist
+  example where it named another artist 15.4%; right artist in the prompt but a different prompt artist chosen 13.7%;
+  right artist in the prompt but an outside artist named 3.2%; near-miss spelling 0.3%
+  (`scripts/analyze_errors.py`).
+- **Speed:** 1,250 seconds for 3,320 prompts (about 0.38 seconds each), while other jobs were also running.
+- **Process note:** the run exited with a segmentation fault at shutdown, after the results file and table were
+  written. Earlier runs exited cleanly, so this looks like an intermittent teardown problem, not a data problem.
 
 ## Checkpoints
 Greedy decoding on the same 500 prompts, for three saved checkpoints of the same training run:

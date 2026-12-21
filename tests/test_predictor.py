@@ -68,3 +68,19 @@ def test_only_the_last_twenty_listens_reach_the_prompt(monkeypatch):
     assert "Artist 10 - Track 10" in user_text
     assert "Artist 29 - Track 29" in user_text
     assert "Artist 9 - Track 9" not in user_text
+
+
+def test_seed_runs_on_the_model_thread(monkeypatch):
+    seen = {}
+    install_fake_mlx(monkeypatch, seen)
+    mlx = types.ModuleType("mlx")
+    core = types.ModuleType("mlx.core")
+    core.random = types.SimpleNamespace(
+        seed=lambda value: seen.update(seed=(value, threading.get_ident()))
+    )
+    mlx.core = core
+    monkeypatch.setitem(sys.modules, "mlx", mlx)
+    monkeypatch.setitem(sys.modules, "mlx.core", core)
+    model = predictor.ArtistPredictor("any-model")
+    model.seed(5)
+    assert seen["seed"] == (5, seen["load"])

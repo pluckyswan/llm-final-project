@@ -1,0 +1,9 @@
+learned weights: {'bias': -2.67, 'is_previous': 2.31, 'count_20': 0.37, 'count_10': 0.61, 'count_5': 1.72, 'steps_back': -1.33, 'previous*run': 1.51, 'previous*variety': -0.88, 'count*variety': 0.15}
+
+train: 6930 examples, 3583 where the answer is in the prompt
+  among those: ranker hit@1 70.4%, hit@5 86.8%; rule 'previous artist' hit@1 70.4%
+  over all examples (new artists count as misses): hit@1 36.4%, hit@5 44.9%
+
+test: 3320 examples, 1723 where the answer is in the prompt
+  among those: ranker hit@1 68.1%, hit@5 84.6%; rule 'previous artist' hit@1 68.1%
+  over all examples (new artists count as misses): hit@1 35.4%, hit@5 43.9%

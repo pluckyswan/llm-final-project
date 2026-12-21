@@ -1,0 +1,27 @@
+Scoring 500 train examples
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1608.51it/s]
+  T=0.0: 25/500 done, ~3.2 min left
+  T=0.0: 50/500 done, ~3.1 min left
+  T=0.0: 75/500 done, ~3.0 min left
+  T=0.0: 100/500 done, ~2.8 min left
+  T=0.0: 125/500 done, ~2.7 min left
+  T=0.0: 150/500 done, ~2.5 min left
+  T=0.0: 175/500 done, ~2.3 min left
+  T=0.0: 200/500 done, ~2.1 min left
+  T=0.0: 225/500 done, ~1.9 min left
+  T=0.0: 250/500 done, ~1.8 min left
+  T=0.0: 275/500 done, ~1.6 min left
+  T=0.0: 300/500 done, ~1.4 min left
+  T=0.0: 325/500 done, ~1.2 min left
+  T=0.0: 350/500 done, ~1.1 min left
+  T=0.0: 375/500 done, ~0.9 min left
+  T=0.0: 400/500 done, ~0.7 min left
+  T=0.0: 425/500 done, ~0.5 min left
+  T=0.0: 450/500 done, ~0.3 min left
+  T=0.0: 475/500 done, ~0.2 min left
+  T=0.0: 500/500 done, ~0.0 min left
+| System | n | hit@1 all | hit@5 all | hit@1 repeat | hit@1 new | hit@5 new | hit@1 low-variety |
+|---|---|---|---|---|---|---|---|
+| rule: most recent artists | 500 | 37.2% | 45.6% | 71.8% | 0.0% | 0.0% | 93.5% |
+| rule: most frequent in prompt | 500 | 24.4% | 43.4% | 47.1% | 0.0% | 0.0% | 93.5% |
+| LoRA model, T=0.0 | 500 | 39.6% | 39.6% | 76.4% | 0.0% | 0.0% | 90.3% |

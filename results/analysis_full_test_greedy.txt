@@ -1,0 +1,9 @@
+lora_full_test_greedy: 3320 examples (1723 repeat, 1597 new)
+rule 'previous artist' hit@1: 35.4% (95% CI 33.8% to 37.0%)
+
+T=0.0:
+  hit@1 34.8% (95% CI 33.2% to 36.5%)
+  top answer equals the previous artist: 50.3%
+  top answer is some artist from the prompt: 81.0%
+  on the 1597 new-artist examples, top answer comes from the prompt (so cannot be right): 67.8%; correct: 3
+  vs. rule: both right 1051, only model right 105, only rule right 123

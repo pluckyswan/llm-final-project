@@ -52,17 +52,18 @@ curl -s -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json
 ```
 
 ## Results
-On 500 held-out test examples (listeners never seen in training), first-guess accuracy (hit@1):
+On all 3,320 held-out test examples (332 listeners never seen in training), first-guess accuracy (hit@1):
 
-| System | All | Artist was in the prompt | Artist was new |
+| System | All | Artist was in the prompt (1,723) | Artist was new (1,597) |
 |---|---|---|---|
-| Rule: guess the previous artist | 32.6% | 64.7% | 0.0% |
-| Untuned Qwen2.5-1.5B | 18.0% | 35.7% | 0.0% |
-| **LoRA-tuned Qwen2.5-1.5B** | **33.6%** | 66.7% | 0.0% |
+| Rule: guess the previous artist | 35.4% | 68.1% | 0.0% |
+| **LoRA-tuned Qwen2.5-1.5B** | 34.8% | 66.9% | 0.2% (3 right) |
 
-Fine-tuning clearly worked (18.0% to 33.6%), but the tuned model only matches the one-line rule, and it gets none of
-the 248 new-artist examples right at greedy decoding. It learned to copy recent artists; discovering new ones is
-unsolved here. Details, intervals and caveats: [docs/evaluation.md](docs/evaluation.md).
+Fine-tuning clearly worked: on a 500-example subset the untuned model scored 18.0% and the tuned model 33.6%. But
+the tuned model does not beat the one-line rule (34.8% vs. 35.4% on the full test set; the difference is within
+noise), and it gets 3 of the 1,597 new-artist examples right. It learned to copy recent artists; discovering new
+ones is unsolved here. Details, intervals and caveats: [docs/evaluation.md](docs/evaluation.md). What else was
+tried, and what fits: [docs/technique-fit.md](docs/technique-fit.md).
 
 ## Layout
 | Path | What |
@@ -85,6 +86,7 @@ unsolved here. Details, intervals and caveats: [docs/evaluation.md](docs/evaluat
 - [Training notes](docs/training.md)
 - [Evaluation](docs/evaluation.md)
 - [Related work](docs/related-work.md)
+- [Technique fit](docs/technique-fit.md)
 - [Rubric map](docs/rubric-mapping.md)
 - [Demo script](docs/demo.md)
 

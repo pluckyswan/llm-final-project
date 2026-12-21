@@ -35,9 +35,10 @@ and I split by listener so the test listeners were never seen in training."
 
 **1:45 to 2:40. The results, honestly.**
 Show the table from `docs/evaluation.md`.
-- The untuned model gets 18.0% right on the first guess; the tuned model gets 33.6%.
-- But the simple rule "guess the previous artist" gets 32.6%. The tuned model matches it and does not beat it.
-- On artists the listener had not played in the last 20 listens, it got 0 of 248 right at greedy decoding.
+- On a 500-example subset the untuned model gets 18.0% right on the first guess; the tuned model gets 33.6%.
+- But the simple rule "guess the previous artist" gets 35.4% on the full test set, and the tuned model 34.8%. It
+  does not beat the rule.
+- On artists the listener had not played in the last 20 listens, it got 3 of 1,597 right at greedy decoding.
 - "It learned to copy. Fine-tuning worked, but discovering new music is still unsolved here."
 
 **2:40 to 3:00. What is next.**

@@ -1,0 +1,17 @@
+# Environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Regenerable data (rebuild with src/prep_data.py from the public ListenBrainz dump)
+data/
+
+# LoRA training checkpoints: keep only the final adapter files
+adapters/*/*_adapters.safetensors
+
+# Personal Spotify exports contain usernames and IP addresses. Never commit them.
+spotify_export/
+*StreamingHistory*
+Streaming_History*
+endsong*.json

@@ -231,5 +231,5 @@ dump 2859 and adds `--fixed-setting window 0.5 256` (about 45 seconds).
 
 ## Not tried
 A vocabulary cap above 40,000; a real skip-gram model; merging collaboration credits; embeddings as candidates inside the
-prompt, so the language model chooses among them (the "retrieve, then rank" pattern, which would need retraining);
-combining the embedding with the counts.
+prompt, so the language model chooses among them (the "retrieve, then rank" pattern, which would need retraining; its
+ceiling was measured in [retrieval direction](retrieval-direction.md)); combining the embedding with the counts.

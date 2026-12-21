@@ -1,0 +1,15 @@
+23,793 ordinary listeners kept; 1,211 heavy accounts skipped; 67,466 listens from held-out test listeners excluded
+
+3,000 new-artist validation examples; statistics from 21,332 listeners (validation listeners left out)
+  fitted 'window': 40,000 artists, 6,192,688 nonzero pairs, 14 s
+
+Share of new targets that are inside the top K candidates (validation listeners)
+  source                     K=5    K=10    K=20    K=30    K=50   K=100
+  embedding                 3.8%    6.3%    9.7%   11.8%   15.0%   20.9%
+  co-occurrence             2.8%    4.3%    6.3%    8.4%   11.2%   16.1%
+  own earlier listens       5.5%    7.5%    9.7%   10.7%   11.5%   12.0%
+  most popular              0.6%    1.2%    2.3%    3.1%    4.5%    7.7%
+  embedding + own           5.6%    9.3%   14.0%   17.2%   21.5%   27.3%
+
+  examples with any earlier listens: 84.7%; median earlier artists outside the window: 10
+  standard error at 5%: about 0.4%; at 15%: about 0.7%

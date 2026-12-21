@@ -25,8 +25,9 @@ Rubric asks for a real stretch and an understanding of where the field sits.
   observation that validation loss was a poor guide to hit@1; and an offline experiment that targets the model's weak
   spot, artist embeddings learned from co-listening, which beat co-occurrence counts on new artists (3.13% vs. 2.07%
   hit@5 with one day of data, 3.94% vs. 2.76% with two), tuned on held-back listeners and scored once on the test set
-  ([embedding experiment](embedding-experiment.md)). See [related work](related-work.md) and
-  [technique fit](technique-fit.md), which tests seven ideas on our own data.
+  ([embedding experiment](embedding-experiment.md)); and a measured ceiling for the next step the evidence points to,
+  retrieving candidates and letting the model choose ([retrieval direction](retrieval-direction.md)). See
+  [related work](related-work.md) and [technique fit](technique-fit.md), which tests seven ideas on our own data.
 - **Gaps:** next-listen prediction with a language model is not new, and the model did not beat the baseline. The
   embedding result is small in absolute terms, is not in the served model, and its intervals are optimistic because
   examples from one listener are correlated. Only a handful of papers' abstracts were read, not the full texts. A

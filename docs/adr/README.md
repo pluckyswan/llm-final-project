@@ -16,7 +16,7 @@ considered, and why it matters, so a reader can follow the reasoning without the
 
 The context, options and consequences in these records were drafted with Claude, from the design draft
 (`docs/design.md`). On 2026-12-20 Bella reviewed that draft and replied "go" to the proposed defaults. Choices that
-were specifically Claude's, such as the training settings and the data filter, are marked in the text. The
+were set in the design draft and not by Bella, such as the training settings and the data filter, are marked in the text. The
 **Bella's reasoning** sections are Bella's own words, labeled as "at the time" or "later" where that matters.
 
 ## Template

@@ -18,7 +18,7 @@ Fine-tune **Qwen2.5-1.5B-Instruct** with LoRA through `mlx-lm`:
   (about 0.87 epochs of the 6,930 training examples), maximum sequence length 768;
 - the prompt is masked (`--mask-prompt`), so the loss covers only the answer.
 
-Learning rate, iteration count and sequence length are Claude's choices. The sequence length follows the
+Learning rate, iteration count and sequence length were set in the design draft, not by Bella. The sequence length follows the
 measured token lengths (median 313, 99th percentile 605); 512 would have cut off some answers.
 
 ## Options considered

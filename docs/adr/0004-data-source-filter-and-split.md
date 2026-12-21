@@ -18,7 +18,7 @@ listens. One account has 262,081. These are not human listening patterns.
 
 ## Decision
 
-- Keep users with **30 to 500 listens** in the window. Claude's rule of thumb: about 480 three-minute tracks
+- Keep users with **30 to 500 listens** in the window. Rule of thumb from the design draft: about 480 three-minute tracks
   fit in a day, so 500 is a generous human ceiling.
 - Sample **1 in 5 users** by a stable hash.
 - Assign each user to train, validation or test by a hash of the username (80%, 10%, 10%), independent of the

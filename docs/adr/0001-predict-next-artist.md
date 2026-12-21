@@ -40,4 +40,7 @@ The model predicts the **artist name** of the next listen.
 
 ## Bella's reasoning
 
-_To be added by Bella._
+**At the time of the decision:** Predicting the next track would have to infer the next artist as well.
+
+**Something I considered later, while we were working:** Based on our dataset, we didn't have enough tag data. I
+think tags would help more with predicting the next track.

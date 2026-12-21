@@ -31,10 +31,9 @@ rule baselines, with results split into repeat and brand-new artists.
 - Prepared data: 6,930 train / 306 validation / 3,320 test examples from 2,310 / 306 / 332 users.
   Token lengths: median 313, 99th percentile 605.
 
-## Schedule (estimates, not measured)
-- Tonight: data prep, baselines on test users, start the LoRA run.
-- Tomorrow morning: evaluation and sampling comparison, API.
-- Tomorrow late morning: documentation and demo recording, with at least an hour of buffer.
+## Plan
+Data preparation and baselines, then LoRA training, then evaluation and the sampling comparison, then the API, then
+documentation and the demo.
 
 ## Risks
 - The model may not beat the rules. The rubric rewards a thoughtful evaluation either way, so results are reported honestly.

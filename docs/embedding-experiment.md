@@ -166,6 +166,39 @@ validation examples should be read as noise. This also weakens "256 was the peak
 the curve is flat from 128 on. Outputs: `results/embedding_dims_1day.txt`, `results/embedding_dims_2days.txt` and
 `results/embedding_dims_2days_exploratory.txt`.
 
+## Staleness check: does yesterday's data work for today's listens? (exploratory)
+Training, validation and test examples all come from the same 24 hours, split by listener and not by time, so none of
+the results above say how quickly a fitted system goes stale. We have two consecutive dumps, so the statistics could
+be fitted on the earlier one (dump 2859, dated Dec 19) and scored on the same 1,597 new-artist test examples from the
+later one (dump 2861, dated Dec 20). The test listeners are excluded from the statistics on both days. The setting was
+fixed in advance to the main run's choice (window, weighting 0.5, 256 dimensions), with no tuning (`--fixed-setting`).
+The test set is used again here, for this one comparison, so the result is exploratory.
+
+| New-artist examples, 1,597 | hit@1, same-day fit | hit@1, earlier-day fit | hit@5, same-day fit | hit@5, earlier-day fit |
+|---|---|---|---|---|
+| Most popular | 0.31% | 0.31% | 0.81% | 1.06% |
+| Co-occurrence counts | 0.56% | 0.56% | 2.07% | 2.63% |
+| Embedding | 1.25% | 0.75% | 3.13% | 3.26% |
+| Listeners in the statistics | 14,640 | 15,564 | 14,640 | 15,564 |
+
+The target artist was inside the 40,000-artist vocabulary for 65.0% of examples with the same-day fit and 65.4% with the
+earlier-day fit. Output: `results/embedding_staleness_prev_day.txt`.
+
+**Reading it.** Over a one-day gap there is no sign of staleness. At hit@5 the earlier-day fit did as well as the
+same-day fit, or slightly better, for all three methods (counts 42 examples right against 33; popularity 17 against
+13; embedding 52 against 50). That fits the earlier day having 6% more listeners and is within noise. The embedding's hit@1 was lower
+(12 examples against 20), which I would not read much into at these counts. The share of targets covered by the
+vocabulary did not change either, so one day of new artists did not show up as a gap.
+
+**Against the embedding:** with the earlier-day fit its advantage over the counts is not clear. It got 29 examples
+only it got right and the counts got 19 (both right: 23; sign test p = 0.19). The direction matches the main runs, but
+this comparison is weaker.
+
+**Limits.** One pair of days. Both dump dates fall on a weekend (a Saturday and a Sunday), so this says nothing about
+weekday against weekend. The same community of listeners appears on both days, which favors persistence. A one-day
+gap says nothing about weeks, or about new releases. The language model's staleness was not tested; that needs a day
+after the one it trained on.
+
 ## Limits
 - **Examples from one listener are correlated.** The 1,597 examples come from 332 test listeners. The intervals and the
   sign test treat examples as independent, so they are optimistic, and p = 0.02 should be read as suggestive. Usernames
@@ -193,7 +226,8 @@ zstd -dc $DUMP.tar.zst | tar -xOf - $DUMP/listens/0.listens | uv run python scri
 
 For two days, send both dumps' `listens/0.listens` (2859 and 2861) through the same stream. On the development machine
 (M3 Pro) the runs took about 1.5 and 2 minutes. The follow-up adds `--dims 32 64 128 256 512 1024` (with `--tune-only` to
-skip the test set), and takes 3 to 5 minutes because the factorization is larger.
+skip the test set), and takes 3 to 5 minutes because the factorization is larger. The staleness check streams only
+dump 2859 and adds `--fixed-setting window 0.5 256` (about 45 seconds).
 
 ## Not tried
 A vocabulary cap above 40,000; a real skip-gram model; merging collaboration credits; embeddings as candidates inside the

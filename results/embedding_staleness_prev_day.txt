@@ -1,0 +1,29 @@
+15,564 ordinary listeners kept; 470 heavy accounts skipped; 35,713 listens from held-out test listeners excluded
+
+Fixed setting, no tuning: window, power 0.5, dim 256
+
+FINAL: statistics from 15,564 other listeners; scored once on the 1,597 new-artist test examples
+  fitted 'window': 40,000 artists, 3,891,850 nonzero pairs, 13 s
+
+  method         hit@1                        hit@5
+  most popular    0.31%  (0.13% to 0.73%)      1.06%  (0.67% to 1.70%)
+  co-occurrence   0.56%  (0.30% to 1.07%)      2.63%  (1.95% to 3.54%)
+  embedding       0.75%  (0.43% to 1.31%)      3.26%  (2.49% to 4.24%)
+
+  paired hit@5, embedding vs co-occurrence:
+    both right 23   only embedding 29   only co-occurrence 19
+    either right 71 (4.45%)
+    sign test p = 0.193 (small = a real difference)
+
+  coverage:
+    target artist is in the embedding vocabulary: 65.4%
+    prompt has at least one artist in the vocabulary: 98.8%
+    embedding vocabulary: 40,000 artists, 256 dimensions
+
+  nearest artists (embedding sanity check):
+    radiohead: arctic monkeys, the smiths, jeff buckley, the strokes, nirvana
+    nirvana: soundgarden, red hot chili peppers, foo fighters, alice in chains, the smashing pumpkins
+    taylor swift: sabrina carpenter, olivia rodrigo, ariana grande, miley cyrus, ed sheeran
+    kendrick lamar: kanye west, j cole, baby keem, a ap rocky, tyler the creator
+    daft punk: fluxus, emily hopkins, hang massive, aatma, glenn underground
+    metallica: ozzy osbourne, megadeth, iron maiden, black sabbath, dio

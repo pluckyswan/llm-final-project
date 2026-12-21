@@ -122,14 +122,54 @@ The script re-runs the existing co-occurrence baseline, so it doubles as a check
 - **The embedding is not affected.** In all three one-day runs every embedding number, and every other line of the
   output except that one, was identical.
 
+## Follow-up: larger vectors (exploratory)
+In the main run the best dimension on validation was 256, the largest tried, so the curve might still have been
+rising. A follow-up added 512 and 1,024 (`--dims 32 64 128 256 512 1024`). The rule was fixed before running: tune
+on validation listeners only (`--tune-only`, which cannot score the test set), and look at the test set only if a
+setting above 256 dimensions had the best validation hit@5, judged separately for each data size.
+
+| Validation hit@5 (window, weighting 0.5) | 32 | 64 | 128 | 256 | 512 | 1,024 |
+|---|---|---|---|---|---|---|
+| One day | 1.90% | 2.57% | **3.30%** | 3.13% | 3.13% | 3.20% |
+| Two days | 1.70% | 2.50% | 2.93% | 3.43% | 3.87% | **3.97%** |
+
+- **One day: stop.** The best setting was 128 dimensions, and the curve is flat from 128 to 1,024. Larger vectors did not
+  help, so the test set was not scored again for one day.
+- **Two days: the rule triggered.** The best setting was 1,024 dimensions, so the test set was scored once more. **This
+  makes the test set used twice, so the result below is exploratory** and does not replace the numbers in the main
+  table.
+
+| Two days, exploratory | hit@1 | hit@5 |
+|---|---|---|
+| Co-occurrence | 0.88% (0.52 to 1.47) | 2.76% (2.06 to 3.68) |
+| Embedding, 256 dimensions (main run) | 1.57% (1.06 to 2.30) | 3.94% (3.10 to 5.02) |
+| Embedding, 1,024 dimensions | 1.13% (0.71 to 1.77) | 4.45% (3.54 to 5.57) |
+
+Against the counts, the 1,024-dimension embedding had 41 examples only it got right and 14 only the counts got right
+(both right: 30; exact sign test p = 0.0004, optimistic for the reason below). Against the 256-dimension version it is
+8 examples better at hit@5 (71 right against 63) and 7 examples worse at hit@1 (18 against 25).
+
+**What it means.** Larger vectors do not change the conclusion. The embedding beats the counts at hit@5 by about 1.2
+points at 256 dimensions and 1.7 at 1,024, and the exact figure depends on the dimension. The gap between 256 and
+1,024 is a handful of examples, with hit@5 up and hit@1 down, so I would quote "about 4%" for two days and not read
+1,024 as better.
+
+**The tuning table is noisy.** Adding larger sizes changes the random sketch inside the SVD (the sketch had 276
+columns before and 1,044 now), and the 256-dimension validation scores moved: 3.33% to 3.13% (one day) and 3.80% to
+3.43% (two days). That is the likely cause, though it was not isolated. Differences below about 0.4 points on 3,000
+validation examples should be read as noise. This also weakens "256 was the peak" in the main run: with one day of data
+the curve is flat from 128 on. Outputs: `results/embedding_dims_1day.txt`, `results/embedding_dims_2days.txt` and
+`results/embedding_dims_2days_exploratory.txt`.
+
 ## Limits
 - **Examples from one listener are correlated.** The 1,597 examples come from 332 test listeners. The intervals and the
   sign test treat examples as independent, so they are optimistic, and p = 0.02 should be read as suggestive. Usernames
   are not saved, so the test cannot be redone by listener.
 - **The two runs are not independent replications.** The two-day data contains the one-day data, and both score the same
   test examples.
-- **256 was the largest dimension tried, and validation scores were still rising.** Larger vectors may do better. This
-  was not tested.
+- **The choice of dimension is noisy.** Validation picked 256 in the main run, and 128 (one day) and 1,024 (two days)
+  when the grid was extended. The test set was scored a second time for the two-day 1,024 setting, so it has been used
+  twice; see the follow-up above.
 - **Several choices were not tuned** (smoothing, window length, vocabulary cap, minimum listeners). The 40,000-artist
   cap leaves about a third of new targets unreachable.
 - **Artist names are text, not identities.** Collaboration credits are separate strings ("daft punk feat giorgio
@@ -147,9 +187,10 @@ zstd -dc $DUMP.tar.zst | tar -xOf - $DUMP/listens/0.listens | uv run python scri
 ```
 
 For two days, send both dumps' `listens/0.listens` (2859 and 2861) through the same stream. On the development machine
-(M3 Pro) the runs took about 1.5 and 2 minutes.
+(M3 Pro) the runs took about 1.5 and 2 minutes. The follow-up adds `--dims 32 64 128 256 512 1024` (with `--tune-only` to
+skip the test set), and takes 3 to 5 minutes because the factorization is larger.
 
 ## Not tried
-Dimensions above 256; a real skip-gram model; merging collaboration credits; embeddings as candidates inside the
+A vocabulary cap above 40,000; a real skip-gram model; merging collaboration credits; embeddings as candidates inside the
 prompt, so the language model chooses among them (the "retrieve, then rank" pattern, which would need retraining);
 combining the embedding with the counts.

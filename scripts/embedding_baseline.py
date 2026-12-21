@@ -18,8 +18,12 @@ Usage (streams the dump; run from the project root, needs data/test*.jsonl from 
 
 For two days of data, send both dumps' listens through the same stream. No usernames are printed
 or saved.
+
+Options: --dims 32 64 128 256 512 sets the dimensions tried (default 32 64 128 256, the original
+grid). --tune-only stops after the validation table and never scores the test set.
 """
 
+import argparse
 import collections
 import math
 import random
@@ -72,13 +76,13 @@ def listener_keys(kind: str, sequences: list[list[str]], index: dict[str, int]):
             yield emb.window_keys(ids, size, WINDOW)
 
 
-def fit(kind: str, sequences: list[list[str]]):
+def fit(kind: str, sequences: list[list[str]], max_dim: int):
     """Vocabulary, index and the factorization (u, singular values) for one pair builder."""
     start = time.time()
     vocab = emb.build_vocab(sequences, MIN_LISTENERS, MAX_VOCAB)
     index = {artist: i for i, artist in enumerate(vocab)}
     rows, cols, counts = emb.pair_counts(listener_keys(kind, sequences, index), len(vocab))
-    u, singular = emb.factorize(rows, cols, counts, len(vocab), max(DIMS))
+    u, singular = emb.factorize(rows, cols, counts, len(vocab), max_dim)
     log(
         f"  fitted '{kind}': {len(vocab):,} artists, {len(rows):,} nonzero pairs, "
         f"{time.time() - start:.0f} s"
@@ -114,17 +118,18 @@ def validation_examples(sequences_by_user) -> list[tuple[list[str], str]]:
     return examples
 
 
-def tune(sequences_by_user) -> dict:
+def tune(sequences_by_user, dims: tuple[int, ...]) -> dict:
     """Pick the embedding setting with the best validation hit@5, tuning on held-back listeners."""
     examples = validation_examples(sequences_by_user)
     train = [seq for user, seq in sequences_by_user.items() if split_for(user) != "valid"]
     log(f"\nTUNING on {len(examples):,} new-artist examples from validation-split listeners")
     log(f"  statistics from {len(train):,} listeners (validation listeners left out)")
+    log(f"  dimensions tried: {', '.join(map(str, dims))}")
     results = []
     for kind in KINDS:
-        vocab, index, u, singular = fit(kind, train)
+        vocab, index, u, singular = fit(kind, train, max(dims))
         for power in POWERS:
-            for dim in DIMS:
+            for dim in dims:
                 vectors = emb.to_vectors(u, singular, dim, power)
                 hit1, hit5 = score(recommender(vectors, index, vocab), examples)
                 results.append(
@@ -157,7 +162,7 @@ def fmt(hits: int, n: int) -> str:
     return f"{hits / n:6.2%}  ({low:.2%} to {high:.2%})"
 
 
-def final_comparison(listeners, sequences_by_user, best: dict) -> None:
+def final_comparison(listeners, sequences_by_user, best: dict, max_dim: int) -> None:
     examples = evaluate.load_examples(0, split="test")
     new = [
         e
@@ -170,7 +175,7 @@ def final_comparison(listeners, sequences_by_user, best: dict) -> None:
         f"scored once on the {n:,} new-artist test examples"
     )
     train = list(sequences_by_user.values())
-    vocab, index, u, singular = fit(best["kind"], train)
+    vocab, index, u, singular = fit(best["kind"], train, max_dim)
     vectors = emb.to_vectors(u, singular, best["dim"], best["power"])
     popularity, neighbours = co.build_cooccurrence(listeners)
     popular = [artist for artist, _ in popularity.most_common(50)]
@@ -217,6 +222,15 @@ def final_comparison(listeners, sequences_by_user, best: dict) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Artist embeddings vs. co-occurrence counts.")
+    parser.add_argument("--dims", type=int, nargs="+", default=list(DIMS), help="dimensions to try")
+    parser.add_argument(
+        "--tune-only",
+        action="store_true",
+        help="stop after the validation table; the test set is never scored",
+    )
+    args = parser.parse_args()
+    dims = tuple(sorted(set(args.dims)))
     listeners, held_out, heavy = co.read_listeners()
     log(
         f"{len(listeners):,} ordinary listeners kept; {heavy:,} heavy accounts skipped; "
@@ -226,8 +240,11 @@ def main() -> None:
         user: [sc.normalize_artist(artist) for _, artist in sorted(rows)]
         for user, rows in listeners.items()
     }
-    best = tune(sequences_by_user)
-    final_comparison(listeners, sequences_by_user, best)
+    best = tune(sequences_by_user, dims)
+    if args.tune_only:
+        log("\nTune-only run: the test set was not scored.")
+        return
+    final_comparison(listeners, sequences_by_user, best, max(dims))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+23,793 ordinary listeners kept; 1,211 heavy accounts skipped; 67,466 listens from held-out test listeners excluded
+
+TUNING on 3,000 new-artist examples from validation-split listeners
+  statistics from 21,332 listeners (validation listeners left out)
+  dimensions tried: 32, 64, 128, 256, 512, 1024
+  fitted 'basket': 40,000 artists, 8,055,932 nonzero pairs, 53 s
+  fitted 'window': 40,000 artists, 6,192,688 nonzero pairs, 53 s
+
+  setting                         hit@1    hit@5   (validation)
+  window  power=0.5 dim=1024        1.03%   3.97%
+  window  power=0.5 dim=512         0.80%   3.87%
+  window  power=0.0 dim=512         0.87%   3.57%
+  window  power=0.5 dim=256         0.93%   3.43%
+  window  power=0.0 dim=1024        0.93%   3.37%
+  window  power=0.0 dim=256         0.87%   3.23%
+  basket  power=0.5 dim=512         0.87%   3.20%
+  basket  power=0.5 dim=1024        0.77%   3.17%
+  basket  power=0.5 dim=256         0.57%   3.13%
+  basket  power=0.0 dim=128         0.60%   3.07%
+  basket  power=0.5 dim=128         0.67%   3.03%
+  window  power=0.5 dim=128         0.67%   2.93%
+  window  power=0.0 dim=128         0.60%   2.87%
+  basket  power=0.5 dim=64          0.50%   2.77%
+  basket  power=0.0 dim=256         0.60%   2.63%
+  basket  power=0.0 dim=512         0.70%   2.53%
+  window  power=0.0 dim=64          0.43%   2.53%
+  basket  power=0.0 dim=1024        0.60%   2.50%
+  window  power=0.5 dim=64          0.43%   2.50%
+  basket  power=0.0 dim=64          0.43%   2.43%
+  basket  power=0.5 dim=32          0.43%   1.83%
+  basket  power=0.0 dim=32          0.37%   1.77%
+  window  power=0.5 dim=32          0.50%   1.70%
+  window  power=0.0 dim=32          0.33%   1.47%
+
+  chosen: window, power 0.5, dim 1024
+
+Tune-only run: the test set was not scored.

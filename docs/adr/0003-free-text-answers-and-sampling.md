@@ -21,7 +21,7 @@ sampling method in the inference pipeline.
 | Option | For | Against |
 |---|---|---|
 | **Free text, sample N, rank by frequency** (chosen) | Needs no artist list; gives a ranked list for hit@k; sampling has a measurable effect | The model can invent artists or vary spelling |
-| Constrain the answer to a fixed candidate list | No invented artists | Needs a vocabulary of artists and extra tooling; more time than we have |
+| Constrain the answer to a fixed candidate list | No invented artists | Needs a vocabulary of artists and extra tooling |
 | Single greedy answer only | Simplest and fastest | No ranked list, so no hit@5; no sampling story |
 
 ## Consequences

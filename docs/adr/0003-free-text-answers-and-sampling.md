@@ -44,6 +44,10 @@ sampling method in the inference pipeline.
 - The prediction that higher temperature lowers hit@1 held only weakly: 33.6%, 33.2%, 33.0% is inside the noise.
 - Higher temperature did push the model off the prompt's artists (top answer from the prompt: 80.2% at T=0,
   59.6% at T=1.0), but those new guesses were almost never right (1 of 248 new-artist examples).
+- Later check on a fixed candidate list: among the 1,597 new-artist test examples, the right artist appeared anywhere
+  in other listeners' data 73.7% of the time with one day of data and 78.1% with two, so a list built from that data
+  would miss 26.3% and 21.9% of them. Restricting answers to the prompt's artists gained at most about 4 points
+  ([technique fit](../technique-fit.md)).
 
 ## Bella's reasoning
 

@@ -1,6 +1,6 @@
 # ADR 0002: Fine-tune Qwen2.5-1.5B-Instruct with LoRA on MLX
 
-- **Status:** Accepted. A comparison with a second model is open (see Consequences).
+- **Status:** Accepted. A comparison with a second model was not run (see Consequences).
 - **Date:** 2026-12-20
 
 ## Context
@@ -34,9 +34,11 @@ measured token lengths (median 313, 99th percentile 605); 512 would have cut off
 
 - The evaluation includes the untuned base model, so the benefit of LoRA is measured, not assumed.
 - Adapters are saved under `adapters/`; only the final adapter files are committed.
-- Open: whether to also train the 0.5B model to compare sizes. Bella raised this ("experiment with another model
-  too"), and it is still undecided. The decision waits on measured generation speed.
+- Not done: no second model was trained or scored, so the comparison Bella asked for ("experiment with another model
+  too") was not run. We inferred that a larger model would not solve the main problem (a one-line rule ties the tuned
+  model, and so does a learned ranker), but did not test it.
 
 ## Bella's reasoning
 
-_To be added by Bella._
+Using a familiar model made sense since it was already available. I also wanted to compare models to see which one
+performs better.

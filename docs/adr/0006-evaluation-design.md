@@ -49,4 +49,7 @@ the whole day, so they are context only and not directly comparable.
 
 ## Bella's reasoning
 
-_To be added by Bella._
+**At the time of the decision:** A simple rule is easy to understand, and it gives the accuracy number meaning right
+away.
+
+**Looking back:** Accuracy on its own can hide things like the shortcut we discovered the model using.

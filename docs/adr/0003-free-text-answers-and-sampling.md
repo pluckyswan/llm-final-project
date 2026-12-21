@@ -28,7 +28,7 @@ sampling method in the inference pipeline.
 
 - Higher temperature adds variety but is expected to lower hit@1. The comparison shows the size of that trade-off.
 - Answers are normalized before matching (ADR 0006).
-- Cost grows with N, so N is chosen from measured generation speed.
+- Cost grows with N. N = 8 was used for every sampled run, and no other value was compared.
 
 ## Outcome (measured 2026-12-20, 500 test examples, [details](../evaluation.md))
 

@@ -57,7 +57,7 @@ Rubric asks for a real stretch and an understanding of where the field sits.
 Rubric lists model, inference pipeline, API, deployment process and sampling method.
 - [README](../README.md) (run steps), [architecture](architecture.md) (pipeline, API, sampling), [data card](data.md),
   [training notes](training.md), [evaluation](evaluation.md), [ADRs](adr/README.md), `docs/design.md`.
-- **Gap:** the ADRs' "Bella's reasoning" sections are empty until Bella writes them.
+- Each ADR's "Bella's reasoning" section is in Bella's own words, labeled "at the time" or "looking back."
 
 ### Demo and presentation (15)
 - **Evidence:** [demo script](demo.md) with ready-to-paste requests in `docs/demo/`.

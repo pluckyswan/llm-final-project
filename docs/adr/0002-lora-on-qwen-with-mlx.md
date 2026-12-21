@@ -25,7 +25,7 @@ measured token lengths (median 313, 99th percentile 605); 512 would have cut off
 
 | Option | For | Against |
 |---|---|---|
-| **Qwen2.5-1.5B + LoRA** (chosen) | Cached, known to run on this machine, enough capacity to try | About 50 minutes per run (estimate) |
+| **Qwen2.5-1.5B + LoRA** (chosen) | Cached, known to run on this machine, enough capacity to try | About 50 minutes per run (estimate; the run took 59) |
 | Qwen2.5-0.5B + LoRA | Faster; same family, so a clean size comparison | Likely weaker |
 | Larger or other families (for example Llama 3.2 3B) | Possibly stronger | Not cached or tested here; changes two things at once if compared with Qwen |
 | No training (prompt only) | No training time | Misses the point of the project. It is still measured as a baseline. |

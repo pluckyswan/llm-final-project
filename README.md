@@ -96,6 +96,7 @@ not part of the served model: [docs/embedding-experiment.md](docs/embedding-expe
 - [Related work](docs/related-work.md)
 - [Technique fit](docs/technique-fit.md)
 - [Embedding experiment](docs/embedding-experiment.md)
+- [Retrieval direction](docs/retrieval-direction.md) (what we would build next, and its measured ceiling)
 - [Rubric map](docs/rubric-mapping.md)
 - [Demo script](docs/demo.md)
 

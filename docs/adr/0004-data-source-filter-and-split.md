@@ -43,6 +43,8 @@ Resulting sizes: 2,310 / 306 / 332 users and 6,930 / 306 / 3,320 examples (train
 - The data is a single December day, so seasonal music may be over-represented. This is not measured.
 - Many prompts have little variety: some histories contain a single artist repeated 20 times. The evaluation
   reports a separate slice for these (ADR 0006).
+- Sampling 1 in 5 users left 332 test listeners behind the 3,320 test examples, and no other rate was tried. Examples
+  from one listener are correlated, so the evaluation's intervals are optimistic ([evaluation](../evaluation.md)).
 - The dump is regenerable with `src/prep_data.py`, so `data/` is not committed.
 
 ## Bella's reasoning

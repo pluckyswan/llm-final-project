@@ -28,6 +28,19 @@ listening history and sampling settings, and returns ranked artist guesses.
 - Requests are handled one at a time.
 - The demo can run against the `/docs` page.
 
+## Outcome (running the service; numbers checked 2026-12-21, [deployment guide](../deployment.md))
+
+- With the model already cached, the service answered `/health` about 2 seconds after starting and held about 3.1 GB
+  in memory.
+- An 8-sample request took about 1.5 to 1.8 seconds, and a greedy request about 0.3 seconds. A bad `ADAPTER_PATH`
+  stops startup with an error, and an empty history returns a 422.
+- The first version failed with a 500 error ("There is no Stream(cpu, 0) in current thread") once the adapter was
+  loaded. MLX keeps its compute streams per thread, and FastAPI runs ordinary endpoints in a thread pool. The model
+  now loads and generates on one dedicated thread, with a regression test (`tests/test_predictor.py`). That also makes
+  requests wait in line, as the Consequences say.
+- The service was not load-tested, and the Ollama route was never tried.
+
 ## Bella's reasoning
 
-_To be added by Bella._
+**At the time of the decision:** I wanted full control over sampling and ranking, and I was familiar with FastAPI
+from previous assignments.

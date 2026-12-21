@@ -49,4 +49,17 @@ Resulting sizes: 2,310 / 306 / 332 users and 6,930 / 306 / 3,320 examples (train
 
 ## Bella's reasoning
 
-_To be added by Bella._
+**At the time of the decision:**
+
+- I wanted to look at the available data before choosing an idea, so we wouldn't commit to one and then run into
+  the same data problem, which would waste time.
+- Spotify's policy ruled it out on its own.
+- Filtering made sense to clean up the data instead of trusting it blindly.
+- 1 in 5 seemed like a reasonable number, and it gave us a good range of listeners. Choosing users with a stable
+  hash is what made the sample reproducible.
+- Splitting by user keeps the model from taking a shortcut by remembering the same user.
+
+**Looking back:**
+
+- I hadn't considered that listener behavior can change with the calendar, such as holidays or personal events.
+  Spotify's daylist is a similar idea: the mood of listening changes with the time of day.

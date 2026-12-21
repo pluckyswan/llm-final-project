@@ -23,36 +23,21 @@ import sys
 import zlib
 from pathlib import Path
 
+from prompt import HISTORY, build_messages, clean
+
 SAMPLE_MOD = 5
 MIN_LISTENS = 30
 MAX_LISTENS = 500
-HISTORY = 20
 PER_USER = {"train": 3, "valid": 1, "test": 10}
-MAX_FIELD_CHARS = 60
 OUT_DIR = Path(__file__).resolve().parent.parent / "data"
 
-SYSTEM_PROMPT = (
-    "You are a music recommender. Given a listener's recent listens (oldest first), "
-    "reply with only the name of the artist they are most likely to play next."
-)
-
 user_re = re.compile(rb'"user_name":"((?:[^"\\]|\\.)*)"')
-
-
-def clean(text):
-    """Single-line, trimmed text so one listen always fits on one prompt line."""
-    return re.sub(r"\s+", " ", text or "").strip()[:MAX_FIELD_CHARS]
 
 
 def split_for(user_key: bytes) -> str:
     """Stable train/valid/test assignment that is independent of the sampling hash."""
     bucket = int.from_bytes(hashlib.sha256(user_key).digest()[:4], "big") % 10
     return "train" if bucket < 8 else "valid" if bucket == 8 else "test"
-
-
-def build_prompt(history):
-    lines = [f"{i}. {artist} - {track}" for i, (artist, track) in enumerate(history, 1)]
-    return "Recent listens:\n" + "\n".join(lines) + "\n\nNext artist?"
 
 
 def pick_positions(n_listens, how_many):
@@ -101,11 +86,8 @@ def main():
             target = rows[i][1]
             examples[split].append(
                 {
-                    "messages": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
-                        {"role": "user", "content": build_prompt(history)},
-                        {"role": "assistant", "content": target},
-                    ],
+                    "messages": build_messages(history)
+                    + [{"role": "assistant", "content": target}],
                     "history_artists": [a for a, _ in history],
                     "target": target,
                 }

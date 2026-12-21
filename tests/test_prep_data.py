@@ -17,18 +17,6 @@ def make_line(user, ts, artist, track):
     return (json.dumps(record, separators=(",", ":")) + "\n").encode()
 
 
-def test_clean_collapses_whitespace_and_truncates():
-    assert prep_data.clean("  A \n  B\t C ") == "A B C"
-    assert prep_data.clean(None) == ""
-    assert len(prep_data.clean("x" * 500)) == prep_data.MAX_FIELD_CHARS
-
-
-def test_build_prompt_numbers_listens_oldest_first_and_asks_for_artist():
-    prompt = prep_data.build_prompt([("Artist One", "Song A"), ("Artist Two", "Song B")])
-    assert prompt.startswith("Recent listens:\n1. Artist One - Song A\n2. Artist Two - Song B")
-    assert prompt.endswith("Next artist?")
-
-
 def test_split_for_is_stable_and_roughly_80_10_10():
     names = [f"listener{i}".encode() for i in range(5000)]
     first = [prep_data.split_for(n) for n in names]

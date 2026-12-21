@@ -1,0 +1,18 @@
+332 test listeners; rebuilt 3,320 examples; 3,320 of 3,320 saved test examples matched
+
+1,597 new-artist examples (48.1% of 3,320)
+  have any listens before the 20-listen window: 1,430 (89.5%)
+  target was played before the window:          159 ( 9.96% (8.58% to 11.52%))
+  ...among examples that have earlier listens:  11.12% (9.59% to 12.85%)
+
+  for the targets played before the window:
+    times played before the window: median 1, 1 time 60%, 2 to 4 times 35%, 5 or more 6%
+    listens since the last play: median 30, quartiles 24 and 49
+
+  rules that use only the listener's own earlier listens (new-artist examples):
+    rule                                         hit@1                      hit@5
+    most-played earlier artist not in the window  1.94% (1.37% to 2.74%)     4.70% (3.76% to 5.85%)
+    most recent earlier artist not in the window  2.07% (1.48% to 2.89%)     4.45% (3.54% to 5.57%)
+
+  for comparison, same new-artist examples (technique fit, embedding experiment):
+    other listeners' co-occurrence counts, hit@5: 2.07% (one day); embedding: 3.13%

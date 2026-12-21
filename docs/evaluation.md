@@ -110,5 +110,9 @@ these exact weights.
   unseeded (`results/lora_seeded_t0.7.json`, [technique fit](technique-fit.md)). That is one rerun, not a spread.
 - **Names are matched as text.** A correct answer spelled differently, or a collaboration credit written in a
   different order, counts as a miss. Scores are a lower bound.
+- **"New" means not in the prompt, not new to the listener.** An example is in the "new" slice when its target is not
+  among the 20 listens shown to the model. About 10% of those targets (159 of 1,597) had been played earlier the same
+  day, usually 20 to 50 listens before ([technique fit](technique-fit.md#is-new-really-new-to-the-listener)). So the
+  "new" slice mixes discovery with recall of taste, and a lower bound applies because the dump covers only 24 hours.
 - **New artists are hard by nature.** Naming one specific unseen artist out of tens of thousands from 20 listens is
   a very low-probability event. We did not look up a published figure for this task to compare against.

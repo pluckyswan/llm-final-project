@@ -61,11 +61,41 @@ share of the test set (about half) means a gain of roughly one point in overall 
 | Constrain answers to artists in the prompt | Sorted the model's 500 answers into kinds of mistake (`scripts/analyze_errors.py`) | Copy slips are 0.8% of examples; right artist in the prompt but the model named one outside it: 3.0% | Little to gain (about 4 points at most) |
 | Learned ranker over the prompt's artists | Logistic regression on recency, counts, run length, variety, trained on training listeners (`scripts/history_ranker_baseline.py`) | 68.1% on repeat examples, identical to "previous artist"; overall hit@1 35.4% | No gain over the rule |
 | Pause length as a signal | Same-artist rate by time since the previous listen | 38.6% under 6 min, 32.5% at 6 to 30 min, 24.2% at 30 min to 2 h, 20.1% beyond; but 87.9% of listens fall under 6 min | Small: touches about 12% of listens |
+| Look further back than the 20-listen window | Two rules that use only the listener's own earlier listens (`scripts/earlier_listens_check.py`, [below](#is-new-really-new-to-the-listener)) | 4.45% to 4.70% hit@5 on new-artist examples | Fits; the best new-artist signal measured, not yet combined with the others |
 
 Where the model's mistakes come from (greedy, 500 examples): correct 33.6%; new-artist example where it named an
 artist from the prompt 33.6%; new-artist example where it named another artist 16.0%; right artist in the prompt but
 it picked a different prompt artist 13.0%; right artist in the prompt but it named an outside artist 3.0%; near-miss
 spelling 0.8%.
+
+## Is "new" really new to the listener?
+An example counts as "new" when its target is not among the 20 listens in the prompt. That is not the same as new to
+the listener, who may have played the artist 30 listens ago. `scripts/earlier_listens_check.py` rebuilds the test
+examples exactly as `prep_data.py` did (all 3,320 matched the saved test file) and keeps every listen before the
+window. Results on the 1,597 new-artist test examples (`results/earlier_listens_check.txt`):
+
+| Measure | Result |
+|---|---|
+| Examples with any listens before the window | 1,430 (89.5%) |
+| Target was already played before the window | 159, which is **9.96%** (95% interval 8.58% to 11.52%); 11.1% of the examples that have earlier listens |
+| How often they had played it | Once: 60%; 2 to 4 times: 35%; 5 or more: 6% |
+| Listens since the last play | Median 30 (quartiles 24 and 49), so mostly just beyond the window edge |
+
+Two rules that use only the listener's own earlier listens, ranking artists that are not in the window:
+
+| Rule | hit@1 | hit@5 |
+|---|---|---|
+| Most-played earlier artist | 1.94% (1.37 to 2.74) | 4.70% (3.76 to 5.85) |
+| Most recent earlier artist | 2.07% (1.48 to 2.89) | 4.45% (3.54 to 5.57) |
+
+About one "new" target in ten is a returning artist, so the new-artist slice mixes discovery with recall of taste. A
+rule that needs no other listeners and no model reaches 4.5% to 4.7% hit@5 on it. For comparison, on the same
+examples, other listeners' co-occurrence counts reached 2.07% and the embedding 3.13% with one day of data. Those
+intervals overlap, and no paired test was run, so read it as "at least as good", not "better".
+
+Limits: the dump covers 24 hours, so "earlier" misses anything the listener played on other days, and the 10% is a
+lower bound on how many targets they already knew. Examples from one listener are correlated, so the intervals are
+optimistic. The earlier-listens rules and the embedding were not combined; whether they add up is untested.
 
 ## What this adds up to
 - On examples where the next artist is in the prompt, nothing we tried beats "guess the previous artist" by more than
@@ -74,7 +104,10 @@ spelling 0.8%.
   history alone.
 - The measured room is in new-artist discovery. Collaborative candidates reach 2.07% to 2.76% hit@5, and artist
   embeddings learned from the same listening data reach 3.13% to 3.94% ([experiment](embedding-experiment.md)); the
-  tuned model gets 3 of 1,597 right at hit@1 (0.2%).
+  tuned model gets 3 of 1,597 right at hit@1 (0.2%). About 10% of the "new" targets were artists the listener had
+  already played that day, and a rule on the listener's own earlier listens reaches 4.5% to 4.7% hit@5. That suggests
+  part of the "discovery" gap is a window that is too short, not a missing recommender. This is reasoned from these
+  numbers; nothing was retrained with a longer window.
 - Several techniques fit as method and documentation, not as model gains: seeded evaluation, a confidence signal in
   the API, a generalization check, a deployment doc.
 

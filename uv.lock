@@ -312,6 +312,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "mlx-lm" },
+    { name = "numpy" },
     { name = "uvicorn" },
 ]
 
@@ -326,6 +327,7 @@ dev = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.168.3" },
     { name = "mlx-lm", specifier = ">=0.32.2" },
+    { name = "numpy", specifier = ">=2.0" },
     { name = "uvicorn", specifier = ">=0.58.0" },
 ]
 

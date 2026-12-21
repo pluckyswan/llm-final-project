@@ -15,7 +15,9 @@ Scale note: that project is roughly ten weeks old. This one is about a day old, 
 | Check generalization (their trained-on vs. held-out recall check) | Scored 500 training-listener examples | Tuned model 39.6% vs. rule 37.2% on training listeners; 33.6% vs. 32.6% on test listeners. New artists 0.0% on both | Fits; small gap, not memorized |
 | Abstain when unsure (their refusal training) | Used agreement among 8 sampled answers as confidence | See "Confidence" | Fits for the product; the model is not uniquely good at it |
 | Two stages: candidates, then ranking (their retrieval plus reranking) | Co-occurrence candidates from other listeners | See "Collaborative candidates" | Fits weakly; improves with data |
-| Deployment doc, coverage gate, architecture diagram | Not tested; no model effect | n/a | Fits, cheap, not done yet |
+| Learned vectors for candidates (not in their project) | Artist embeddings from co-listening, [separate experiment](embedding-experiment.md) | 3.13% hit@5 on new artists with one day of data and 3.94% with two, against 2.07% and 2.76% for counts | Fits; the best new-artist signal measured, still small |
+| Deployment doc | Written and checked by running the steps ([deployment](deployment.md)) | Ready in about 2 s with a warm cache, 3.1 GB resident | Fits; done |
+| Coverage gate, architecture diagram | Not tested; no model effect | n/a | Fits, cheap, not done |
 | Synthetic training data with a faithfulness gate | n/a | Our data is real listening history | Does not fit |
 
 ## Confidence (abstaining)
@@ -45,6 +47,9 @@ Co-occurrence counts were built from listeners who are not in our test set, with
 | One day | 14,640 | 73.7% | 52.3% | 0.63% | 2.07% | 0.81% |
 | Two days | 23,793 | 78.1% | 59.7% | 0.88% | 2.76% | 0.94% |
 
+The one-day hit@1 of 0.63% moves between 0.56% and 0.63% depending on Python's hash seed (ties between equal scores);
+the other figures did not change across runs ([embedding experiment](embedding-experiment.md#reproduction-check)).
+
 There is a real but small signal, and it grows with data. The tuned model's new-artist hit@5 on 248 examples was
 0.0% to 0.8% across settings, which is too few examples to separate from 2%. The comparison is not like for like:
 these statistics use far more listeners than the model's 2,310 training listeners. Even at 2.76%, the new-artist
@@ -67,8 +72,9 @@ spelling 0.8%.
   noise: not the tuned model (34.8% vs. 35.4% on the full 3,320-example test set), not a learned ranker, not extra
   features. The headroom there (13.7 points of wrong picks on the full set) is not reachable from the prompt's
   history alone.
-- The measured room is in new-artist discovery. Collaborative candidates reach 2.07% to 2.76% hit@5; the tuned model
-  gets 3 of 1,597 right at hit@1 (0.2%).
+- The measured room is in new-artist discovery. Collaborative candidates reach 2.07% to 2.76% hit@5, and artist
+  embeddings learned from the same listening data reach 3.13% to 3.94% ([experiment](embedding-experiment.md)); the
+  tuned model gets 3 of 1,597 right at hit@1 (0.2%).
 - Several techniques fit as method and documentation, not as model gains: seeded evaluation, a confidence signal in
   the API, a generalization check, a deployment doc.
 

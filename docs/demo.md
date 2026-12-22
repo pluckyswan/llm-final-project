@@ -7,10 +7,13 @@ The shape: show that it works, then tell the truth about how well, then say what
 The honest part is the strongest part, because the evidence for it is strong.
 
 ## Slides
-[`docs/slides.html`](slides.html) is a 15-slide deck for this talk. Open it in a browser. Arrow keys move between
-slides, N shows speaker notes, and each chart has a "View data" table. Slides 2 to 6 come before the demo, slide 7 is
-the demo, slides 8 to 13 come after it, and slides 14 and 15 are reference (numbers to remember, likely questions).
-It works offline apart from the font, which falls back to the system font.
+[`docs/slides.html`](slides.html) is a 17-slide deck that follows the talk track beat by beat. Open it in a browser.
+Arrow keys move between slides, N shows speaker notes, and each chart has a "View data" table. Slides 1 to 4 are the
+question, the data and the model. Slides 5 to 8 are screenshots of the API page and of three runs of
+`scripts/demo_predict.py`, so the demo can be shown without running it live; the speaker notes say how to run it if
+someone asks. Slides 9 to 15 are the result, what was tried, what is next and what was learned, and slides 16 and 17
+are reference (numbers to remember, likely questions). The screenshots are in `slides-img/` next to the deck. It works
+offline apart from the font, which falls back to the system font.
 
 ## Before recording
 - Plug the laptop in, and keep it awake with `caffeinate -dims` in a spare terminal.

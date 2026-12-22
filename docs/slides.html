@@ -14,6 +14,7 @@
   --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11, 11, 11, 0.10);
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --neutral: #b9b7b0;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hl: #d97706;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -140,6 +141,17 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
 .qa { display: grid; gap: 0.7em; }
 .qa b { font-weight: 650; }
 
+/* screenshots of the demo: the image sits on white like the terminal it came from; amber outlines mark what to say */
+.shot { position: relative; margin: 0; background: #fff; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot .hl { position: absolute; border: 3px solid var(--hl); border-radius: 6px; pointer-events: none; }
+.slide.demo h2 { max-width: none; }
+.shot.s80 { max-width: 80%; }
+.shot.s72 { max-width: 72%; }
+.hflow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-small); }
+.hflow .arr { color: var(--muted); }
+.say code { font: 0.92em ui-monospace, Menlo, Consolas, monospace; background: var(--tint); padding: 0 0.3em; border-radius: 4px; }
+
 /* notes under each slide (phones) and in the notes panel (desktop) */
 .say { border-top: 1px solid var(--grid); padding-top: 10px; color: var(--ink-2); font-size: var(--fs-small); display: grid; gap: 6px; }
 .say p { font-size: var(--fs-small); }
@@ -158,6 +170,7 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
   .slide.is-current { display: grid; }
   .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
   .cols.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cols.shot-left { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
   .say { display: none; }
   .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 14px; color: var(--ink-2); }
   .controls .pos { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -174,20 +187,20 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
 
 <main class="stage" id="stage">
 
-<!-- 1 -->
-<section class="slide" data-section="Title">
+<!-- 1 · Title -->
+<section class="slide" data-section="Setup">
   <div class="head"><p class="eyebrow">Class final project</p></div>
   <div class="body">
     <h1>Next-artist prediction</h1>
     <p class="lede">A small language model, fine-tuned on a laptop and tested honestly.</p>
   </div>
   <div class="foot">Bella · December 2026</div>
-  <aside class="say"><p><b>Say:</b> Given someone's last 20 listens, who do they play next? I built it with a small language model on a laptop and, more than that, tried to find out honestly how well it works.</p></aside>
+  <aside class="say"><p><b>Say:</b> Hi, I'm Bella. My project asks a simple question: if you know someone's last 20 listens, can a small language model guess who they'll play next? I'll show it working first, and then tell you straight up how well it works.</p></aside>
 </section>
 
-<!-- 2 -->
-<section class="slide" data-section="Before the demo">
-  <div class="head"><p class="eyebrow">Before the demo · The question</p><h2>Given a listener's last 20 listens, who do they play next?</h2></div>
+<!-- 2 · The question -->
+<section class="slide" data-section="Setup">
+  <div class="head"><p class="eyebrow">The question</p><h2>Given a listener's last 20 listens, who do they play next?</h2></div>
   <div class="body cols">
     <div class="stack">
       <div class="strip" id="strip" role="img" aria-label="A listener's last 20 listens as small tiles, then a question mark for the next artist"></div>
@@ -199,18 +212,18 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
       <li><b>Runs:</b> locally, behind a small API</li>
     </ul>
   </div>
-  <aside class="say"><p><b>Say:</b> In is the last 20 listens, with artist and track. Out is a ranked list of guesses and how many votes each got. It runs on this laptop behind a small API.</p></aside>
+  <aside class="say"><p><b>Say:</b> In goes the last 20 listens, artist and track. Out comes a ranked list of up to five guesses.</p></aside>
 </section>
 
-<!-- 3 -->
-<section class="slide" data-section="Before the demo">
-  <div class="head"><p class="eyebrow">Before the demo · The data</p><h2>Public listening data, filtered to real listeners</h2></div>
+<!-- 3 · The data -->
+<section class="slide" data-section="Setup">
+  <div class="head"><p class="eyebrow">The data</p><h2>Public listening data, filtered to real listeners</h2></div>
   <div class="body">
     <div class="cols even">
       <ul>
         <li><b>ListenBrainz:</b> open listening history, free to use (CC0)</li>
         <li>One day: 8.8 million listens from 35,167 users</li>
-        <li>Spotify's developer policy forbids training on its data, so we did not use it</li>
+        <li>Accounts with over 500 listens in a day were dropped: that is not human listening</li>
         <li>Split by listener, so the people we test on were never seen in training</li>
       </ul>
       <figure id="fig-heavy"></figure>
@@ -221,12 +234,12 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
       <div class="stat"><div class="num">332</div><div class="lab">test listeners the model never saw</div></div>
     </div>
   </div>
-  <aside class="say"><p><b>Say:</b> I used ListenBrainz, public data, one day. About 1% of accounts made over 80% of the listens, which is not human behavior, so I filtered them out. I split by listener so test listeners were never seen in training. I did not use Spotify data because its policy forbids training on it.</p><p><b>If asked why split by listener:</b> otherwise the model could memorize a person's habits and look good on their test examples.</p></aside>
+  <aside class="say"><p><b>Say:</b> The data is ListenBrainz, a public listening-history dataset. I used one day of it: about 8.8 million listens from roughly 35,000 users. About 1.2 percent of the accounts made 82 percent of all the listens, and that doesn't look like human listening, so I filtered those out. I also split the data by listener, so the people I test on were never seen in training. Otherwise the model could memorize one person's habits and look good on that same person's test examples.</p><p><b>If asked about Spotify:</b> its developer policy forbids training models on its data, so I did not use it.</p></aside>
 </section>
 
-<!-- 4 -->
-<section class="slide" data-section="Before the demo">
-  <div class="head"><p class="eyebrow">Before the demo · The model</p><h2>A small model, lightly fine-tuned</h2></div>
+<!-- 4 · The model -->
+<section class="slide" data-section="Setup">
+  <div class="head"><p class="eyebrow">The model</p><h2>A small model, lightly fine-tuned</h2></div>
   <div class="body">
     <div class="stack">
       <div class="seg" role="img" aria-label="Of 1.54 billion numbers in the model, 5.3 million (0.34 percent) were trained"><span class="frozen"></span><span class="trained"></span></div>
@@ -240,30 +253,133 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
     </div>
     <p class="muted">LoRA is like sticky notes on a textbook: the book stays as it is, and a small layer on top is trained for the task.</p>
   </div>
-  <aside class="say"><p><b>Say:</b> The model is Qwen2.5-1.5B, fine-tuned with LoRA. Instead of retraining all 1.5 billion numbers, LoRA trains a small add-on, 0.34% of the model, saved as a 21 megabyte file. It took about an hour on this laptop.</p><p><b>Careful:</b> we never tried full fine-tuning, so "cheaper" is a general fact, not something we measured.</p></aside>
+  <aside class="say"><p><b>Say:</b> The model is Qwen 1.5B, a small open model, fine-tuned with LoRA, which stands for low-rank adaptation. Instead of retraining all 1.5 billion numbers, LoRA freezes the original model and trains a small add-on on top, about 0.34 percent of the model. The saved add-on is 21 megabytes, and training took about an hour on this laptop.</p><p><b>Careful:</b> we never tried full fine-tuning, so "cheaper" is a general fact, not something we measured.</p></aside>
 </section>
 
-<!-- 5 -->
-<section class="slide" data-section="Before the demo">
-  <div class="head"><p class="eyebrow">Before the demo · How it answers</p><h2>Eight answers, one vote each</h2></div>
-  <div class="body cols">
-    <div class="flow">
-      <div class="step">Last 20 listens go into the model<small>one fixed prompt, the same in training and serving</small></div>
-      <div class="down">↓</div>
-      <div class="step">The model answers 8 times<small>with a little randomness (temperature 0.7)</small></div>
-      <div class="down">↓</div>
-      <div class="step">The API counts the votes<small>spelling variants are grouped together</small></div>
-      <div class="down">↓</div>
-      <div class="step">Ranked guesses, with each one's share of the votes</div>
-    </div>
-    <figure id="fig-votes"></figure>
+<!-- 5 · Demo: the API -->
+<section class="slide demo" data-section="Demo">
+  <div class="head"><p class="eyebrow">Demo · The API</p><h2>Three inputs: history, samples, temperature</h2></div>
+  <div class="body cols shot-left">
+    <figure class="stack">
+      <div class="shot">
+        <img src="slides-img/demo-docs.png" width="850" height="485" alt="Screenshot of the PredictRequest schema on the API's documentation page: history (array of objects, 1 to 100 items, recent listens oldest first, only the last 20 are used), samples (integer 1 to 32, default 8) and temperature (number 0 to 2, default 0.7; 0 is greedy decoding and returns a single answer)">
+      </div>
+      <figcaption>The API's own documentation page, <b>/docs</b>, generated from the code. Two endpoints: <b>GET /health</b> and <b>POST /predict</b>.</figcaption>
+    </figure>
+    <ul>
+      <li><b>history:</b> the listener's recent listens, artist and track (only the last 20 are used)</li>
+      <li><b>samples:</b> how many answers to draw (default 8)</li>
+      <li><b>temperature:</b> how much randomness (default 0.7). At 0 it is greedy: one answer</li>
+    </ul>
   </div>
-  <aside class="say"><p><b>Say:</b> It draws 8 answers and ranks them by how often each appears. When all 8 agree, it is confident. When the votes split, it is telling me it is not sure.</p><p><b>Careful:</b> these are vote counts, not an average. The varied example changes between runs, so say what you see on screen.</p></aside>
+  <aside class="say"><p><b>Say:</b> This is the API. It takes a listening history, how many answers to sample, and a temperature, which controls randomness.</p><p><b>If asked to see it live:</b> start the API (<code>uv run uvicorn api:create_app --factory --app-dir src --port 8000</code>) and open http://127.0.0.1:8000/docs.</p></aside>
 </section>
 
-<!-- 6 -->
-<section class="slide" data-section="Before the demo">
-  <div class="head"><p class="eyebrow">Before the demo · Confidence</p><h2>When the eight answers agree, it is usually right</h2></div>
+<!-- 6 · Demo step 1 -->
+<section class="slide demo" data-section="Demo">
+  <div class="head"><p class="eyebrow">Demo · Step 1 of 3</p><h2>A listener who keeps replaying one band</h2></div>
+  <div class="body">
+    <figure class="stack">
+      <div class="shot s80">
+        <img src="slides-img/demo-step1.png" width="1010" height="262" alt="Terminal output. History: 20 listens, last: Pixies. Most played: Pixies 12, Deftones 4, Radiohead 4. Sampling: 8 answers at temperature 0.7. Answer: Pixies, 8 of 8. Time: 1.4 seconds">
+        <span class="hl" style="left:0.8%;top:37.8%;width:92.5%;height:24.4%"></span>
+        <span class="hl" style="left:0.8%;top:74.4%;width:40.5%;height:12.2%"></span>
+      </div>
+      <figcaption>Screenshot of a real run on this laptop. Sampled answers differ between runs.</figcaption>
+    </figure>
+    <div class="hflow" aria-label="How an answer is made">
+      <span class="chip">last 20 listens go in</span><span class="arr">→</span><span class="chip">the model answers 8 times</span><span class="arr">→</span><span class="chip">the API counts the votes</span><span class="arr">→</span><span class="chip">most votes is the first guess</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">12 of 20</div><div class="lab">listens are Pixies, including the last one</div></div>
+      <div class="stat"><div class="num">8 of 8</div><div class="lab">answers say Pixies, so the votes all agree</div></div>
+      <div class="stat"><div class="num">1.4 s</div><div class="lab">to draw and count 8 answers</div></div>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> This listener keeps replaying one band. The model answers eight times and the API counts the votes. Pixies got all eight, so it's confident.</p><p><b>Point at:</b> the history lines first (last listen Pixies, Pixies 12 of 20), then the answer.</p><p><b>Careful:</b> do not say "all agree, so it's right". Agreement means consistent, not correct: measured, it is right about 84% of the time when all 8 agree. This is also the easy case, because the model can just copy.</p><p><b>If asked to see it live:</b> terminal 2, <code>scripts/demo_predict.py</code>, press c.</p></aside>
+</section>
+
+<!-- 7 · Demo step 2 -->
+<section class="slide demo" data-section="Demo">
+  <div class="head"><p class="eyebrow">Demo · Step 2 of 3</p><h2>The same listener, greedy: one answer</h2></div>
+  <div class="body">
+    <figure class="stack">
+      <div class="shot s80">
+        <img src="slides-img/demo-step2.png" width="1010" height="262" alt="Terminal output for the same listener at temperature 0. Sampling: greedy (temperature 0), 1 answer. Answer: Pixies, 1 of 1. Time: 0.4 seconds">
+        <span class="hl" style="left:0.8%;top:62.2%;width:69%;height:24.4%"></span>
+        <span class="hl" style="left:0.8%;top:86.6%;width:26%;height:12.2%"></span>
+      </div>
+      <figcaption>Screenshot of a real run on this laptop.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><div class="num">1 answer</div><div class="lab">temperature 0: no sampling, so no votes and no confidence signal</div></div>
+      <div class="stat"><div class="num">0.4 s</div><div class="lab">instead of 1.4 s with 8 answers</div></div>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> Same listener, with temperature zero. Now there's no voting. It gives the single most likely answer, and it's faster, about a third of a second instead of a second or more, but it can't tell me how sure it is.</p><p><b>If asked to see it live:</b> press c again in the demo script.</p></aside>
+</section>
+
+<!-- 8 · Demo step 3 -->
+<section class="slide demo" data-section="Demo">
+  <div class="head"><p class="eyebrow">Demo · Step 3 of 3</p><h2>A listener with varied taste: the answers split</h2></div>
+  <div class="body">
+    <figure class="stack">
+      <div class="shot s72">
+        <img src="slides-img/demo-step3.png" width="1010" height="325" alt="Terminal output for a listener with varied taste. History: 20 listens, last: Nirvana. Most played: Radiohead 3, Nirvana 3, Beyonce 2. Sampling: 8 answers at temperature 0.7. Answers: Radiohead 4 of 8, Deftones 2 of 8, Daft Punk 2 of 8. Time: 1.2 seconds">
+        <span class="hl" style="left:0.8%;top:60%;width:45%;height:29.5%"></span>
+      </div>
+      <figcaption>Screenshot of a real run. The votes change from run to run, so a live run will look different.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><div class="num">8 of 8</div><div class="lab">the repeat listener: every answer agrees</div></div>
+      <div class="stat"><div class="num">4 of 8</div><div class="lab">this listener: the top answer gets half the votes, the rest split</div></div>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say what you see.</b> The votes are split across several artists, and the top one only has four of eight. That spread is the model telling me it isn't sure. That's why I sample instead of taking one answer: agreement is a confidence signal.</p><p><b>The contrast is the point:</b> 8 of 8 for the repeat listener, 4 of 8 here.</p><p><b>If asked to see it live:</b> press c once more. The numbers will differ from this screenshot; say what appears. At temperature 0.7 an odd name with one vote may appear, because the model sometimes produces names that may not be real artists. Ranking by votes is why a one-off sits at the bottom.</p></aside>
+</section>
+
+<!-- 9 · Result: tuning -->
+<section class="slide" data-section="Result">
+  <div class="head"><p class="eyebrow">The result</p><h2>Fine-tuning took the model from 18% to 34%</h2></div>
+  <div class="body cols">
+    <figure id="fig-tune"></figure>
+    <div class="stack">
+      <p>First-guess accuracy on a 500-example test subset.</p>
+      <p class="muted">The model learned the answer format and a strong habit. A one-line rule, guess the artist they just played, is already close behind.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> So, how well does it work? Honestly: it works, but it doesn't beat a simple rule. Fine-tuning helped. On a 500-example test subset, the untuned model gets 18 percent of first guesses right and the tuned one gets 34.</p><p><b>Scope:</b> the untuned model was only scored on this 500-example subset, not the full test set.</p></aside>
+</section>
+
+<!-- 10 · Result: honest -->
+<section class="slide" data-section="Result">
+  <div class="head"><p class="eyebrow">The result · Honestly</p><h2>On the full test set it does not beat a simple rule</h2></div>
+  <div class="body cols">
+    <figure id="fig-honest"></figure>
+    <div class="stack">
+      <div><div class="hero">3 of 1,597</div><p class="muted">new artists named correctly, out of every example where the next artist was not in the last 20 listens</p></div>
+      <p class="small">All 3,320 test examples, from 332 listeners never seen in training. The model learned to copy.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> But a one-line rule, guess the artist they just played, gets 35.4 percent on the full 3,320 test examples, and my model gets 34.8. And on artists that weren't in the listener's last 20 listens, it got 3 right out of 1,597. It learned to copy.</p><p><b>If asked "so it failed?":</b> No, and the evaluation is what showed me why. Claim first, then the numbers, then what I did next.</p></aside>
+</section>
+
+<!-- 11 · Result: why copy -->
+<section class="slide" data-section="Result">
+  <div class="head"><p class="eyebrow">The result · Why</p><h2>Listening is sticky, so copying pays</h2></div>
+  <div class="body cols">
+    <figure id="fig-pause"></figure>
+    <div class="stack">
+      <p>People play albums. When the next listen comes within six minutes, it is the same artist about 39% of the time.</p>
+      <p class="muted">Copying the recent artist is the cheapest pattern that pays, and it is what the model found. About 88% of listens come within six minutes of the last one.</p>
+    </div>
+  </div>
+  <aside class="say"><p><b>Say:</b> That makes sense, because people play albums. When the next listen comes within six minutes, it's the same artist about 39 percent of the time. Copying is the cheap win, and the evaluation is what showed me that.</p></aside>
+</section>
+
+<!-- 12 · Tried: votes -->
+<section class="slide" data-section="What I tried">
+  <div class="head"><p class="eyebrow">What I tried · The votes</p><h2>When the eight answers agree, it is usually right</h2></div>
   <div class="body cols">
     <figure id="fig-calib"></figure>
     <ul>
@@ -272,65 +388,12 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
       <li>Agreement costs nothing extra: it comes from the same 8 answers</li>
     </ul>
   </div>
-  <aside class="say"><p><b>Say:</b> Agreement among the 8 answers is a useful confidence signal: when all 8 agree, it is right about 84% of the time, on 28% of prompts. When the votes are split, it is right about 3% of the time.</p><p><b>Scope:</b> measured on the 500-example test subset at temperature 0.7.</p></aside>
+  <aside class="say"><p><b>Say:</b> So I tested other ideas, and measured each one. First, the votes: when all eight agree, the model is right about 84 percent of the time, though that only happens on about 28 percent of prompts.</p><p><b>Scope:</b> measured on the 500-example test subset at temperature 0.7.</p></aside>
 </section>
 
-<!-- 7 -->
-<section class="slide" data-section="Live demo">
-  <div class="head"><p class="eyebrow">Live demo</p><h2>Let's run it</h2></div>
-  <div class="body">
-    <ul>
-      <li>The API page at <b>/docs</b>: history, samples, temperature</li>
-      <li>A listener who keeps replaying one band</li>
-      <li>A listener with varied taste</li>
-    </ul>
-    <p class="small">Sampled answers change between runs, so describe what the screen shows.</p>
-  </div>
-  <aside class="say"><p><b>Do:</b> open /docs, run repeat_heavy (Pixies should get 8 of 8, about 1.5 seconds), run it again with temperature 0 (about 0.3 seconds), then run varied. Pixies is steady; the varied votes will split.</p></aside>
-</section>
-
-<!-- 8 -->
-<section class="slide" data-section="After the demo">
-  <div class="head"><p class="eyebrow">After the demo · The result</p><h2>Fine-tuning took the model from 18% to 34%</h2></div>
-  <div class="body cols">
-    <figure id="fig-tune"></figure>
-    <div class="stack">
-      <p>First-guess accuracy on a 500-example test subset.</p>
-      <p class="muted">The model learned the answer format and a strong habit. A one-line rule, guess the artist they just played, is already close behind.</p>
-    </div>
-  </div>
-  <aside class="say"><p><b>Say:</b> Fine-tuning worked: on a 500-example subset the untuned model gets 18% right on the first guess and the tuned one 34%.</p><p><b>Scope:</b> the untuned model was only scored on this 500-example subset, not the full test set.</p></aside>
-</section>
-
-<!-- 9 -->
-<section class="slide" data-section="After the demo">
-  <div class="head"><p class="eyebrow">After the demo · The honest result</p><h2>On the full test set it does not beat a simple rule</h2></div>
-  <div class="body cols">
-    <figure id="fig-honest"></figure>
-    <div class="stack">
-      <div><div class="hero">3 of 1,597</div><p class="muted">new artists named correctly, out of every example where the next artist was not in the last 20 listens</p></div>
-      <p class="small">All 3,320 test examples, from 332 listeners never seen in training. The model learned to copy.</p>
-    </div>
-  </div>
-  <aside class="say"><p><b>Say:</b> A one-line rule, guess the artist they just played, gets 35.4% on the full 3,320 test examples. My model gets 34.8%. It does not beat the rule. And on artists the listener had not played in the last 20 listens, it got 3 right out of 1,597. It learned to copy.</p><p><b>If asked "so it failed?":</b> No, and the evaluation is what showed me why. Claim first, then the numbers, then what I did next.</p></aside>
-</section>
-
-<!-- 10 -->
-<section class="slide" data-section="After the demo">
-  <div class="head"><p class="eyebrow">After the demo · Why</p><h2>Listening is sticky, so copying pays</h2></div>
-  <div class="body cols">
-    <figure id="fig-pause"></figure>
-    <div class="stack">
-      <p>People play albums. When the next listen comes within six minutes, it is the same artist about 39% of the time.</p>
-      <p class="muted">Copying the recent artist is the cheapest pattern that pays, and it is what the model found. About 88% of listens come within six minutes of the last one.</p>
-    </div>
-  </div>
-  <aside class="say"><p><b>Say:</b> People play albums, so the next listen is the same artist about 39% of the time when it comes within six minutes. Copying is the cheapest pattern that pays, and that is what the model learned.</p></aside>
-</section>
-
-<!-- 11 -->
-<section class="slide" data-section="After the demo">
-  <div class="head"><p class="eyebrow">After the demo · What I tried</p><h2>New artists: a small signal in listening itself</h2></div>
+<!-- 13 · Tried: embeddings -->
+<section class="slide" data-section="What I tried">
+  <div class="head"><p class="eyebrow">What I tried · New artists</p><h2>New artists: a small signal in listening itself</h2></div>
   <div class="body cols">
     <figure id="fig-new"></figure>
     <div class="stack">
@@ -339,12 +402,12 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
       <p class="small">Offline experiments, not part of the live model. About 10% of "new" artists had already been played earlier that day.</p>
     </div>
   </div>
-  <aside class="say"><p><b>Say:</b> I built artist embeddings from who listens to what. On their own they name the next new artist in their top 5 about 3% to 4% of the time, better than counts or popularity, but still small. They are a separate experiment, not part of the live model.</p><p><b>Careful:</b> do not say the embeddings "improve the model". That was never tested.</p></aside>
+  <aside class="say"><p><b>Say:</b> Second, for new artists, I built embeddings, which are vectors for each artist learned only from who listens to what, so artists that the same listeners play end up close together. Taylor Swift lands near Sabrina Carpenter, Olivia Rodrigo and Ariana Grande. On their own, they put the next new artist in the top five about three to four percent of the time. That beats simple counts and popularity, but it's still small, and it was an offline experiment, not part of the live model.</p><p><b>If you have time:</b> about 10 percent of the "new" artists had already been played earlier that day, so "new" really meant "not in the last 20 listens."</p><p><b>Careful:</b> do not say the embeddings "improve the model". That was never tested.</p></aside>
 </section>
 
-<!-- 12 -->
-<section class="slide" data-section="After the demo">
-  <div class="head"><p class="eyebrow">After the demo · What is next</p><h2>Retrieve a shortlist, then let the model choose</h2></div>
+<!-- 14 · Next -->
+<section class="slide" data-section="Next">
+  <div class="head"><p class="eyebrow">What is next</p><h2>Retrieve a shortlist, then let the model choose</h2></div>
   <div class="body cols">
     <div class="stack">
       <div class="flow">
@@ -356,27 +419,27 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
     </div>
     <figure id="fig-recall"></figure>
   </div>
-  <aside class="say"><p><b>Say:</b> The evidence points to two stages: retrieve a shortlist, then let the model choose. A 30-name list contains the right new artist 15 to 17% of the time. That caps how well the model could do, so it is an experiment worth running, not a guarantee.</p><p><b>Analogy:</b> a recruiter makes a shortlist and a manager picks. If the right person is not on the list, the manager cannot hire them.</p></aside>
+  <aside class="say"><p><b>Say:</b> So, what's next? The next step is to retrieve a shortlist of about 30 candidate artists and let the model choose from it. I measured the ceiling: the shortlist contains the right new artist only 15 to 17 percent of the time. That caps what the model could do, because if the right artist isn't on the list, the model can't pick it. So it's an experiment worth running, not a guarantee.</p><p><b>Analogy:</b> a recruiter makes a shortlist and a manager picks. If the right person is not on the list, the manager cannot hire them.</p></aside>
 </section>
 
-<!-- 13 -->
-<section class="slide" data-section="After the demo">
-  <div class="head"><p class="eyebrow">After the demo · What I learned</p><h2>The data was the biggest limit we found</h2></div>
+<!-- 15 · Close -->
+<section class="slide" data-section="Close">
+  <div class="head"><p class="eyebrow">What I learned</p><h2>The data sets the limits</h2></div>
   <div class="body">
     <div class="stats">
-      <div class="stat"><div class="num">34 of 300,000</div><div class="lab">listens had tags, so a tag idea needed an overhaul</div></div>
+      <div class="stat"><div class="num">34 of 300,000</div><div class="lab">listens in a slice of the dump had tags, so a tag idea was out of reach</div></div>
       <div class="stat"><div class="num">3.13% → 3.94%</div><div class="lab">new-artist top-5 rate for the embedding with one day, then two days of data</div></div>
       <div class="stat"><div class="num">2,310 vs 14,640</div><div class="lab">listeners the model trained on, vs listeners the embedding used</div></div>
     </div>
     <ul>
+      <li>If the data is not clean or broad enough, it decides which techniques you can use at all, and how much you can train</li>
       <li>Limits: 332 test listeners, so the intervals are optimistic; one day of data; one model size</li>
-      <li>"Biggest limit we found" because we never tested model size</li>
     </ul>
   </div>
-  <aside class="say"><p><b>Say:</b> The main thing I learned is that the data was the biggest limit. It set what we could improve and which techniques we could use without an overhaul. Tags were out of reach, more days of data helped every time, and the model trained on about a fifth of the listeners the embedding used.</p></aside>
+  <aside class="say"><p><b>Say:</b> The main thing I learned is that the data sets the limits. If it isn't clean or broad enough, it decides which techniques you can use at all, like tags, and how much you can train. Thanks, I'm happy to take questions.</p><p><b>Careful:</b> "biggest limit we found" is honest because we never tested model size. More data helped the embedding (and the counts), not every metric. 2,310 vs 14,640 is about one sixth.</p></aside>
 </section>
 
-<!-- 14 -->
+<!-- 16 · Reference: numbers -->
 <section class="slide" data-section="Reference">
   <div class="head"><p class="eyebrow">Reference</p><h2>Numbers to remember</h2></div>
   <div class="body">
@@ -397,12 +460,13 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
   </div>
 </section>
 
-<!-- 15 -->
+<!-- 17 · Reference: questions -->
 <section class="slide" data-section="Reference">
   <div class="head"><p class="eyebrow">Reference</p><h2>Questions you may get</h2></div>
   <div class="body qa">
     <p><b>Why doesn't it beat the rule?</b> About a third of next listens repeat the previous artist, and a learned ranker on the same listens only matched the rule.</p>
     <p><b>Why split by listener?</b> So no test listener appeared in training.</p>
+    <p><b>Did you use Spotify data?</b> No. Its developer policy forbids training models on it. ListenBrainz is open.</p>
     <p><b>Did you use RAG?</b> No. Retrieving candidates for the model to choose from was measured, not built.</p>
     <p><b>Would a bigger model help?</b> Not tested. The limit looks like information, not size, but that is a hypothesis.</p>
     <p><b>Is it production-ready?</b> It is local, with no authentication, and handles one request at a time.</p>
@@ -585,14 +649,6 @@ figcaption { font-size: var(--fs-small); color: var(--ink-2); }
     hbars(f, { rows: [{ label: 'Share of accounts', value: 1.2, cls: 's3' }, { label: 'Share of listens', value: 82.3, cls: 's3' }], max: 100, ticks: [0, 50, 100], fmt: pct1, labelW: 150, rowH: 56, aria: 'Accounts with over 500 listens a day were 1.2 percent of accounts but made 82.3 percent of listens' });
     caption(f, 'Accounts with over 500 listens in the day. They are excluded; we keep 30 to 500.');
     dataTable(f, ['Measure', 'Share'], [['Accounts over 500 listens', '1.2%'], ['Listens they made', '82.3%']]);
-  })();
-
-  (function votes() {
-    var f = $('#fig-votes'); if (!f) return;
-    var rows = [['Radiohead', 3], ['Taylor Swift', 2], ['Deftones', 2], ['The Police', 1]];
-    hbars(f, { rows: rows.map(function (r) { return { label: r[0], value: r[1], cls: 's1' }; }), max: 8, ticks: [0, 2, 4, 6, 8], tickFmt: function (v) { return String(v); }, fmt: function (v) { return v + ' of 8'; }, labelW: 130, rowH: 48, aria: 'Example votes for a listener with varied taste: Radiohead 3, Taylor Swift 2, Deftones 2, The Police 1' });
-    caption(f, 'An example run for a listener with varied taste. The replay-one-band listener gets Pixies 8 of 8. Votes change from run to run.');
-    dataTable(f, ['Artist', 'Votes of 8'], rows.map(function (r) { return [r[0], String(r[1])]; }));
   })();
 
   (function calibration() {
